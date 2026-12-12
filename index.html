@@ -762,11 +762,49 @@
 
 <script>
   // ================= DATA =================
+  <!-- Firebase SDK v13.5.0 (Compat for simple HTML) -->
+<script src="https://www.gstatic.com/firebasejs/13.5.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore-compat.js"></script>
+
+<script>
+  // ========================================================
+  // 1. PASTE YOUR FIREBASE CONFIG KEYS HERE (FROM STEP 1)
+  // ========================================================
+  const firebaseConfig = {
+    apiKey: "AIzaSyApEgxLVzBZAT9rzhYfUSi822wuPtftNA4",
+    authDomain: "teacher-exam-pathshala.firebaseapp.com",
+    projectId: "teacher-exam-pathshala",
+    storageBucket: "teacher-exam-pathshala.firebasestorage.app",
+    messagingSenderId: "teacher-exam-pathshala.firebasestorage.app",
+    appId: "1:559976735390:web:80343aa3e14db9390a518f"
+  };
+
+  firebase.initializeApp(firebaseConfig);
+  const db = firebase.firestore();
+
+  // ================= SAFE STORAGE =================
+  const memoryStore = {};
+  const safeStorage = {
+    getItem(key) {
+      try { return window.localStorage.getItem(key); }
+      catch (e) { return memoryStore[key] || null; }
+    },
+    setItem(key, val) {
+      try { window.localStorage.setItem(key, val); }
+      catch (e) { memoryStore[key] = val; }
+    },
+    removeItem(key) {
+      try { window.localStorage.removeItem(key); }
+      catch (e) { delete memoryStore[key]; }
+    }
+  };
+
+  // ================= DATA =================
   const notesData = [
     { title: "Digital Electronics: Logic Gates & K-Map", exam: "BPSC TRE", subject: "Digital Logic", icon: "🔌", bg: "#efe7f4", isFree: true, pdfUrl: "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf" },
     { title: "DBMS: Normalization & SQL Joins", exam: "DSSSB", subject: "DBMS", icon: "🗄️", bg: "#e6f6ee", isFree: true, pdfUrl: "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf" },
-    { title: "Operating Systems: CPU Scheduling", exam: "KVS", subject: "OS", icon: "⚙️", bg: "#fef0e6", isFree: false, pdfUrl: "#" },
-    { title: "Python Complete Revision (NCERT 11-12)", exam: "BPSC TRE", subject: "Python", icon: "🐍", bg: "#f7e6f0", isFree: false, pdfUrl: "#" }
+    { title: "Operating Systems: CPU Scheduling", exam: "KVS", subject: "OS", icon: "⚙️", bg: "#fef0e6", isFree: false, pdfUrl: "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf" },
+    { title: "Python Complete Revision (NCERT 11-12)", exam: "BPSC TRE", subject: "Python", icon: "🐍", bg: "#f7e6f0", isFree: false, pdfUrl: "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf" }
   ];
 
   const testsData = [
@@ -785,14 +823,33 @@
         { q: "Which SQL command removes all rows without deleting table structure?", options: ["DROP", "TRUNCATE", "REMOVE", "ALTER"], answer: 1, topic: "DBMS" }
       ]
     },
-    { id: 2, title: "DSSSB PGT CS Full-Length Mock #1", exam: "DSSSB", durationMinutes: 120, negativeMarking: 0.25, isFree: false, questions: [] }
+    {
+      id: 2,
+      title: "DSSSB PGT CS Full-Length Mock #1",
+      exam: "DSSSB",
+      durationMinutes: 10,
+      negativeMarking: 0.25,
+      isFree: false,
+      questions: [
+        { q: "Which layer of the OSI model handles routing?", options: ["Data Link", "Network", "Transport", "Session"], answer: 1, topic: "Computer Networks" },
+        { q: "What is the worst-case time complexity of Binary Search?", options: ["O(1)", "O(n)", "O(log n)", "O(n log n)"], answer: 2, topic: "DSA" }
+      ]
+    }
   ];
 
-  // ================= AUTH LOGIC =================
-  let currentUser = JSON.parse(localStorage.getItem('tep_current_user') || 'null');
+  // ================= FIREBASE AUTH LOGIC =================
+  let currentUser = JSON.parse(safeStorage.getItem('tep_current_user') || 'null');
 
-  window.onload = () => {
-    if (currentUser) {
+  window.onload = async () => {
+    if (currentUser && currentUser.phone) {
+      // Refresh Pro status from Firebase in background
+      try {
+        const doc = await db.collection('students').doc(currentUser.phone).get();
+        if (doc.exists) {
+          currentUser = doc.data();
+          safeStorage.setItem('tep_current_user', JSON.stringify(currentUser));
+        }
+      } catch (e) {}
       loadUserIntoUI(currentUser);
       switchTab('home');
     }
@@ -822,7 +879,7 @@
     el.style.display = 'block';
   }
 
-  function handleRegister() {
+  async function handleRegister() {
     const name = document.getElementById('reg-name').value.trim();
     const phone = document.getElementById('reg-phone').value.trim();
     const pin = document.getElementById('reg-pin').value.trim();
@@ -833,39 +890,58 @@
     if (!/^\d{10}$/.test(phone)) return showAuthError("Please enter a valid 10-digit phone number.");
     if (!/^\d{4}$/.test(pin)) return showAuthError("Please create a 4-digit numeric PIN.");
 
-    const users = JSON.parse(localStorage.getItem('tep_users') || '{}');
-    if (users[phone]) return showAuthError("This phone number is already registered. Please Login.");
+    try {
+      const userRef = db.collection('students').doc(phone);
+      const doc = await userRef.get();
 
-    const newUser = { name, phone, pin, exam, state };
-    users[phone] = newUser;
-    localStorage.setItem('tep_users', JSON.stringify(users));
-    localStorage.setItem('tep_current_user', JSON.stringify(newUser));
+      if (doc.exists) {
+        return showAuthError("This phone number is already registered. Please Login.");
+      }
 
-    currentUser = newUser;
-    loadUserIntoUI(currentUser);
-    switchTab('home');
+      const newUser = {
+        name,
+        phone,
+        pin,
+        exam,
+        state,
+        isPremium: false,
+        createdAt: new Date().toISOString()
+      };
+
+      await userRef.set(newUser);
+      safeStorage.setItem('tep_current_user', JSON.stringify(newUser));
+      currentUser = newUser;
+      loadUserIntoUI(currentUser);
+      switchTab('home');
+    } catch (err) {
+      showAuthError("Database error: Check your Firebase Config keys.");
+    }
   }
 
-  function handleLogin() {
+  async function handleLogin() {
     const phone = document.getElementById('login-phone').value.trim();
     const pin = document.getElementById('login-pin').value.trim();
 
     if (!/^\d{10}$/.test(phone)) return showAuthError("Enter a valid 10-digit phone number.");
-    const users = JSON.parse(localStorage.getItem('tep_users') || '{}');
-    const user = users[phone];
 
-    if (!user || user.pin !== pin) {
-      return showAuthError("Invalid phone number or PIN. New here? Tap 'New Student'.");
+    try {
+      const doc = await db.collection('students').doc(phone).get();
+      if (!doc.exists || doc.data().pin !== pin) {
+        return showAuthError("Invalid phone number or PIN. New here? Tap 'New Student'.");
+      }
+
+      const user = doc.data();
+      safeStorage.setItem('tep_current_user', JSON.stringify(user));
+      currentUser = user;
+      loadUserIntoUI(currentUser);
+      switchTab('home');
+    } catch (err) {
+      showAuthError("Database error: Check your Firebase Config keys.");
     }
-
-    localStorage.setItem('tep_current_user', JSON.stringify(user));
-    currentUser = user;
-    loadUserIntoUI(currentUser);
-    switchTab('home');
   }
 
   function handleLogout() {
-    localStorage.removeItem('tep_current_user');
+    safeStorage.removeItem('tep_current_user');
     currentUser = null;
     document.getElementById('floating-nav').classList.remove('show');
     document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
@@ -874,13 +950,14 @@
 
   function loadUserIntoUI(user) {
     const initials = user.name.split(' ').map(w => w[0]).join('').substring(0,2).toUpperCase();
-    document.getElementById('user-greeting').innerText = `Hi, ${user.name.split(' ')[0]}`;
+    const badge = user.isPremium ? " 👑" : "";
+    document.getElementById('user-greeting').innerText = `Hi, ${user.name.split(' ')[0]}${badge}`;
     document.getElementById('user-sub-info').innerText = `${user.exam} • ${user.state}`;
     document.getElementById('user-avatar').innerText = initials;
-    document.getElementById('home-exam-pill').innerText = user.exam;
+    document.getElementById('home-exam-pill').innerText = user.isPremium ? "PRO MEMBER 👑" : user.exam;
 
     document.getElementById('prof-avatar').innerText = initials;
-    document.getElementById('prof-name').innerText = user.name;
+    document.getElementById('prof-name').innerText = user.name + badge;
     document.getElementById('prof-phone').innerText = `+91 ${user.phone}`;
     document.getElementById('prof-exam').innerText = user.exam;
     document.getElementById('prof-state').innerText = user.state;
@@ -920,43 +997,53 @@
     renderNotes();
   }
 
+  function hasAccess(isFree) {
+    return isFree || (currentUser && currentUser.isPremium === true);
+  }
+
   function renderNotes() {
     const list = document.getElementById('notes-list');
     const filtered = selectedExam === 'ALL' ? notesData : notesData.filter(n => n.exam === selectedExam);
-    list.innerHTML = filtered.map(n => `
-      <div class="lesson-card" onclick="openNote('${n.pdfUrl}', ${n.isFree})">
-        <div class="lesson-icon" style="background:${n.bg};">${n.icon}</div>
-        <div class="lesson-info">
-          <div class="lesson-title">${n.title}</div>
-          <div class="lesson-meta">${n.exam} • ${n.subject}</div>
+    list.innerHTML = filtered.map(n => {
+      const unlocked = hasAccess(n.isFree);
+      return `
+        <div class="lesson-card" onclick="openNote('${n.pdfUrl}', ${unlocked})">
+          <div class="lesson-icon" style="background:${n.bg};">${n.icon}</div>
+          <div class="lesson-info">
+            <div class="lesson-title">${n.title}</div>
+            <div class="lesson-meta">${n.exam} • ${n.subject}</div>
+          </div>
+          <span class="${unlocked ? 'tag-free' : 'tag-pro'}">${n.isFree ? 'FREE' : (unlocked ? 'UNLOCKED' : 'PRO 🔒')}</span>
         </div>
-        <span class="${n.isFree ? 'tag-free' : 'tag-pro'}">${n.isFree ? 'FREE' : 'PRO'}</span>
-      </div>
-    `).join('');
+      `;
+    }).join('');
   }
 
-  function openNote(url, isFree) {
-    if (isFree) window.open(url, '_blank');
+  function openNote(url, unlocked) {
+    if (unlocked) window.open(url, '_blank');
     else openModal();
   }
 
   function renderTests() {
     const list = document.getElementById('tests-list');
-    list.innerHTML = testsData.map(t => `
-      <div class="lesson-card" onclick="startTest(${t.id})">
-        <div class="lesson-icon" style="background: var(--accent-soft);">📝</div>
-        <div class="lesson-info">
-          <div class="lesson-title">${t.title}</div>
-          <div class="lesson-meta">${t.exam} • ${t.durationMinutes} Mins • -${t.negativeMarking} Neg.</div>
+    list.innerHTML = testsData.map(t => {
+      const unlocked = hasAccess(t.isFree);
+      return `
+        <div class="lesson-card" onclick="startTest(${t.id})">
+          <div class="lesson-icon" style="background: var(--accent-soft);">📝</div>
+          <div class="lesson-info">
+            <div class="lesson-title">${t.title}</div>
+            <div class="lesson-meta">${t.exam} • ${t.durationMinutes} Mins • -${t.negativeMarking} Neg.</div>
+          </div>
+          <span class="${unlocked ? 'tag-free' : 'tag-pro'}">${unlocked ? 'START' : 'PRO 🔒'}</span>
         </div>
-        <span class="${t.isFree ? 'tag-free' : 'tag-pro'}">${t.isFree ? 'START' : 'PRO'}</span>
-      </div>
-    `).join('');
+      `;
+    }).join('');
   }
 
   function startTest(testId) {
     const test = testsData.find(t => t.id === testId);
-    if (!test.isFree) { openModal(); return; }
+    if (!hasAccess(test.isFree)) { openModal(); return; }
 
     activeTest = test;
     currentQIndex = 0;
@@ -1015,7 +1102,7 @@
   function nextQuestion() { if (currentQIndex < activeTest.questions.length - 1) { currentQIndex++; renderQuestion(); } }
   function prevQuestion() { if (currentQIndex > 0) { currentQIndex--; renderQuestion(); } }
 
-  function submitTest() {
+  async function submitTest() {
     clearInterval(timerInterval);
     let correct = 0, wrong = 0, skipped = 0;
     const topicStats = {};
@@ -1033,6 +1120,7 @@
     const attempted = correct + wrong;
     const accuracy = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
 
+    const weakTopics = [];
     document.getElementById('res-score').innerText = `${score.toFixed(2)} / ${activeTest.questions.length}`;
     document.getElementById('res-accuracy').innerText = `Accuracy: ${accuracy}%`;
     document.getElementById('res-correct').innerText = correct;
@@ -1043,6 +1131,7 @@
       const t = topicStats[topic];
       const pct = Math.round((t.correct / t.total) * 100);
       const isWeak = pct < 50;
+      if (isWeak) weakTopics.push(topic);
       return `
         <div class="weak-row">
           <div>
@@ -1054,6 +1143,22 @@
       `;
     }).join('');
 
+    // Save result to Firebase Firestore
+    if (currentUser && currentUser.phone) {
+      try {
+        await db.collection('results').add({
+          studentName: currentUser.name,
+          studentPhone: currentUser.phone,
+          testTitle: activeTest.title,
+          score: Number(score.toFixed(2)),
+          totalMarks: activeTest.questions.length,
+          accuracy: accuracy,
+          weakTopics: weakTopics,
+          submittedAt: new Date().toISOString()
+        });
+      } catch (e) {}
+    }
+
     document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
     document.getElementById('screen-result').classList.add('active');
     document.getElementById('floating-nav').classList.add('show');
@@ -1064,7 +1169,8 @@
 
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("./sw.js").catch(() => {});
+      try { navigator.serviceWorker.register("./sw.js").catch(() => {}); }
+      catch (e) {}
     });
   }
 </script>
