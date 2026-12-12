@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Teacher Exam Pathshala</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#c81d82" />
+  <link rel="apple-touch-icon" href="icon.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f5f4f8;
+      --surface: #ffffff;
+      --accent: #c81d82;
+      --accent-soft: #f7e6f0;
+      --lavender: #efe7f4;
+      --mint: #e6f6ee;
+      --peach: #fef0e6;
+      --text: #18181b;
+      --muted: #71717a;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --border: #e7e5ee;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 100px;
+    }
+
+    .app-shell {
+      max-width: 460px;
+      margin: 0 auto;
+      min-height: 100vh;
+      position: relative;
+      padding: 18px 18px 0;
+    }
+
+    .screen { display: none; animation: fadeIn 0.25s ease; }
+    .screen.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ================= WELCOME SCREEN ================= */
+    .welcome-wrap {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: calc(100vh - 36px);
+      padding-bottom: 20px;
+    }
+
+    .welcome-hero {
+      background: linear-gradient(145deg, #efe7f4 0%, #f9e6f0 50%, #e6f6ee 100%);
+      border-radius: 32px;
+      height: 290px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 22px;
+    }
+
+    .hero-badge {
+      background: rgba(255,255,255,0.88);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    .hero-emoji-art { font-size: 4.4rem; line-height: 1; }
+
+    .welcome-card {
+      background: var(--surface);
+      border-radius: 32px;
+      padding: 26px 22px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+    }
+
+    .welcome-card h1 { font-size: 1.6rem; font-weight: 800; line-height: 1.25; margin-bottom: 10px; }
+    .welcome-card p { font-size: 0.86rem; color: var(--muted); line-height: 1.5; margin-bottom: 22px; }
+
+    .continue-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #efedf4;
+      border: none;
+      width: 100%;
+      padding: 8px 20px 8px 8px;
+      border-radius: 40px;
+      cursor: pointer;
+    }
+
+    .continue-check {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .continue-text { font-weight: 700; font-size: 0.95rem; color: var(--text); }
+    .continue-arrows { color: var(--muted); font-weight: 700; letter-spacing: 3px; }
+
+    /* ================= AUTH (LOGIN & REGISTER) SCREEN ================= */
+    .auth-card {
+      background: var(--surface);
+      border-radius: 28px;
+      padding: 24px 20px;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.04);
+      margin-top: 10px;
+    }
+
+    .auth-tabs {
+      display: flex;
+      background: var(--bg);
+      padding: 5px;
+      border-radius: 18px;
+      margin-bottom: 20px;
+    }
+
+    .auth-tab {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      border-radius: 14px;
+      background: transparent;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .auth-tab.active {
+      background: var(--accent);
+      color: white;
+      box-shadow: 0 4px 12px rgba(200,29,130,0.25);
+    }
+
+    .form-group { margin-bottom: 14px; text-align: left; }
+    .form-group label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 0.9rem;
+      color: var(--text);
+      outline: none;
+    }
+    .form-input:focus { border-color: var(--accent); background: white; }
+
+    .error-msg {
+      color: var(--danger);
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+      display: none;
+    }
+
+    /* ================= TOP HEADER ================= */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .icon-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1.1rem;
+      color: var(--text);
+    }
+
+    .avatar-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--surface);
+      cursor: pointer;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 18px 0 12px;
+    }
+    .section-head h2 { font-size: 1.05rem; font-weight: 700; }
+
+    .section-pill {
+      background: var(--surface);
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    /* ================= FEATURED CARD ================= */
+    .featured-card {
+      background: var(--surface);
+      border-radius: 26px;
+      padding: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.04);
+    }
+
+    .live-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--success);
+      margin-bottom: 6px;
+    }
+    .live-dot::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--success);
+    }
+
+    .featured-title { font-size: 1.08rem; font-weight: 800; margin-bottom: 4px; }
+    .featured-sub { font-size: 0.76rem; color: var(--muted); margin-bottom: 12px; }
+    .progress-label { font-size: 0.72rem; font-weight: 700; color: var(--accent); margin-bottom: 5px; }
+    .progress-track { width: 140px; height: 6px; background: var(--accent-soft); border-radius: 10px; overflow: hidden; margin-bottom: 14px; }
+    .progress-fill { width: 60%; height: 100%; background: var(--accent); border-radius: 10px; }
+
+    .play-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: white;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(200, 29, 130, 0.35);
+    }
+
+    .featured-art {
+      width: 92px;
+      height: 92px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, var(--lavender), var(--accent-soft));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.6rem;
+      flex-shrink: 0;
+    }
+
+    /* ================= WEEKLY SCHEDULE ================= */
+    .week-strip {
+      display: flex;
+      justify-content: space-between;
+      background: var(--surface);
+      padding: 10px 8px;
+      border-radius: 24px;
+    }
+
+    .day-pill {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 62px;
+      border-radius: 22px;
+      cursor: pointer;
+    }
+    .day-pill span:first-child { font-size: 0.7rem; color: var(--muted); margin-bottom: 4px; }
+    .day-pill span:last-child { font-size: 0.88rem; font-weight: 700; }
+    .day-pill.active { background: var(--accent); color: white; }
+    .day-pill.active span:first-child { color: rgba(255,255,255,0.85); }
+
+    /* ================= EXAM PILLS & CARDS ================= */
+    .exam-pills { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 12px; }
+    .e-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .e-pill.active { background: var(--accent); color: white; border-color: var(--accent); }
+
+    .lesson-card {
+      background: var(--surface);
+      border-radius: 22px;
+      padding: 14px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+    }
+
+    .lesson-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+    .lesson-info { flex: 1; }
+    .lesson-title { font-size: 0.9rem; font-weight: 700; margin-bottom: 3px; }
+    .lesson-meta { font-size: 0.74rem; color: var(--muted); }
+
+    .tag-free { background: var(--mint); color: var(--success); font-size: 0.68rem; font-weight: 800; padding: 4px 10px; border-radius: 12px; }
+    .tag-pro { background: var(--accent-soft); color: var(--accent); font-size: 0.68rem; font-weight: 800; padding: 4px 10px; border-radius: 12px; }
+
+    .detail-banner { background: var(--lavender); border-radius: 26px; padding: 20px; margin-bottom: 18px; }
+    .detail-chip { display: inline-flex; background: rgba(255,255,255,0.75); padding: 6px 12px; border-radius: 16px; font-size: 0.74rem; font-weight: 700; margin-bottom: 10px; }
+    .detail-banner h2 { font-size: 1.2rem; font-weight: 800; margin-bottom: 4px; }
+    .detail-banner p { font-size: 0.8rem; color: var(--muted); }
+
+    /* ================= MOCK TEST ENGINE ================= */
+    .test-header { display: flex; justify-content: space-between; align-items: center; background: var(--surface); padding: 12px 16px; border-radius: 20px; margin-bottom: 14px; }
+    .timer-pill { background: #fee2e2; color: var(--danger); padding: 5px 12px; border-radius: 14px; font-weight: 800; font-size: 0.88rem; }
+    .palette { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .p-btn { width: 34px; height: 34px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); font-weight: 700; cursor: pointer; }
+    .p-btn.current { border: 2px solid var(--accent); color: var(--accent); }
+    .p-btn.answered { background: var(--accent); color: white; border-color: var(--accent); }
+
+    .q-card { background: var(--surface); border-radius: 24px; padding: 18px; margin-bottom: 14px; }
+    .opt-btn { display: block; width: 100%; text-align: left; padding: 13px 14px; margin-bottom: 8px; border-radius: 16px; border: 1px solid var(--border); background: var(--bg); font-size: 0.88rem; cursor: pointer; }
+    .opt-btn.selected { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 700; }
+
+    .btn-row { display: flex; gap: 10px; }
+    .btn { flex: 1; padding: 13px; border-radius: 18px; border: none; font-weight: 700; font-size: 0.88rem; cursor: pointer; }
+    .btn-primary { background: var(--accent); color: white; box-shadow: 0 6px 14px rgba(200,29,130,0.25); }
+    .btn-soft { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+    .btn-danger { background: var(--danger); color: white; width: 100%; margin-top: 10px; }
+
+    /* ================= RESULT ================= */
+    .score-banner { background: linear-gradient(135deg, var(--accent), #9d1767); color: white; border-radius: 26px; padding: 22px; text-align: center; margin-bottom: 14px; }
+    .score-num { font-size: 2.2rem; font-weight: 800; margin: 4px 0; }
+    .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+    .stat-box { background: var(--surface); padding: 12px; border-radius: 20px; text-align: center; }
+    .stat-box strong { font-size: 1.2rem; display: block; }
+    .stat-box span { font-size: 0.72rem; color: var(--muted); }
+    .weak-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--border); }
+
+    /* ================= FLOATING BOTTOM NAV ================= */
+    .floating-nav {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 36px);
+      max-width: 420px;
+      background: var(--surface);
+      border-radius: 32px;
+      padding: 8px;
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 12px 32px rgba(24, 24, 27, 0.12);
+      z-index: 100;
+    }
+    .floating-nav.show { display: flex; }
+
+    .f-nav-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 24px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .f-nav-btn span.label { display: none; }
+    .f-nav-btn.active { background: var(--accent); color: white; padding: 10px 18px; }
+    .f-nav-btn.active span.label { display: inline; }
+
+    /* ================= MODAL ================= */
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 24, 27, 0.55);
+      backdrop-filter: blur(4px);
+      justify-content: center;
+      align-items: center;
+      z-index: 200;
+      padding: 20px;
+    }
+    .modal-bg.show { display: flex; }
+    .modal-card { background: var(--surface); border-radius: 28px; padding: 24px; max-width: 360px; width: 100%; text-align: center; }
+  </style>
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- 1. WELCOME SCREEN -->
+  <div id="screen-welcome" class="screen active">
+    <div class="welcome-wrap">
+      <div class="welcome-hero">
+        <span class="hero-badge">PGT & TGT Computer Science</span>
+        <div class="hero-emoji-art">👩‍💻📚</div>
+      </div>
+
+      <div class="welcome-card">
+        <h1>Thrilled to Join Your Learning Journey!</h1>
+        <p>Crack BPSC TRE, DSSSB, KVS & NVS Computer Science exams with timed mock tests, crisp PDF notes, and smart weak-area tracking.</p>
+        <button class="continue-pill" onclick="goToAuth()">
+          <span class="continue-check">✓</span>
+          <span class="continue-text">Continue</span>
+          <span class="continue-arrows">›››</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. STUDENT LOGIN & REGISTRATION SCREEN -->
+  <div id="screen-auth" class="screen">
+    <div style="text-align: center; margin: 12px 0 18px;">
+      <span class="hero-badge">Teacher Exam Pathshala</span>
+      <h2 style="font-size: 1.4rem; font-weight: 800; margin-top: 6px;">Student Portal</h2>
+      <p style="font-size: 0.82rem; color: var(--muted); margin-top: 4px;">Login or register to access free notes & mock tests</p>
+    </div>
+
+    <div class="auth-card">
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tab-login" onclick="switchAuthMode('login')">Login</button>
+        <button class="auth-tab" id="tab-register" onclick="switchAuthMode('register')">New Student</button>
+      </div>
+
+      <div id="auth-error" class="error-msg"></div>
+
+      <!-- LOGIN FORM -->
+      <div id="form-login">
+        <div class="form-group">
+          <label>Phone Number (10 Digits)</label>
+          <input type="tel" id="login-phone" class="form-input" maxlength="10" placeholder="e.g. 9876543210" />
+        </div>
+        <div class="form-group">
+          <label>4-Digit PIN</label>
+          <input type="password" id="login-pin" class="form-input" maxlength="4" placeholder="Enter your 4-digit PIN" />
+        </div>
+        <button class="btn btn-primary" style="width: 100%; margin-top: 6px;" onclick="handleLogin()">Login to Pathshala</button>
+      </div>
+
+      <!-- REGISTRATION FORM -->
+      <div id="form-register" style="display: none;">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="reg-name" class="form-input" placeholder="Enter your full name" />
+        </div>
+        <div class="form-group">
+          <label>Phone Number (10 Digits)</label>
+          <input type="tel" id="reg-phone" class="form-input" maxlength="10" placeholder="e.g. 9876543210" />
+        </div>
+        <div class="form-group">
+          <label>Create 4-Digit PIN</label>
+          <input type="password" id="reg-pin" class="form-input" maxlength="4" placeholder="e.g. 1234" />
+        </div>
+        <div class="form-group">
+          <label>Preparing For Exam</label>
+          <select id="reg-exam" class="form-input">
+            <option value="BPSC TRE">BPSC TRE (PGT Computer Science)</option>
+            <option value="DSSSB">DSSSB (TGT / PGT CS)</option>
+            <option value="KVS">KVS / NVS (PGT CS)</option>
+            <option value="Other State">Other State Computer Teacher</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>State / Location</label>
+          <select id="reg-state" class="form-input">
+            <option value="Bihar">Bihar</option>
+            <option value="Delhi">Delhi NCR</option>
+            <option value="Uttar Pradesh">Uttar Pradesh</option>
+            <option value="Jharkhand">Jharkhand</option>
+            <option value="Rajasthan">Rajasthan</option>
+            <option value="Madhya Pradesh">Madhya Pradesh</option>
+            <option value="Haryana">Haryana</option>
+            <option value="West Bengal">West Bengal</option>
+            <option value="Other">Other State</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" style="width: 100%; margin-top: 6px;" onclick="handleRegister()">Create Free Account</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. HOME DASHBOARD SCREEN -->
+  <div id="screen-home" class="screen">
+    <div class="top-bar">
+      <button class="icon-circle" onclick="switchTab('notes')" title="Subjects">⊞</button>
+      <div style="text-align: center;">
+        <div id="user-greeting" style="font-size: 0.92rem; font-weight: 800;">Welcome, Student</div>
+        <div id="user-sub-info" style="font-size: 0.72rem; color: var(--muted); font-weight: 600;">Target: BPSC TRE</div>
+      </div>
+      <div class="avatar-circle" id="user-avatar" onclick="switchTab('profile')" title="Profile">CS</div>
+    </div>
+
+    <div class="section-head" style="margin-top: 4px;">
+      <h2>Today's Focus</h2>
+      <span class="section-pill" id="home-exam-pill">BPSC TRE</span>
+    </div>
+
+    <div class="featured-card">
+      <div>
+        <div class="live-dot">Ready to Attempt</div>
+        <div class="featured-title">BPSC TRE CS Mock #1</div>
+        <div class="featured-sub">Batch: PGT/TGT CS (2026)</div>
+        <div class="progress-label">Step 03/05</div>
+        <div class="progress-track"><div class="progress-fill"></div></div>
+        <button class="play-btn" onclick="startTest(1)" title="Start Mock Test">▶</button>
+      </div>
+      <div class="featured-art">💻</div>
+    </div>
+
+    <div class="section-head">
+      <h2>Study Schedule</h2>
+      <span class="section-pill">Dec 2026 ▾</span>
+    </div>
+
+    <div class="week-strip">
+      <div class="day-pill" onclick="selectDay(this)"><span>Sun</span><span>13</span></div>
+      <div class="day-pill" onclick="selectDay(this)"><span>Mon</span><span>14</span></div>
+      <div class="day-pill" onclick="selectDay(this)"><span>Tue</span><span>15</span></div>
+      <div class="day-pill" onclick="selectDay(this)"><span>Wed</span><span>16</span></div>
+      <div class="day-pill" onclick="selectDay(this)"><span>Thu</span><span>17</span></div>
+      <div class="day-pill" onclick="selectDay(this)"><span>Fri</span><span>18</span></div>
+      <div class="day-pill active" onclick="selectDay(this)"><span>Sat</span><span>12</span></div>
+    </div>
+
+    <div class="section-head">
+      <h2>Quick Modules</h2>
+      <span class="section-pill" onclick="switchTab('notes')" style="cursor:pointer;">See all</span>
+    </div>
+
+    <div class="lesson-card" onclick="switchTab('notes')">
+      <div class="lesson-icon" style="background: var(--lavender);">📘</div>
+      <div class="lesson-info">
+        <div class="lesson-title">Digital Electronics & K-Map</div>
+        <div class="lesson-meta">PDF Notes • BPSC TRE / KVS</div>
+      </div>
+      <span class="tag-free">FREE</span>
+    </div>
+
+    <div class="lesson-card" onclick="switchTab('tests')">
+      <div class="lesson-icon" style="background: var(--peach);">⏱️</div>
+      <div class="lesson-info">
+        <div class="lesson-title">Timed Mock Tests & Weak Areas</div>
+        <div class="lesson-meta">Negative Marking • Instant Result</div>
+      </div>
+      <span class="tag-pro">START</span>
+    </div>
+  </div>
+
+  <!-- 4. STUDY NOTES SCREEN -->
+  <div id="screen-notes" class="screen">
+    <div class="top-bar">
+      <button class="icon-circle" onclick="switchTab('home')">‹</button>
+      <div style="font-weight: 800; font-size: 1rem;">Study Notes & PDFs</div>
+      <div class="avatar-circle" onclick="switchTab('profile')">👤</div>
+    </div>
+
+    <div class="detail-banner">
+      <div class="detail-chip">✓ NCERT 11-12 + Graduate CS</div>
+      <h2>Complete CS Revision</h2>
+      <p>Structured chapter-wise PDFs for OS, DBMS, Python, Networks & Digital Logic.</p>
+    </div>
+
+    <div class="exam-pills">
+      <button class="e-pill active" onclick="filterExam('ALL', this)">All Exams</button>
+      <button class="e-pill" onclick="filterExam('BPSC TRE', this)">BPSC TRE</button>
+      <button class="e-pill" onclick="filterExam('DSSSB', this)">DSSSB</button>
+      <button class="e-pill" onclick="filterExam('KVS', this)">KVS / NVS</button>
+    </div>
+
+    <div id="notes-list"></div>
+  </div>
+
+  <!-- 5. MOCK TESTS SCREEN -->
+  <div id="screen-tests" class="screen">
+    <div class="top-bar">
+      <button class="icon-circle" onclick="switchTab('home')">‹</button>
+      <div style="font-weight: 800; font-size: 1rem;">Mock Tests</div>
+      <div class="avatar-circle" onclick="switchTab('profile')">👤</div>
+    </div>
+
+    <div class="detail-banner" style="background: var(--accent-soft);">
+      <div class="detail-chip">⏱️ Real Exam Simulator</div>
+      <h2>Practice & Weak Areas</h2>
+      <p>Includes countdown timer, negative marking, and automatic topic-wise analysis.</p>
+    </div>
+
+    <div id="tests-list"></div>
+  </div>
+
+  <!-- 6. STUDENT PROFILE SCREEN -->
+  <div id="screen-profile" class="screen">
+    <div class="top-bar">
+      <button class="icon-circle" onclick="switchTab('home')">‹</button>
+      <div style="font-weight: 800; font-size: 1rem;">My Profile</div>
+      <div style="width: 44px;"></div>
+    </div>
+
+    <div class="q-card" style="text-align: center;">
+      <div class="avatar-circle" id="prof-avatar" style="width: 68px; height: 68px; font-size: 1.4rem; margin: 0 auto 12px;">CS</div>
+      <h3 id="prof-name" style="font-size: 1.15rem; font-weight: 800;">Student Name</h3>
+      <p id="prof-phone" style="font-size: 0.82rem; color: var(--muted); margin-bottom: 14px;">+91 XXXXXXXXXX</p>
+
+      <div style="display: flex; justify-content: center; gap: 8px; margin-bottom: 18px;">
+        <span class="tag-pro" id="prof-exam">BPSC TRE</span>
+        <span class="tag-free" id="prof-state">Bihar</span>
+      </div>
+
+      <button class="btn btn-primary" style="width: 100%; margin-bottom: 10px;" onclick="openModal()">Upgrade to Pro Pass</button>
+      <button class="btn btn-soft" style="width: 100%; color: var(--danger);" onclick="handleLogout()">Logout</button>
+    </div>
+  </div>
+
+  <!-- 7. LIVE EXAM SCREEN -->
+  <div id="screen-exam" class="screen">
+    <div class="test-header">
+      <span id="exam-title-bar" style="font-weight: 800; font-size: 0.9rem;">Mock Test</span>
+      <span class="timer-pill" id="timer-display">05:00</span>
+    </div>
+
+    <div class="palette" id="question-palette"></div>
+
+    <div class="q-card">
+      <div id="q-topic-badge" style="font-size: 0.75rem; font-weight: 700; color: var(--accent); margin-bottom: 8px;"></div>
+      <div id="q-text" style="font-size: 0.98rem; font-weight: 700; line-height: 1.45; margin-bottom: 16px;"></div>
+      <div id="options-container"></div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-soft" onclick="prevQuestion()">Previous</button>
+      <button class="btn btn-primary" onclick="nextQuestion()">Next</button>
+    </div>
+    <button class="btn btn-danger" onclick="submitTest()">Submit Test</button>
+  </div>
+
+  <!-- 8. RESULT SCREEN -->
+  <div id="screen-result" class="screen">
+    <div class="score-banner">
+      <div style="font-size: 0.82rem; opacity: 0.9;">Final Score</div>
+      <div class="score-num" id="res-score">0 / 0</div>
+      <div id="res-accuracy" style="font-size: 0.82rem; font-weight: 600;"></div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-box"><strong style="color: var(--success);" id="res-correct">0</strong><span>Correct</span></div>
+      <div class="stat-box"><strong style="color: var(--danger);" id="res-wrong">0</strong><span>Wrong</span></div>
+      <div class="stat-box"><strong style="color: var(--muted);" id="res-skip">0</strong><span>Skipped</span></div>
+    </div>
+
+    <div class="q-card">
+      <div style="font-weight: 800; font-size: 0.95rem; margin-bottom: 4px;">Weak Area Analysis</div>
+      <div style="font-size: 0.75rem; color: var(--muted); margin-bottom: 10px;">Topics under 50% accuracy need revision.</div>
+      <div id="weak-area-list"></div>
+    </div>
+
+    <button class="btn btn-primary" style="width: 100%;" onclick="switchTab('tests')">Back to Mock Tests</button>
+  </div>
+
+</div>
+
+<!-- FLOATING PILL BOTTOM NAV -->
+<nav class="floating-nav" id="floating-nav">
+  <button class="f-nav-btn active" id="nav-home" onclick="switchTab('home')">
+    <span>🏠</span><span class="label">Home</span>
+  </button>
+  <button class="f-nav-btn" id="nav-notes" onclick="switchTab('notes')">
+    <span>📘</span><span class="label">Notes</span>
+  </button>
+  <button class="f-nav-btn" id="nav-tests" onclick="switchTab('tests')">
+    <span>📝</span><span class="label">Tests</span>
+  </button>
+  <button class="f-nav-btn" id="nav-profile" onclick="switchTab('profile')">
+    <span>👤</span><span class="label">Profile</span>
+  </button>
+</nav>
+
+<!-- PREMIUM LOCK MODAL -->
+<div class="modal-bg" id="premium-modal">
+  <div class="modal-card">
+    <div style="font-size: 2.4rem; margin-bottom: 8px;">👑</div>
+    <h3 style="font-size: 1.15rem; font-weight: 800; margin-bottom: 8px;">Teacher Exam Pathshala Pro</h3>
+    <p style="font-size: 0.84rem; color: var(--muted); margin-bottom: 18px; line-height: 1.5;">
+      Unlock all PGT/TGT Computer Science PDF notes, full-length mock tests, and detailed solutions.
+    </p>
+    <button class="btn btn-primary" style="width: 100%; margin-bottom: 10px;" onclick="alert('Payment integration coming in the next step!')">Upgrade for ₹299 / 6 Months</button>
+    <button class="btn btn-soft" style="width: 100%;" onclick="closeModal()">Maybe Later</button>
+  </div>
+</div>
+
+<script>
+  // ================= DATA =================
+  const notesData = [
+    { title: "Digital Electronics: Logic Gates & K-Map", exam: "BPSC TRE", subject: "Digital Logic", icon: "🔌", bg: "#efe7f4", isFree: true, pdfUrl: "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf" },
+    { title: "DBMS: Normalization & SQL Joins", exam: "DSSSB", subject: "DBMS", icon: "🗄️", bg: "#e6f6ee", isFree: true, pdfUrl: "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf" },
+    { title: "Operating Systems: CPU Scheduling", exam: "KVS", subject: "OS", icon: "⚙️", bg: "#fef0e6", isFree: false, pdfUrl: "#" },
+    { title: "Python Complete Revision (NCERT 11-12)", exam: "BPSC TRE", subject: "Python", icon: "🐍", bg: "#f7e6f0", isFree: false, pdfUrl: "#" }
+  ];
+
+  const testsData = [
+    {
+      id: 1,
+      title: "BPSC TRE CS Mini Mock #1",
+      exam: "BPSC TRE",
+      durationMinutes: 5,
+      negativeMarking: 0.25,
+      isFree: true,
+      questions: [
+        { q: "Which of the following is NOT a necessary condition for Deadlock?", options: ["Mutual Exclusion", "Hold and Wait", "Preemption", "Circular Wait"], answer: 2, topic: "Operating Systems" },
+        { q: "In DBMS, which normal form eliminates transitive dependency?", options: ["1NF", "2NF", "3NF", "BCNF"], answer: 2, topic: "DBMS" },
+        { q: "What is the 2's complement of the binary number 0101?", options: ["1010", "1011", "1101", "1001"], answer: 1, topic: "Digital Electronics" },
+        { q: "Which data type in Python is immutable?", options: ["List", "Dictionary", "Set", "Tuple"], answer: 3, topic: "Python" },
+        { q: "Which SQL command removes all rows without deleting table structure?", options: ["DROP", "TRUNCATE", "REMOVE", "ALTER"], answer: 1, topic: "DBMS" }
+      ]
+    },
+    { id: 2, title: "DSSSB PGT CS Full-Length Mock #1", exam: "DSSSB", durationMinutes: 120, negativeMarking: 0.25, isFree: false, questions: [] }
+  ];
+
+  // ================= AUTH LOGIC =================
+  let currentUser = JSON.parse(localStorage.getItem('tep_current_user') || 'null');
+
+  window.onload = () => {
+    if (currentUser) {
+      loadUserIntoUI(currentUser);
+      switchTab('home');
+    }
+  };
+
+  function goToAuth() {
+    if (currentUser) {
+      loadUserIntoUI(currentUser);
+      switchTab('home');
+    } else {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById('screen-auth').classList.add('active');
+    }
+  }
+
+  function switchAuthMode(mode) {
+    document.getElementById('auth-error').style.display = 'none';
+    document.getElementById('tab-login').classList.toggle('active', mode === 'login');
+    document.getElementById('tab-register').classList.toggle('active', mode === 'register');
+    document.getElementById('form-login').style.display = mode === 'login' ? 'block' : 'none';
+    document.getElementById('form-register').style.display = mode === 'register' ? 'block' : 'none';
+  }
+
+  function showAuthError(msg) {
+    const el = document.getElementById('auth-error');
+    el.innerText = msg;
+    el.style.display = 'block';
+  }
+
+  function handleRegister() {
+    const name = document.getElementById('reg-name').value.trim();
+    const phone = document.getElementById('reg-phone').value.trim();
+    const pin = document.getElementById('reg-pin').value.trim();
+    const exam = document.getElementById('reg-exam').value;
+    const state = document.getElementById('reg-state').value;
+
+    if (!name) return showAuthError("Please enter your full name.");
+    if (!/^\d{10}$/.test(phone)) return showAuthError("Please enter a valid 10-digit phone number.");
+    if (!/^\d{4}$/.test(pin)) return showAuthError("Please create a 4-digit numeric PIN.");
+
+    const users = JSON.parse(localStorage.getItem('tep_users') || '{}');
+    if (users[phone]) return showAuthError("This phone number is already registered. Please Login.");
+
+    const newUser = { name, phone, pin, exam, state };
+    users[phone] = newUser;
+    localStorage.setItem('tep_users', JSON.stringify(users));
+    localStorage.setItem('tep_current_user', JSON.stringify(newUser));
+
+    currentUser = newUser;
+    loadUserIntoUI(currentUser);
+    switchTab('home');
+  }
+
+  function handleLogin() {
+    const phone = document.getElementById('login-phone').value.trim();
+    const pin = document.getElementById('login-pin').value.trim();
+
+    if (!/^\d{10}$/.test(phone)) return showAuthError("Enter a valid 10-digit phone number.");
+    const users = JSON.parse(localStorage.getItem('tep_users') || '{}');
+    const user = users[phone];
+
+    if (!user || user.pin !== pin) {
+      return showAuthError("Invalid phone number or PIN. New here? Tap 'New Student'.");
+    }
+
+    localStorage.setItem('tep_current_user', JSON.stringify(user));
+    currentUser = user;
+    loadUserIntoUI(currentUser);
+    switchTab('home');
+  }
+
+  function handleLogout() {
+    localStorage.removeItem('tep_current_user');
+    currentUser = null;
+    document.getElementById('floating-nav').classList.remove('show');
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById('screen-auth').classList.add('active');
+  }
+
+  function loadUserIntoUI(user) {
+    const initials = user.name.split(' ').map(w => w[0]).join('').substring(0,2).toUpperCase();
+    document.getElementById('user-greeting').innerText = `Hi, ${user.name.split(' ')[0]}`;
+    document.getElementById('user-sub-info').innerText = `${user.exam} • ${user.state}`;
+    document.getElementById('user-avatar').innerText = initials;
+    document.getElementById('home-exam-pill').innerText = user.exam;
+
+    document.getElementById('prof-avatar').innerText = initials;
+    document.getElementById('prof-name').innerText = user.name;
+    document.getElementById('prof-phone').innerText = `+91 ${user.phone}`;
+    document.getElementById('prof-exam').innerText = user.exam;
+    document.getElementById('prof-state').innerText = user.state;
+  }
+
+  // ================= APP LOGIC =================
+  let selectedExam = "ALL";
+  let activeTest = null;
+  let currentQIndex = 0;
+  let userAnswers = [];
+  let timerInterval = null;
+  let timeLeftSeconds = 0;
+
+  function selectDay(el) {
+    document.querySelectorAll('.day-pill').forEach(d => d.classList.remove('active'));
+    el.classList.add('active');
+  }
+
+  function switchTab(tab) {
+    clearInterval(timerInterval);
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.f-nav-btn').forEach(b => b.classList.remove('active'));
+
+    document.getElementById('screen-' + tab).classList.add('active');
+    const navBtn = document.getElementById('nav-' + tab);
+    if (navBtn) navBtn.classList.add('active');
+    document.getElementById('floating-nav').classList.add('show');
+
+    if (tab === 'notes') renderNotes();
+    if (tab === 'tests') renderTests();
+  }
+
+  function filterExam(exam, btn) {
+    selectedExam = exam;
+    document.querySelectorAll('.e-pill').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    renderNotes();
+  }
+
+  function renderNotes() {
+    const list = document.getElementById('notes-list');
+    const filtered = selectedExam === 'ALL' ? notesData : notesData.filter(n => n.exam === selectedExam);
+    list.innerHTML = filtered.map(n => `
+      <div class="lesson-card" onclick="openNote('${n.pdfUrl}', ${n.isFree})">
+        <div class="lesson-icon" style="background:${n.bg};">${n.icon}</div>
+        <div class="lesson-info">
+          <div class="lesson-title">${n.title}</div>
+          <div class="lesson-meta">${n.exam} • ${n.subject}</div>
+        </div>
+        <span class="${n.isFree ? 'tag-free' : 'tag-pro'}">${n.isFree ? 'FREE' : 'PRO'}</span>
+      </div>
+    `).join('');
+  }
+
+  function openNote(url, isFree) {
+    if (isFree) window.open(url, '_blank');
+    else openModal();
+  }
+
+  function renderTests() {
+    const list = document.getElementById('tests-list');
+    list.innerHTML = testsData.map(t => `
+      <div class="lesson-card" onclick="startTest(${t.id})">
+        <div class="lesson-icon" style="background: var(--accent-soft);">📝</div>
+        <div class="lesson-info">
+          <div class="lesson-title">${t.title}</div>
+          <div class="lesson-meta">${t.exam} • ${t.durationMinutes} Mins • -${t.negativeMarking} Neg.</div>
+        </div>
+        <span class="${t.isFree ? 'tag-free' : 'tag-pro'}">${t.isFree ? 'START' : 'PRO'}</span>
+      </div>
+    `).join('');
+  }
+
+  function startTest(testId) {
+    const test = testsData.find(t => t.id === testId);
+    if (!test.isFree) { openModal(); return; }
+
+    activeTest = test;
+    currentQIndex = 0;
+    userAnswers = new Array(test.questions.length).fill(null);
+    timeLeftSeconds = test.durationMinutes * 60;
+
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById('screen-exam').classList.add('active');
+    document.getElementById('floating-nav').classList.remove('show');
+    document.getElementById('exam-title-bar').innerText = test.title;
+
+    renderQuestion();
+    startTimer();
+  }
+
+  function startTimer() {
+    clearInterval(timerInterval);
+    updateTimerDisplay();
+    timerInterval = setInterval(() => {
+      timeLeftSeconds--;
+      updateTimerDisplay();
+      if (timeLeftSeconds <= 0) {
+        clearInterval(timerInterval);
+        alert("Time is up! Submitting test.");
+        submitTest();
+      }
+    }, 1000);
+  }
+
+  function updateTimerDisplay() {
+    const m = Math.floor(timeLeftSeconds / 60);
+    const s = timeLeftSeconds % 60;
+    document.getElementById('timer-display').innerText = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  }
+
+  function renderQuestion() {
+    const qObj = activeTest.questions[currentQIndex];
+    document.getElementById('q-topic-badge').innerText = `Q${currentQIndex + 1} of ${activeTest.questions.length} • ${qObj.topic}`;
+    document.getElementById('q-text').innerText = qObj.q;
+
+    document.getElementById('options-container').innerHTML = qObj.options.map((opt, idx) => `
+      <button class="opt-btn ${userAnswers[currentQIndex] === idx ? 'selected' : ''}" onclick="selectOption(${idx})">
+        ${String.fromCharCode(65 + idx)}. ${opt}
+      </button>
+    `).join('');
+
+    document.getElementById('question-palette').innerHTML = activeTest.questions.map((_, idx) => `
+      <button class="p-btn ${idx === currentQIndex ? 'current' : ''} ${userAnswers[idx] !== null ? 'answered' : ''}" onclick="jumpToQuestion(${idx})">
+        ${idx + 1}
+      </button>
+    `).join('');
+  }
+
+  function selectOption(idx) { userAnswers[currentQIndex] = idx; renderQuestion(); }
+  function jumpToQuestion(idx) { currentQIndex = idx; renderQuestion(); }
+  function nextQuestion() { if (currentQIndex < activeTest.questions.length - 1) { currentQIndex++; renderQuestion(); } }
+  function prevQuestion() { if (currentQIndex > 0) { currentQIndex--; renderQuestion(); } }
+
+  function submitTest() {
+    clearInterval(timerInterval);
+    let correct = 0, wrong = 0, skipped = 0;
+    const topicStats = {};
+
+    activeTest.questions.forEach((qObj, idx) => {
+      if (!topicStats[qObj.topic]) topicStats[qObj.topic] = { total: 0, correct: 0 };
+      topicStats[qObj.topic].total++;
+
+      if (userAnswers[idx] === null) skipped++;
+      else if (userAnswers[idx] === qObj.answer) { correct++; topicStats[qObj.topic].correct++; }
+      else wrong++;
+    });
+
+    const score = (correct * 1) - (wrong * activeTest.negativeMarking);
+    const attempted = correct + wrong;
+    const accuracy = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+
+    document.getElementById('res-score').innerText = `${score.toFixed(2)} / ${activeTest.questions.length}`;
+    document.getElementById('res-accuracy').innerText = `Accuracy: ${accuracy}%`;
+    document.getElementById('res-correct').innerText = correct;
+    document.getElementById('res-wrong').innerText = wrong;
+    document.getElementById('res-skip').innerText = skipped;
+
+    document.getElementById('weak-area-list').innerHTML = Object.keys(topicStats).map(topic => {
+      const t = topicStats[topic];
+      const pct = Math.round((t.correct / t.total) * 100);
+      const isWeak = pct < 50;
+      return `
+        <div class="weak-row">
+          <div>
+            <div style="font-weight: 700; font-size: 0.88rem;">${topic}</div>
+            <div style="font-size: 0.74rem; color: var(--muted);">${t.correct}/${t.total} Correct (${pct}%)</div>
+          </div>
+          <span class="${isWeak ? 'tag-pro' : 'tag-free'}">${isWeak ? 'WEAK AREA' : 'STRONG'}</span>
+        </div>
+      `;
+    }).join('');
+
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById('screen-result').classList.add('active');
+    document.getElementById('floating-nav').classList.add('show');
+  }
+
+  function openModal() { document.getElementById('premium-modal').classList.add('show'); }
+  function closeModal() { document.getElementById('premium-modal').classList.remove('show'); }
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    });
+  }
+</script>
+</body>
+</html>
