@@ -811,13 +811,23 @@
     }
   }
 
-  async function handleGoogleSignIn() {
+    async function handleGoogleSignIn() {
     document.getElementById('auth-error').style.display = 'none';
+    const provider = new firebase.auth.GoogleAuthProvider();
     try {
-      const provider = new firebase.auth.GoogleAuthProvider();
       const result = await auth.signInWithPopup(provider);
-      const fbUser = result.user;
+      await processSignedInUser(result.user);
+    } catch (err) {
+      if (err.code === 'auth/popup-blocked' || err.code === 'auth/cancelled-popup-request') {
+        auth.signInWithRedirect(provider);
+      } else {
+        showAuthError("Error: " + (err.code || err.message));
+      }
+    }
+  }
 
+  async function processSignedInUser(fbUser) {
+    try {
       const doc = await db.collection('students').doc(fbUser.uid).get();
       if (doc.exists) {
         currentUser = doc.data();
@@ -828,10 +838,11 @@
         pendingGoogleUser = fbUser;
         showProfileSetup(fbUser);
       }
-    } catch (err) {
-      showAuthError("Sign-in failed. Make sure Google Auth & your GitHub domain are enabled in Firebase.");
+    } catch (dbErr) {
+      showAuthError("Database Error: " + (dbErr.code || dbErr.message));
     }
   }
+
 
   function showProfileSetup(fbUser) {
     showScreen('screen-auth');
