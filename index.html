@@ -3,15 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="color-scheme" content="light only" />
   <title>Teacher Exam Pathshala</title>
   <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#c81d82" />
+  <meta name="theme-color" content="#ffffff" />
   <link rel="apple-touch-icon" href="icon.png" />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f5f4f8;
+      color-scheme: light only;
+      --bg: #ffffff;
       --surface: #ffffff;
+      --card-soft: #f7f6fb;
       --accent: #c81d82;
       --accent-soft: #f7e6f0;
       --lavender: #efe7f4;
@@ -34,9 +37,9 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    body {
-      background: var(--bg);
-      color: var(--text);
+    html, body {
+      background: #ffffff !important;
+      color: var(--text) !important;
       min-height: 100vh;
       padding-bottom: 105px;
     }
@@ -47,6 +50,7 @@
       min-height: 100vh;
       position: relative;
       padding: 16px 16px 0;
+      background: #ffffff;
     }
 
     .screen { display: none; animation: fadeIn 0.22s ease; }
@@ -59,6 +63,7 @@
       width: 42px; height: 42px; border-radius: 50%; background: var(--surface);
       border: 1px solid var(--border); display: flex; align-items: center; justify-content: center;
       cursor: pointer; font-size: 1.05rem; color: var(--text); position: relative; flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
     }
     .notif-dot { position: absolute; top: 8px; right: 9px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); border: 1.5px solid white; }
 
@@ -75,7 +80,7 @@
 
     /* ================= SEGMENTED 2-TAB PILL ================= */
     .seg-toggle {
-      display: flex; background: var(--surface); border: 1px solid var(--border);
+      display: flex; background: var(--card-soft); border: 1px solid var(--border);
       padding: 4px; border-radius: 28px; margin-bottom: 16px;
     }
     .seg-btn {
@@ -96,7 +101,7 @@
     }
 
     .stats-card {
-      background: var(--surface); border-radius: 22px; padding: 14px 10px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 14px 10px;
       display: grid; grid-template-columns: repeat(3, 1fr); text-align: center;
       box-shadow: 0 6px 18px rgba(0,0,0,0.03); margin-bottom: 14px;
     }
@@ -106,7 +111,7 @@
 
     /* ================= HERO & CARDS ================= */
     .featured-card {
-      background: var(--surface); border-radius: 24px; padding: 16px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 16px;
       display: flex; justify-content: space-between; align-items: center; gap: 12px;
       box-shadow: 0 8px 22px rgba(0,0,0,0.04);
     }
@@ -132,7 +137,7 @@
 
     .grid-tile {
       background: var(--surface); border-radius: 20px; padding: 14px 12px; cursor: pointer;
-      border: 1px solid var(--border); position: relative; box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+      border: 1px solid var(--border); position: relative; box-shadow: 0 4px 12px rgba(0,0,0,0.03);
     }
     .grid-tile.highlight { border: 1.5px solid #e6a8cd; background: #fdf7fb; }
     .tile-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
@@ -164,22 +169,18 @@
     .lesson-card {
       background: var(--surface); border-radius: 20px; padding: 13px 14px; margin-bottom: 10px;
       display: flex; align-items: center; gap: 12px; cursor: pointer; border: 1px solid var(--border);
+      box-shadow: 0 3px 10px rgba(0,0,0,0.02);
     }
     .lesson-info { flex: 1; }
     .lesson-title { font-size: 0.86rem; font-weight: 800; margin-bottom: 2px; }
     .lesson-meta { font-size: 0.72rem; color: var(--muted); }
 
     /* ================= FORMS & AUTH ================= */
-    .card-white { background: var(--surface); border-radius: 24px; padding: 20px 18px; box-shadow: 0 8px 22px rgba(0,0,0,0.03); margin-bottom: 14px; }
-    .google-btn {
-      width: 100%; padding: 12px; border-radius: 16px; border: 1.5px solid var(--border);
-      background: white; display: flex; align-items: center; justify-content: center; gap: 10px;
-      font-weight: 800; font-size: 0.9rem; color: var(--text); cursor: pointer;
-    }
+    .card-white { background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 20px 18px; box-shadow: 0 8px 22px rgba(0,0,0,0.04); margin-bottom: 14px; }
     .form-group { margin-bottom: 12px; text-align: left; }
     .form-group label { display: block; font-size: 0.76rem; font-weight: 700; margin-bottom: 5px; }
-    .form-input { width: 100%; padding: 11px 13px; border-radius: 14px; border: 1px solid var(--border); background: var(--bg); font-size: 0.88rem; outline: none; }
-    .form-input:focus { border-color: var(--accent); background: white; }
+    .form-input { width: 100%; padding: 11px 13px; border-radius: 14px; border: 1px solid var(--border); background: var(--card-soft); color: var(--text); font-size: 0.88rem; outline: none; }
+    .form-input:focus { border-color: var(--accent); background: #ffffff; }
     .error-msg { color: var(--danger); font-size: 0.76rem; font-weight: 700; margin-bottom: 10px; display: none; text-align: center; }
 
     .btn-row { display: flex; gap: 10px; }
@@ -189,21 +190,21 @@
     .btn-danger-outline { width: 100%; padding: 12px; border-radius: 16px; border: 1.5px solid #fecaca; background: #fef2f2; color: var(--danger); font-weight: 800; font-size: 0.88rem; cursor: pointer; }
 
     /* ================= EXAM ENGINE & RESULTS ================= */
-    .test-header { display: flex; justify-content: space-between; align-items: center; background: var(--surface); padding: 10px 14px; border-radius: 18px; margin-bottom: 12px; gap: 8px; }
+    .test-header { display: flex; justify-content: space-between; align-items: center; background: var(--surface); border: 1px solid var(--border); padding: 10px 14px; border-radius: 18px; margin-bottom: 12px; gap: 8px; }
     .timer-pill { background: #fee2e2; color: var(--danger); padding: 5px 10px; border-radius: 12px; font-weight: 800; font-size: 0.82rem; }
     .palette { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
-    .p-btn { width: 32px; height: 32px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); font-weight: 700; font-size: 0.78rem; cursor: pointer; }
+    .p-btn { width: 32px; height: 32px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-weight: 700; font-size: 0.78rem; cursor: pointer; }
     .p-btn.current { border: 2px solid var(--accent); color: var(--accent); }
     .p-btn.answered { background: var(--accent); color: white; border-color: var(--accent); }
 
-    .opt-btn { display: block; width: 100%; text-align: left; padding: 12px 14px; margin-bottom: 8px; border-radius: 14px; border: 1px solid var(--border); background: var(--bg); font-size: 0.86rem; cursor: pointer; }
+    .opt-btn { display: block; width: 100%; text-align: left; padding: 12px 14px; margin-bottom: 8px; border-radius: 14px; border: 1px solid var(--border); background: var(--card-soft); color: var(--text); font-size: 0.86rem; cursor: pointer; }
     .opt-btn.selected { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 700; }
 
     .score-banner { background: linear-gradient(135deg, var(--accent), #8c135b); color: white; border-radius: 24px; padding: 20px; text-align: center; margin-bottom: 14px; }
     .score-num { font-size: 2rem; font-weight: 800; margin: 4px 0; }
     .weak-row, .sol-item { padding: 11px 0; border-bottom: 1px solid var(--border); }
     .weak-row { display: flex; justify-content: space-between; align-items: center; }
-    .sol-exp { background: var(--bg); padding: 9px 11px; border-radius: 12px; font-size: 0.76rem; margin-top: 6px; line-height: 1.45; }
+    .sol-exp { background: var(--card-soft); padding: 9px 11px; border-radius: 12px; font-size: 0.76rem; margin-top: 6px; line-height: 1.45; }
 
     /* ================= PROFILE PHOTO ================= */
     .prof-photo-wrap { position: relative; width: 84px; height: 84px; margin: 0 auto 12px; }
@@ -215,8 +216,8 @@
     /* ================= FLOATING BOTTOM NAV ================= */
     .floating-nav {
       position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
-      width: calc(100% - 32px); max-width: 428px; background: var(--surface);
-      border-radius: 32px; padding: 7px; display: none; justify-content: space-between;
+      width: calc(100% - 32px); max-width: 428px; background: #ffffff;
+      border: 1px solid var(--border); border-radius: 32px; padding: 7px; display: none; justify-content: space-between;
       align-items: center; box-shadow: 0 12px 30px rgba(24,24,27,0.12); z-index: 100;
     }
     .floating-nav.show { display: flex; }
@@ -228,27 +229,23 @@
     /* ================= MODAL ================= */
     .modal-bg { display: none; position: fixed; inset: 0; background: rgba(24,24,27,0.55); backdrop-filter: blur(4px); justify-content: center; align-items: center; z-index: 200; padding: 20px; }
     .modal-bg.show { display: flex; }
-    .modal-card { background: var(--surface); border-radius: 26px; padding: 24px; max-width: 350px; width: 100%; text-align: center; }
+    .modal-card { background: #ffffff; border-radius: 26px; padding: 24px; max-width: 350px; width: 100%; text-align: center; }
   </style>
 </head>
 <body>
 
 <div class="app-shell">
 
-  <!-- 1. SPLASH SCREEN (5 Seconds) -->
+  <!-- 1. STATIC SPLASH SCREEN (No Skip Button, 5-Second Auto-Open) -->
   <div id="screen-splash" class="screen active">
-    <div style="display:flex; flex-direction:column; justify-content:space-between; min-height:calc(100vh - 32px); padding:10px 0 24px; text-align:center;">
-      <div style="display:flex; justify-content:flex-end;">
-        <button onclick="finishSplash()" style="background:var(--surface); border:1px solid var(--border); padding:6px 14px; border-radius:20px; font-size:0.76rem; font-weight:800; color:var(--accent); cursor:pointer;">Skip ›</button>
-      </div>
-
+    <div style="display:flex; flex-direction:column; justify-content:space-between; min-height:calc(100vh - 32px); padding:28px 0 28px; text-align:center;">
       <div style="margin:auto 0;">
         <img src="logo.png" alt="Logo" onerror="this.style.display='none'; document.getElementById('logo-fb').style.display='inline-flex';" style="width:74px; height:74px; border-radius:20px; object-fit:cover; margin-bottom:12px; box-shadow:0 8px 20px rgba(200,29,130,0.22);" />
         <div id="logo-fb" style="display:none; width:74px; height:74px; border-radius:20px; background:var(--accent); color:white; align-items:center; justify-content:center; font-size:2rem; margin:0 auto 12px;">💻</div>
-        <h1 style="font-size:1.45rem; font-weight:800;">Teacher Exam Pathshala</h1>
+        <h1 style="font-size:1.45rem; font-weight:800; color:var(--text);">Teacher Exam Pathshala</h1>
         <p style="font-size:0.82rem; font-weight:700; color:var(--accent); margin-top:3px;">PGT & TGT Computer Science</p>
 
-        <div style="margin:22px auto; max-width:260px;">
+        <div style="margin:24px auto; max-width:270px;">
           <img src="intro.png" alt="Teachers" onerror="this.style.display='none'; document.getElementById('teachers-fb').style.display='block';" style="width:100%; border-radius:24px; object-fit:contain;" />
           <div id="teachers-fb" style="display:none; font-size:4.2rem; padding:24px 0;">👨‍🏫👩‍🏫</div>
         </div>
@@ -260,70 +257,57 @@
 
       <div style="width:100%;">
         <div style="width:100%; height:6px; background:var(--accent-soft); border-radius:10px; overflow:hidden;">
-          <div id="splash-bar" style="width:0%; height:100%; background:var(--accent); transition:width 5s linear;"></div>
+          <div id="splash-bar" style="width:0%; height:100%; background:var(--accent); transition:width 4s linear;"></div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- 2. GOOGLE SIGN-IN & PROFILE SETUP SCREEN -->
+  <!-- 2. LOCAL LOGIN / REGISTRATION FORM -->
   <div id="screen-auth" class="screen">
     <div style="text-align:center; margin:16px 0 20px;">
       <img src="logo.png" alt="Logo" onerror="this.style.display='none';" style="width:68px; height:68px; border-radius:18px; object-fit:cover; margin-bottom:10px; box-shadow:0 6px 16px rgba(200,29,130,0.18);" />
       <h2 style="font-size:1.35rem; font-weight:800;">Teacher Exam Pathshala</h2>
-      <p style="font-size:0.8rem; color:var(--muted); margin-top:4px;">Sign in to access free notes & mock tests</p>
+      <p style="font-size:0.8rem; color:var(--muted); margin-top:4px;">Enter your details to start learning</p>
     </div>
 
     <div class="card-white">
       <div id="auth-error" class="error-msg"></div>
 
-      <!-- STEP A: GOOGLE SIGN-IN BUTTON -->
-      <div id="auth-step-google">
-        <button class="google-btn" onclick="handleGoogleSignIn()">
-          <span style="font-size:1.2rem; font-weight:900; color:#4285F4;">G</span>
-          <span>Continue with Google</span>
-        </button>
-        <p style="font-size:0.72rem; color:var(--muted); text-align:center; margin-top:14px;">
-          🛡️ Verified via Google • No password to remember
-        </p>
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" id="setup-name" class="form-input" placeholder="Enter your full name" />
       </div>
-
-      <!-- STEP B: FIRST-TIME PROFILE DETAILS -->
-      <div id="auth-step-profile" style="display:none;">
-        <div style="text-align:center; font-size:0.76rem; font-weight:700; color:var(--accent); margin-bottom:14px;">
-          Complete Your First-Time Profile
-        </div>
-        <div class="form-group">
-          <label>Full Name</label>
-          <input type="text" id="setup-name" class="form-input" placeholder="Enter your full name" />
-        </div>
-        <div class="form-group">
-          <label>Mobile Number (+91)</label>
-          <input type="tel" id="setup-phone" class="form-input" maxlength="10" placeholder="10-digit mobile number" />
-        </div>
-        <div class="form-group">
-          <label>Primary Target Exam</label>
-          <select id="setup-exam" class="form-input">
-            <option value="BPSC TRE">BPSC TRE (PGT CS)</option>
-            <option value="DSSSB">DSSSB (TGT / PGT CS)</option>
-            <option value="KVS">KVS (PGT CS)</option>
-            <option value="NVS">NVS (PGT CS)</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label>State / Location</label>
-          <select id="setup-state" class="form-input">
-            <option value="Bihar">Bihar</option>
-            <option value="Delhi NCR">Delhi NCR</option>
-            <option value="Uttar Pradesh">Uttar Pradesh</option>
-            <option value="Jharkhand">Jharkhand</option>
-            <option value="Rajasthan">Rajasthan</option>
-            <option value="Haryana">Haryana</option>
-            <option value="Other">Other State</option>
-          </select>
-        </div>
-        <button class="btn btn-primary" style="width:100%; margin-top:4px;" onclick="saveFirstTimeProfile()">Start Learning →</button>
+      <div class="form-group">
+        <label>Mobile Number (+91)</label>
+        <input type="tel" id="setup-phone" class="form-input" maxlength="10" placeholder="10-digit mobile number" />
       </div>
+      <div class="form-group">
+        <label>Email ID</label>
+        <input type="email" id="setup-email" class="form-input" placeholder="yourname@gmail.com" />
+      </div>
+      <div class="form-group">
+        <label>Primary Target Exam</label>
+        <select id="setup-exam" class="form-input">
+          <option value="BPSC TRE">BPSC TRE (PGT CS)</option>
+          <option value="DSSSB">DSSSB (TGT / PGT CS)</option>
+          <option value="KVS">KVS (PGT CS)</option>
+          <option value="NVS">NVS (PGT CS)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>State / Location</label>
+        <select id="setup-state" class="form-input">
+          <option value="Bihar">Bihar</option>
+          <option value="Delhi NCR">Delhi NCR</option>
+          <option value="Uttar Pradesh">Uttar Pradesh</option>
+          <option value="Jharkhand">Jharkhand</option>
+          <option value="Rajasthan">Rajasthan</option>
+          <option value="Haryana">Haryana</option>
+          <option value="Other">Other State</option>
+        </select>
+      </div>
+      <button class="btn btn-primary" style="width:100%; margin-top:6px;" onclick="saveLocalProfile()">Start Learning →</button>
     </div>
   </div>
 
@@ -340,14 +324,12 @@
       <button class="icon-circle" onclick="switchTab('alerts')" title="Exam Alerts">🔔<span class="notif-dot"></span></button>
     </div>
 
-    <!-- PERFORMANCE SNAPSHOT -->
     <div class="stats-card">
       <div><strong id="stat-tests">0</strong><span>Tests Taken</span></div>
       <div><strong id="stat-acc">0%</strong><span>Avg. Accuracy</span></div>
       <div><strong id="stat-weak" style="color:var(--accent);">0</strong><span>Weak Topics</span></div>
     </div>
 
-    <!-- TODAY'S FOCUS -->
     <div class="section-head" style="margin-top:6px;">
       <h2>Today's Focus</h2>
     </div>
@@ -365,7 +347,6 @@
       <div class="featured-art">💻</div>
     </div>
 
-    <!-- PREPARATION PILLARS (2x2) -->
     <div class="section-head"><h2>Preparation Pillars</h2></div>
     <div class="grid-2">
       <div class="pillar-card" style="background:#fdf2f8;" onclick="switchTab('tests')">
@@ -386,7 +367,6 @@
       </div>
     </div>
 
-    <!-- CS SUBJECTS STRIP -->
     <div class="section-head">
       <h2>CS Subjects</h2>
       <span class="see-all" onclick="switchTab('notes')">See All ›</span>
@@ -400,7 +380,6 @@
       <div class="subj-chip" onclick="switchTab('notes')">DSA 🌳</div>
     </div>
 
-    <!-- GENERAL PAPER & COMMON (2x2) -->
     <div class="section-head"><h2>General Paper & Common</h2></div>
     <div class="grid-2">
       <div class="pillar-card" style="background:var(--lemon);" onclick="switchTab('gkgs')">
@@ -429,7 +408,6 @@
       <span class="tag-free">OPEN</span>
     </div>
 
-    <!-- PLAY-STORE-SAFE PRO BANNER (Hidden if isPremium === true) -->
     <div class="pro-banner" id="home-pro-banner">
       <div>
         <h4>Pro Batch Access 👑</h4>
@@ -718,44 +696,21 @@
     <div style="font-size:2.4rem; margin-bottom:8px;">👑</div>
     <h3 style="font-size:1.1rem; font-weight:800; margin-bottom:8px;">Pro Batch Member Content</h3>
     <p style="font-size:0.82rem; color:var(--muted); margin-bottom:18px; line-height:1.5;">
-      This module is part of the <strong>Teacher Exam Pathshala Pro Batch</strong> (Detailed PDFs, Full-Length Mocks & PYQs). Already enrolled? Sign in with your registered Google account to sync access automatically.
+      This module is part of the <strong>Teacher Exam Pathshala Pro Batch</strong> (Detailed PDFs, Full-Length Mocks & PYQs). Already enrolled? Sign in with your registered account to sync access.
     </p>
     <button class="btn btn-primary" style="width:100%;" onclick="closeModal()">Got It</button>
   </div>
 </div>
 
-<!-- Firebase SDK v13.5.0 (App, Auth, Firestore) -->
-<script src="https://www.gstatic.com/firebasejs/13.5.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/13.5.0/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore-compat.js"></script>
-
 <script>
-  // ================= 1. FIREBASE INIT =================
-  const firebaseConfig = {
-    apiKey: "AIzaSyApEgxLVzBZAT9rzhYfUSi822wuPtftNA4",
-    authDomain: "teacher-exam-pathshala.firebaseapp.com",
-    projectId: "teacher-exam-pathshala",
-    storageBucket: "teacher-exam-pathshala.firebasestorage.app",
-    messagingSenderId: "559976735390",
-    appId: "1:559976735390:web:80343aa3e14db9390a518f"
-  };
-
-  firebase.initializeApp(firebaseConfig);
-  const auth = firebase.auth();
-  const db = firebase.firestore();
-
-  // ================= 2. APP STATE =================
+  // ================= 1. LOCAL STORAGE STATE =================
   let currentUser = null;
-  let pendingGoogleUser = null;
-  let appLang = 'en'; // 'en' or 'hi'
-  let splashTimer = null;
+  let appLang = 'en';
   const examCycle = ['BPSC TRE', 'DSSSB', 'KVS', 'NVS'];
   let activeExam = 'BPSC TRE';
 
-  // ================= 3. SAMPLE BILINGUAL QUESTION BANK (Tagged easy / moderate / hard) =================
-  // Add more questions here anytime—the engine automatically picks 5 Easy + 5 Moderate + 5 Hard randomly!
+  // ================= 2. BILINGUAL QUESTION BANK (easy / moderate / hard) =================
   const questionBank = [
-    // CS QUESTIONS
     { cat:'CS', sub:'OS', level:'easy', q_en:"Which is NOT a necessary condition for Deadlock?", opts_en:["Mutual Exclusion","Hold and Wait","Preemption","Circular Wait"], ans:2, exp:"Coffman's 4 conditions require NO Preemption." },
     { cat:'CS', sub:'DBMS', level:'easy', q_en:"Which SQL command removes all rows without deleting table structure?", opts_en:["DROP","TRUNCATE","REMOVE","ALTER"], ans:1, exp:"TRUNCATE deletes all rows while keeping the schema." },
     { cat:'CS', sub:'Python', level:'easy', q_en:"Which data type in Python is immutable?", opts_en:["List","Dictionary","Set","Tuple"], ans:3, exp:"Tuples cannot be modified after creation." },
@@ -764,122 +719,55 @@
     { cat:'CS', sub:'Networks', level:'hard', q_en:"Which OSI layer handles logical addressing and routing?", opts_en:["Data Link","Network","Transport","Session"], ans:1, exp:"Layer 3 (Network) handles IP addressing and routing." },
     { cat:'CS', sub:'DSA', level:'hard', q_en:"Worst-case time complexity of Binary Search is:", opts_en:["O(1)","O(n)","O(log n)","O(n log n)"], ans:2, exp:"Binary search halves the array each step -> O(log n)." },
 
-    // GK / GS (BILINGUAL)
     { cat:'GK', sub:'Polity', level:'easy', q_en:"Which Article of the Indian Constitution abolishes Untouchability?", q_hi:"भारतीय संविधान का कौन सा अनुच्छेद अस्पृश्यता का उन्मूलन करता है?", opts_en:["Article 14","Article 17","Article 21","Article 32"], opts_hi:["अनुच्छेद 14","अनुच्छेद 17","अनुच्छेद 21","अनुच्छेद 32"], ans:1, exp:"Article 17 abolishes untouchability in any form." },
     { cat:'GK', sub:'History', level:'moderate', q_en:"Who founded the 'Forward Bloc' in 1939?", q_hi:"1939 में 'फॉरवर्ड ब्लॉक' की स्थापना किसने की थी?", opts_en:["Mahatma Gandhi","Subhas Chandra Bose","Jawaharlal Nehru","Bhagat Singh"], opts_hi:["महात्मा गांधी","सुभाष चंद्र बोस","जवाहरलाल नेहरू","भगत सिंह"], ans:1, exp:"Netaji Subhas Chandra Bose founded the Forward Bloc in May 1939." },
     { cat:'GK', sub:'Physics', level:'hard', q_en:"What is the SI unit of Electric Resistance?", q_hi:"विद्युत प्रतिरोध का SI मात्रक क्या है?", opts_en:["Volt","Ampere","Ohm","Watt"], opts_hi:["वोल्ट","एम्पीयर","ओम","वाट"], ans:2, exp:"Resistance is measured in Ohms (Ω)." },
 
-    // MATHS & REASONING (BILINGUAL)
     { cat:'MATHS', sub:'Percentage', level:'easy', q_en:"What is 25% of 400?", q_hi:"400 का 25% कितना होगा?", opts_en:["50","75","100","125"], opts_hi:["50","75","100","125"], ans:2, exp:"(25/100) × 400 = 100." },
     { cat:'REAS', sub:'Number Series', level:'moderate', q_en:"Find the next number: 2, 6, 12, 20, 30, ?", q_hi:"अगली संख्या ज्ञात करें: 2, 6, 12, 20, 30, ?", opts_en:["40","42","44","46"], opts_hi:["40","42","44","46"], ans:1, exp:"Differences are +4, +6, +8, +10, so next is +12 → 42." },
 
-    // PEDAGOGY, LANGUAGE & CA
     { cat:'PED', sub:'NEP 2020', level:'easy', q_en:"NEP 2020 replaces the 10+2 structure with:", opts_en:["5+3+3+4","4+4+3+4","5+4+3+3","6+3+3+2"], ans:0, exp:"NEP 2020 introduced the 5+3+3+4 curricular structure." },
     { cat:'ENG', sub:'Grammar', level:'easy', q_en:"Choose the correct synonym of 'Abundant':", opts_en:["Scarce","Plentiful","Rare","Empty"], ans:1, exp:"Abundant means existing in large quantities (Plentiful)." },
     { cat:'HIN', sub:'Vyakaran', level:'easy', q_en:"'विद्यालय' शब्द का सही संधि-विच्छेद है:", opts_en:["विद्या + आलय","विद्य + आलय","विद्या + लय","विद + आलय"], ans:0, exp:"विद्या + आलय = विद्यालय (दीर्घ स्वर संधि)।" },
     { cat:'CA', sub:'Education & Tech', level:'moderate', q_en:"Which portal is run by NCERT for digital school education?", q_hi:"स्कूली शिक्षा के लिए NCERT द्वारा कौन सा डिजिटल पोर्टल चलाया जाता है?", opts_en:["DIKSHA","UMANG","BHIM","GeM"], opts_hi:["दीक्षा (DIKSHA)","उमंग","भीम","जेम"], ans:0, exp:"DIKSHA is India's national digital infrastructure for school education." }
   ];
 
-  // ================= 4. SPLASH & AUTH FLOW =================
+  // ================= 3. STATIC SPLASH & LOCAL AUTH =================
   window.onload = () => {
     setTimeout(() => { const b = document.getElementById('splash-bar'); if (b) b.style.width = '100%'; }, 50);
 
-    auth.onAuthStateChanged(async (fbUser) => {
-      if (fbUser) {
-        const doc = await db.collection('students').doc(fbUser.uid).get();
-        if (doc.exists) {
-          currentUser = doc.data();
-          activeExam = currentUser.exam || 'BPSC TRE';
-        } else {
-          pendingGoogleUser = fbUser;
-        }
-      }
-    });
-
-    splashTimer = setTimeout(finishSplash, 5000);
-  };
-
-  function finishSplash() {
-    clearTimeout(splashTimer);
-    if (currentUser) {
-      loadUserIntoUI();
-      switchTab('home');
-    } else if (pendingGoogleUser) {
-      showProfileSetup(pendingGoogleUser);
-    } else {
-      showScreen('screen-auth');
+    const saved = localStorage.getItem('tep_user');
+    if (saved) {
+      currentUser = JSON.parse(saved);
+      activeExam = currentUser.exam || 'BPSC TRE';
     }
-  }
 
-    async function handleGoogleSignIn() {
-    document.getElementById('auth-error').style.display = 'none';
-    const provider = new firebase.auth.GoogleAuthProvider();
-    try {
-      const result = await auth.signInWithPopup(provider);
-      await processSignedInUser(result.user);
-    } catch (err) {
-      if (err.code === 'auth/popup-blocked' || err.code === 'auth/cancelled-popup-request') {
-        auth.signInWithRedirect(provider);
-      } else {
-        showAuthError("Error: " + (err.code || err.message));
-      }
-    }
-  }
-
-  async function processSignedInUser(fbUser) {
-    try {
-      const doc = await db.collection('students').doc(fbUser.uid).get();
-      if (doc.exists) {
-        currentUser = doc.data();
-        activeExam = currentUser.exam || 'BPSC TRE';
+    setTimeout(() => {
+      if (currentUser) {
         loadUserIntoUI();
         switchTab('home');
       } else {
-        pendingGoogleUser = fbUser;
-        showProfileSetup(fbUser);
+        showScreen('screen-auth');
       }
-    } catch (dbErr) {
-      showAuthError("Database Error: " + (dbErr.code || dbErr.message));
-    }
-  }
+    }, 4000);
+  };
 
-
-  function showProfileSetup(fbUser) {
-    showScreen('screen-auth');
-    document.getElementById('auth-step-google').style.display = 'none';
-    document.getElementById('auth-step-profile').style.display = 'block';
-    document.getElementById('setup-name').value = fbUser.displayName || '';
-  }
-
-  async function saveFirstTimeProfile() {
+  function saveLocalProfile() {
     const name = document.getElementById('setup-name').value.trim();
     const phone = document.getElementById('setup-phone').value.trim();
+    const email = document.getElementById('setup-email').value.trim();
     const exam = document.getElementById('setup-exam').value;
     const state = document.getElementById('setup-state').value;
 
     if (!name) return showAuthError("Please enter your full name.");
     if (!/^[6-9]\d{9}$/.test(phone)) return showAuthError("Enter a valid 10-digit Indian mobile number.");
+    if (!email || !email.includes('@')) return showAuthError("Please enter a valid email address.");
 
-    try {
-      const newUser = {
-        uid: pendingGoogleUser.uid,
-        name,
-        email: pendingGoogleUser.email || '',
-        photoURL: pendingGoogleUser.photoURL || '',
-        phone,
-        exam,
-        state,
-        isPremium: false,
-        createdAt: new Date().toISOString()
-      };
-      await db.collection('students').doc(newUser.uid).set(newUser);
-      currentUser = newUser;
-      activeExam = exam;
-      loadUserIntoUI();
-      switchTab('home');
-    } catch (e) {
-      showAuthError("Could not save profile. Check internet connection.");
-    }
+    currentUser = { name, phone, email, exam, state, photoURL: '', isPremium: false };
+    localStorage.setItem('tep_user', JSON.stringify(currentUser));
+    activeExam = exam;
+    loadUserIntoUI();
+    switchTab('home');
   }
 
   function showAuthError(msg) {
@@ -888,17 +776,14 @@
     el.style.display = 'block';
   }
 
-  async function handleLogout() {
-    await auth.signOut();
+  function handleLogout() {
+    localStorage.removeItem('tep_user');
     currentUser = null;
-    pendingGoogleUser = null;
     document.getElementById('floating-nav').classList.remove('show');
-    document.getElementById('auth-step-google').style.display = 'block';
-    document.getElementById('auth-step-profile').style.display = 'none';
     showScreen('screen-auth');
   }
 
-  // ================= 5. PROFILE UI & CAMERA/GALLERY UPLOAD =================
+  // ================= 4. PROFILE UI & CAMERA/GALLERY UPLOAD =================
   function loadUserIntoUI() {
     const first = currentUser.name.split(' ')[0];
     document.getElementById('home-greeting').innerText = `Hi, ${first}${currentUser.isPremium ? ' 👑' : ''}`;
@@ -907,7 +792,6 @@
     document.getElementById('home-pro-banner').style.display = currentUser.isPremium ? 'none' : 'flex';
     document.getElementById('full-mock-badge').innerText = currentUser.isPremium ? 'START' : 'PRO 🔒';
 
-    // Profile details
     document.getElementById('prof-name').innerText = currentUser.name;
     document.getElementById('prof-exam-badge').innerText = `${currentUser.exam} (CS)`;
     document.getElementById('prof-plan-badge').innerText = currentUser.isPremium ? 'Pro Batch 👑' : 'Free Member';
@@ -915,7 +799,6 @@
     document.getElementById('prof-email').innerText = `Email: ${currentUser.email}`;
     document.getElementById('prof-course').innerText = `Course Opted: ${currentUser.exam} • ${currentUser.state}`;
 
-    // Profile Photo (Gmail or Uploaded)
     const imgEl = document.getElementById('prof-img');
     const initEl = document.getElementById('prof-initials');
     if (currentUser.photoURL) {
@@ -936,63 +819,53 @@
     const reader = new FileReader();
     reader.onload = (e) => {
       const img = new Image();
-      img.onload = async () => {
-        // Compress to 160x160 JPEG (~15-25KB) to store free in Firestore
+      img.onload = () => {
         const canvas = document.createElement('canvas');
         canvas.width = 160; canvas.height = 160;
         const ctx = canvas.getContext('2d');
         const min = Math.min(img.width, img.height);
         ctx.drawImage(img, (img.width - min)/2, (img.height - min)/2, min, min, 0, 0, 160, 160);
-        const compressedBase64 = canvas.toDataURL('image/jpeg', 0.72);
-
-        currentUser.photoURL = compressedBase64;
+        currentUser.photoURL = canvas.toDataURL('image/jpeg', 0.72);
+        localStorage.setItem('tep_user', JSON.stringify(currentUser));
         loadUserIntoUI();
-        try {
-          await db.collection('students').doc(currentUser.uid).update({ photoURL: compressedBase64 });
-        } catch (err) {}
       };
       img.src = e.target.result;
     };
     reader.readAsDataURL(file);
   }
 
-  async function loadUserStats() {
-    if (!currentUser) return;
-    try {
-      const snap = await db.collection('results').where('uid', '==', currentUser.uid).get();
-      const rows = [];
-      let totalAcc = 0;
-      const weakSet = new Set();
+  function loadUserStats() {
+    const rows = JSON.parse(localStorage.getItem('tep_results') || '[]');
+    let totalAcc = 0;
+    const weakSet = new Set();
 
-      snap.forEach(doc => {
-        const d = doc.data();
-        rows.push(d);
-        totalAcc += (d.accuracy || 0);
-        (d.weakTopics || []).forEach(t => weakSet.add(t));
-      });
+    rows.forEach(d => {
+      totalAcc += (d.accuracy || 0);
+      (d.weakTopics || []).forEach(t => weakSet.add(t));
+    });
 
-      document.getElementById('stat-tests').innerText = rows.length;
-      document.getElementById('stat-acc').innerText = rows.length ? Math.round(totalAcc / rows.length) + '%' : '0%';
-      document.getElementById('stat-weak').innerText = weakSet.size;
+    document.getElementById('stat-tests').innerText = rows.length;
+    document.getElementById('stat-acc').innerText = rows.length ? Math.round(totalAcc / rows.length) + '%' : '0%';
+    document.getElementById('stat-weak').innerText = weakSet.size;
 
-      const listEl = document.getElementById('prof-scores-list');
-      if (rows.length === 0) {
-        listEl.innerHTML = 'No mock tests attempted yet.';
-      } else {
-        listEl.innerHTML = rows.slice(-5).reverse().map(r => `
-          <div class="weak-row">
-            <div><div style="font-weight:800; font-size:0.82rem; color:var(--text);">${r.testTitle}</div><div style="font-size:0.72rem; color:var(--muted);">Score: ${r.score} / ${r.totalMarks}</div></div>
-            <span class="tag-free">${r.accuracy}%</span>
-          </div>
-        `).join('');
-      }
-    } catch (e) {}
+    const listEl = document.getElementById('prof-scores-list');
+    if (rows.length === 0) {
+      listEl.innerHTML = 'No mock tests attempted yet.';
+    } else {
+      listEl.innerHTML = rows.slice(-5).reverse().map(r => `
+        <div class="weak-row">
+          <div><div style="font-weight:800; font-size:0.82rem; color:var(--text);">${r.testTitle}</div><div style="font-size:0.72rem; color:var(--muted);">Score: ${r.score} / ${r.totalMarks}</div></div>
+          <span class="tag-free">${r.accuracy}%</span>
+        </div>
+      `).join('');
+    }
   }
 
-  // ================= 6. NAVIGATION & HUB RENDERERS =================
+  // ================= 5. NAVIGATION & HUB RENDERERS =================
   function showScreen(id) {
     document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
     document.getElementById(id).classList.add('active');
+    window.scrollTo(0, 0);
   }
 
   function switchTab(tab) {
@@ -1202,7 +1075,7 @@
     else openModal();
   }
 
-  // ================= 7. SMART RANDOMIZED MOCK ENGINE (5 Easy + 5 Mod + 5 Hard) =================
+  // ================= 6. SMART RANDOMIZED MOCK ENGINE =================
   let activeQuestions = [];
   let activeTestTitle = '';
   let currentQIndex = 0;
@@ -1216,7 +1089,6 @@
     let pool = cat === 'CS_MIXED' ? questionBank.filter(q => q.cat === 'CS') : questionBank.filter(q => q.cat === cat);
     if (pool.length === 0) pool = questionBank;
 
-    // Pick up to 5 Easy + 5 Moderate + 5 Hard randomly (max 15 free questions)
     const easy = shuffle(pool.filter(q => q.level === 'easy')).slice(0, 5);
     const mod = shuffle(pool.filter(q => q.level === 'moderate')).slice(0, 5);
     const hard = shuffle(pool.filter(q => q.level === 'hard')).slice(0, 5);
@@ -1225,7 +1097,7 @@
     activeTestTitle = title;
     currentQIndex = 0;
     userAnswers = new Array(activeQuestions.length).fill(null);
-    timeLeftSeconds = activeQuestions.length * 60; // 1 min per Q
+    timeLeftSeconds = activeQuestions.length * 60;
 
     document.getElementById('exam-title-bar').innerText = title;
     document.getElementById('exam-lang-toggle').style.display = isBilingual ? 'inline-flex' : 'none';
@@ -1268,7 +1140,7 @@
   function nextQuestion() { if (currentQIndex < activeQuestions.length - 1) { currentQIndex++; renderQuestion(); } }
   function prevQuestion() { if (currentQIndex > 0) { currentQIndex--; renderQuestion(); } }
 
-  async function submitTest() {
+  function submitTest() {
     clearInterval(timerInterval);
     let correct = 0, wrong = 0, skipped = 0;
     const topicStats = {};
@@ -1310,17 +1182,9 @@
       </div>`;
     }).join('');
 
-    if (currentUser) {
-      try {
-        await db.collection('results').add({
-          uid: currentUser.uid,
-          studentName: currentUser.name,
-          testTitle: activeTestTitle,
-          score, totalMarks: activeQuestions.length, accuracy, weakTopics,
-          submittedAt: new Date().toISOString()
-        });
-      } catch (e) {}
-    }
+    const existing = JSON.parse(localStorage.getItem('tep_results') || '[]');
+    existing.push({ testTitle: activeTestTitle, score, totalMarks: activeQuestions.length, accuracy, weakTopics, submittedAt: new Date().toISOString() });
+    localStorage.setItem('tep_results', JSON.stringify(existing));
 
     showScreen('screen-result');
     document.getElementById('floating-nav').classList.add('show');
@@ -1328,10 +1192,6 @@
 
   function openModal() { document.getElementById('pro-modal').classList.add('show'); }
   function closeModal() { document.getElementById('pro-modal').classList.remove('show'); }
-
-  if ("serviceWorker" in navigator) {
-    window.addEventListener("load", () => { try { navigator.serviceWorker.register("./sw.js").catch(() => {}); } catch (e) {} });
-  }
 </script>
 </body>
 </html>
