@@ -567,6 +567,18 @@
     <div class="grid-2" id="notes-grid"></div>
   </div>
 
+    <!-- 10B. IN-APP ONE-LINER READER SCREEN -->
+  <div id="screen-note-reader" class="screen">
+    <div class="top-bar">
+      <button class="icon-circle" onclick="switchTab('notes')">‹</button>
+      <div id="reader-title" style="font-weight:800; font-size:1rem; flex:1; text-align:center;">One-Liner Notes</div>
+      <div style="width:42px;"></div>
+    </div>
+    <div id="reader-content"></div>
+    <button class="btn btn-primary" style="width:100%; margin-top:8px;" id="reader-quiz-btn">Take Quick Quiz on This Subject →</button>
+  </div>
+
+
   <!-- 11. MOCK TESTS SCREEN -->
   <div id="screen-tests" class="screen">
     <div class="top-bar">
@@ -701,7 +713,9 @@
     <button class="btn btn-primary" style="width:100%;" onclick="closeModal()">Got It</button>
   </div>
 </div>
+<script src="notes.js"></script>
 
+  
 <script>
   // ================= 1. LOCAL STORAGE STATE =================
   let currentUser = null;
@@ -984,51 +998,56 @@
     `).join('');
   }
 
-  function renderNotesGrid(tier) {
+    function renderNotesGrid(tier) {
     document.getElementById('notes-tab-free').classList.toggle('active', tier === 'free');
     document.getElementById('notes-tab-pro').classList.toggle('active', tier === 'pro');
     const unlocked = tier === 'free' || (currentUser && currentUser.isPremium);
-    const badgeText = tier === 'free' ? 'FREE PDF' : (unlocked ? 'UNLOCKED' : 'PRO 🔒');
+    const badgeText = tier === 'free' ? 'READ' : (unlocked ? 'UNLOCKED' : 'PRO 🔒');
     const badgeClass = unlocked ? 'tag-free' : 'tag-pro';
 
     const csSubjects = [
-      { n:'Python', s:'NCERT 11-12', i:'🐍', bg:'var(--lavender)', pdf:'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf' },
-      { n:'DBMS & SQL', s:'Queries & Keys', i:'🗄️', bg:'var(--sky)', pdf:'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf' },
-      { n:'Operating Sys', s:'Scheduling & OS', i:'⚙️', bg:'var(--sky)', pdf:'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf' },
-      { n:'Digital Logic', s:'Gates & K-Map', i:'🔌', bg:'var(--peach)', pdf:'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf' },
-      { n:'Networks', s:'OSI & TCP/IP', i:'🌐', bg:'var(--mint)', pdf:'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf' },
-      { n:'DSA', s:'Trees & Sorting', i:'🌳', bg:'var(--lavender)', pdf:'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf' },
-      { n:'COA', s:'Memory & CPU', i:'🖥️', bg:'var(--mint)', pdf:'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf' },
-      { n:'Web & Cyber', s:'HTML & Security', i:'🔒', bg:'var(--accent-soft)', pdf:'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf' }
+      { id:'python', n:'Python', s:'NCERT 11-12', i:'🐍', bg:'var(--lavender)', pdf:'#' },
+      { id:'dbms', n:'DBMS & SQL', s:'Queries & Keys', i:'🗄️', bg:'var(--sky)', pdf:'#' },
+      { id:'os', n:'Operating Sys', s:'Scheduling & OS', i:'⚙️', bg:'var(--sky)', pdf:'#' },
+      { id:'digital', n:'Digital Logic', s:'Gates & K-Map', i:'🔌', bg:'var(--peach)', pdf:'#' },
+      { id:'networks', n:'Networks', s:'OSI & TCP/IP', i:'🌐', bg:'var(--mint)', pdf:'#' },
+      { id:'dsa', n:'DSA', s:'Trees & Sorting', i:'🌳', bg:'var(--lavender)', pdf:'#' },
+      { id:'coa', n:'COA', s:'Memory & CPU', i:'🖥️', bg:'var(--mint)', pdf:'#' },
+      { id:'web', n:'Web & Cyber', s:'HTML & Security', i:'🔒', bg:'var(--accent-soft)', pdf:'#' }
     ];
 
     document.getElementById('notes-grid').innerHTML = csSubjects.map(x => `
-      <div class="grid-tile" onclick="openPdf('${x.pdf}', ${unlocked})">
+      <div class="grid-tile" onclick="${tier === 'free' ? `openNoteReader('${x.id}')` : `openPdf('${x.pdf}', ${unlocked})`}">
         <div class="tile-top"><div class="tile-icon" style="background:${x.bg};">${x.i}</div><span class="${badgeClass}">${badgeText}</span></div>
         <h3>${x.n}</h3><p>${x.s}</p>
       </div>
     `).join('');
   }
 
-  function renderTestsGrid(tab) {
-    document.getElementById('tests-tab-gen').classList.toggle('active', tab === 'gen');
-    document.getElementById('tests-tab-cs').classList.toggle('active', tab === 'cs');
+  function openNoteReader(subjectId) {
+    const note = (typeof oneLinerNotes !== 'undefined') ? oneLinerNotes[subjectId] : null;
+    if (!note) return alert('Notes for this subject are coming soon!');
 
-    const items = tab === 'gen' ? [
-      { n:'GK / GS', s:'Bilingual • Timed', i:'🏛️', cat:'GK', bi:true },
-      { n:'Maths', s:'Bilingual • Timed', i:'🧮', cat:'MATHS', bi:true },
-      { n:'Reasoning', s:'Bilingual • Timed', i:'🧩', cat:'REAS', bi:true },
-      { n:'Current Affairs', s:'Bilingual • Timed', i:'📰', cat:'CA', bi:true },
-      { n:'English', s:'Qualifying • Timed', i:'🔤', cat:'ENG', bi:false },
-      { n:'Hindi', s:'Qualifying • Timed', i:'अ', cat:'HIN', bi:false }
-    ] : [
-      { n:'Python', s:'NCERT 11-12', i:'🐍', cat:'CS', bi:false },
-      { n:'DBMS & SQL', s:'Normalization', i:'🗄️', cat:'CS', bi:false },
-      { n:'Operating Sys', s:'Deadlock & CPU', i:'⚙️', cat:'CS', bi:false },
-      { n:'Digital Logic', s:'Gates & K-Map', i:'🔌', cat:'CS', bi:false },
-      { n:'Networks', s:'OSI & Protocols', i:'🌐', cat:'CS', bi:false },
-      { n:'DSA', s:'Complexity', i:'🌳', cat:'CS', bi:false }
-    ];
+    document.getElementById('reader-title').innerText = `${note.icon} ${note.title}`;
+
+    const badge = note.readTime
+      ? `<div style="margin-bottom:12px;"><span class="tag-free">⏱️ ${note.readTime}</span></div>`
+      : '';
+
+    const cards = (note.sections || []).map(sec => `
+      <div class="card-white" style="padding:16px; margin-bottom:12px;">
+        <h3 style="font-size:0.94rem; font-weight:800; color:var(--text); margin-bottom:6px;">${sec.heading}</h3>
+        <p style="font-size:0.84rem; line-height:1.6; color:#3f3f46; margin-bottom:${sec.tip ? '10px' : '0'};">${sec.body}</p>
+        ${sec.tip ? `<div style="background:var(--accent-soft); color:var(--accent); padding:9px 12px; border-radius:12px; font-size:0.78rem; font-weight:700; line-height:1.45;">💡 ${sec.tip}</div>` : ''}
+      </div>
+    `).join('');
+
+    document.getElementById('reader-content').innerHTML = badge + cards;
+    document.getElementById('reader-quiz-btn').onclick = () => startSmartQuiz('CS', `${note.title} Quiz`, false);
+    showScreen('screen-note-reader');
+    document.getElementById('floating-nav').classList.add('show');
+  }
+
 
     document.getElementById('tests-grid').innerHTML = items.map(x => `
       <div class="grid-tile" onclick="startSmartQuiz('${x.cat}', '${x.n} Mock Test', ${x.bi})">
