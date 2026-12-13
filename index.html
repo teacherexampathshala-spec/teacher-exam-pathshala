@@ -236,7 +236,7 @@
 
 <div class="app-shell">
 
-  <!-- 1. STATIC SPLASH SCREEN (No Skip Button, 5-Second Auto-Open) -->
+  <!-- 1. STATIC SPLASH SCREEN (No Skip Button, 4-Second Auto-Open) -->
   <div id="screen-splash" class="screen active">
     <div style="display:flex; flex-direction:column; justify-content:space-between; min-height:calc(100vh - 32px); padding:28px 0 28px; text-align:center;">
       <div style="margin:auto 0;">
@@ -246,7 +246,7 @@
         <p style="font-size:0.82rem; font-weight:700; color:var(--accent); margin-top:3px;">PGT & TGT Computer Science</p>
 
         <div style="margin:24px auto; max-width:270px;">
-          <img src="intro.png" alt="Teachers" onerror="this.style.display='none'; document.getElementById('teachers-fb').style.display='block';" style="width:100%; border-radius:24px; object-fit:contain;" />
+          <img src="intro.png?v=2" alt="Teachers" onerror="this.style.display='none'; document.getElementById('teachers-fb').style.display='block';" style="width:100%; border-radius:24px; object-fit:contain;" />
           <div id="teachers-fb" style="display:none; font-size:4.2rem; padding:24px 0;">👨‍🏫👩‍🏫</div>
         </div>
 
@@ -355,7 +355,7 @@
       </div>
       <div class="pillar-card" style="background:#eff4ff;" onclick="switchTab('notes')">
         <div class="pillar-icon" style="background:#dce7ff;">📘</div>
-        <div><h4>PDF Notes</h4><p>CS Revision PDFs</p></div>
+        <div><h4>Study Notes</h4><p>CS Revision Guides</p></div>
       </div>
       <div class="pillar-card" style="background:#eefaf3;" onclick="switchTab('pyq')">
         <div class="pillar-icon" style="background:#d5f2e1;">📂</div>
@@ -372,12 +372,12 @@
       <span class="see-all" onclick="switchTab('notes')">See All ›</span>
     </div>
     <div class="chips-row">
-      <div class="subj-chip" onclick="switchTab('notes')">Python 🐍</div>
-      <div class="subj-chip" onclick="switchTab('notes')">DBMS 🗄️</div>
-      <div class="subj-chip" onclick="switchTab('notes')">OS ⚙️</div>
-      <div class="subj-chip" onclick="switchTab('notes')">Digital Logic 🔌</div>
-      <div class="subj-chip" onclick="switchTab('notes')">Networks 🌐</div>
-      <div class="subj-chip" onclick="switchTab('notes')">DSA 🌳</div>
+      <div class="subj-chip" onclick="openNoteReader('python')">Python 🐍</div>
+      <div class="subj-chip" onclick="openNoteReader('dbms')">DBMS 🗄️</div>
+      <div class="subj-chip" onclick="openNoteReader('os')">OS ⚙️</div>
+      <div class="subj-chip" onclick="openNoteReader('digital')">Digital Logic 🔌</div>
+      <div class="subj-chip" onclick="openNoteReader('networks')">Networks 🌐</div>
+      <div class="subj-chip" onclick="openNoteReader('dsa')">DSA 🌳</div>
     </div>
 
     <div class="section-head"><h2>General Paper & Common</h2></div>
@@ -561,23 +561,22 @@
       <div style="width:42px;"></div>
     </div>
     <div class="seg-toggle">
-      <button class="seg-btn active" id="notes-tab-free" onclick="renderNotesGrid('free')">Free One-Liners</button>
+      <button class="seg-btn active" id="notes-tab-free" onclick="renderNotesGrid('free')">Free Revision</button>
       <button class="seg-btn" id="notes-tab-pro" onclick="renderNotesGrid('pro')">Detailed PDFs 👑</button>
     </div>
     <div class="grid-2" id="notes-grid"></div>
   </div>
 
-    <!-- 10B. IN-APP ONE-LINER READER SCREEN -->
+  <!-- 10B. IN-APP STUDY NOTES READER SCREEN -->
   <div id="screen-note-reader" class="screen">
     <div class="top-bar">
       <button class="icon-circle" onclick="switchTab('notes')">‹</button>
-      <div id="reader-title" style="font-weight:800; font-size:1rem; flex:1; text-align:center;">One-Liner Notes</div>
+      <div id="reader-title" style="font-weight:800; font-size:1rem; flex:1; text-align:center;">Study Notes</div>
       <div style="width:42px;"></div>
     </div>
     <div id="reader-content"></div>
     <button class="btn btn-primary" style="width:100%; margin-top:8px;" id="reader-quiz-btn">Take Quick Quiz on This Subject →</button>
   </div>
-
 
   <!-- 11. MOCK TESTS SCREEN -->
   <div id="screen-tests" class="screen">
@@ -713,9 +712,8 @@
     <button class="btn btn-primary" style="width:100%;" onclick="closeModal()">Got It</button>
   </div>
 </div>
-<script src="notes.js"></script>
 
-  
+<script src="notes.js"></script>
 <script>
   // ================= 1. LOCAL STORAGE STATE =================
   let currentUser = null;
@@ -998,7 +996,7 @@
     `).join('');
   }
 
-    function renderNotesGrid(tier) {
+  function renderNotesGrid(tier) {
     document.getElementById('notes-tab-free').classList.toggle('active', tier === 'free');
     document.getElementById('notes-tab-pro').classList.toggle('active', tier === 'pro');
     const unlocked = tier === 'free' || (currentUser && currentUser.isPremium);
@@ -1048,6 +1046,25 @@
     document.getElementById('floating-nav').classList.add('show');
   }
 
+  function renderTestsGrid(tab) {
+    document.getElementById('tests-tab-gen').classList.toggle('active', tab === 'gen');
+    document.getElementById('tests-tab-cs').classList.toggle('active', tab === 'cs');
+
+    const items = tab === 'gen' ? [
+      { n:'GK / GS', s:'Bilingual • Timed', i:'🏛️', cat:'GK', bi:true },
+      { n:'Maths', s:'Bilingual • Timed', i:'🧮', cat:'MATHS', bi:true },
+      { n:'Reasoning', s:'Bilingual • Timed', i:'🧩', cat:'REAS', bi:true },
+      { n:'Current Affairs', s:'Bilingual • Timed', i:'📰', cat:'CA', bi:true },
+      { n:'English', s:'Qualifying • Timed', i:'🔤', cat:'ENG', bi:false },
+      { n:'Hindi', s:'Qualifying • Timed', i:'अ', cat:'HIN', bi:false }
+    ] : [
+      { n:'Python', s:'NCERT 11-12', i:'🐍', cat:'CS', bi:false },
+      { n:'DBMS & SQL', s:'Normalization', i:'🗄️', cat:'CS', bi:false },
+      { n:'Operating Sys', s:'Deadlock & CPU', i:'⚙️', cat:'CS', bi:false },
+      { n:'Digital Logic', s:'Gates & K-Map', i:'🔌', cat:'CS', bi:false },
+      { n:'Networks', s:'OSI & Protocols', i:'🌐', cat:'CS', bi:false },
+      { n:'DSA', s:'Complexity', i:'🌳', cat:'CS', bi:false }
+    ];
 
     document.getElementById('tests-grid').innerHTML = items.map(x => `
       <div class="grid-tile" onclick="startSmartQuiz('${x.cat}', '${x.n} Mock Test', ${x.bi})">
