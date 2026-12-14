@@ -1138,7 +1138,8 @@
     const genNeeded = exam.genShare;
 
     const csPicked = pickSlice(allCsPool, (mockNum - 1) * csNeeded, Math.min(csNeeded, allCsPool.length));
-    const genPicked = pickSlice(genPool, (mockNum - 1) * genNeeded, Math.min(genNeeded, genPool.length));
+        const genPicked = pickSlice(generalList, (mockNum - 1) * genNeeded, Math.min(genNeeded, generalList.length));
+
 
     const combined = [...genPicked, ...csPicked].map(q => adaptQuestionToExam(q, exam));
     if (combined.length === 0) {
