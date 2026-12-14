@@ -38,6 +38,64 @@
       padding-bottom: 88px;
     }
 
+    /* Network Status Banner */
+    .net-banner {
+      position: fixed; top: 0; left: 50%; transform: translateX(-50%);
+      width: 100%; max-width: 520px; z-index: 100;
+      padding: 9px 14px; font-size: 0.76rem; font-weight: 800;
+      display: none; align-items: center; justify-content: space-between; gap: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+    }
+    .net-banner.show { display: flex; }
+    .net-offline { background: #dc2626; color: #fff; }
+    .net-slow { background: #f59e0b; color: #18181b; }
+    .net-online { background: #059669; color: #fff; }
+    .net-action-btn {
+      background: rgba(255,255,255,0.22); color: inherit; border: 1px solid currentColor;
+      border-radius: 8px; padding: 4px 9px; font-size: 0.7rem; font-weight: 800; cursor: pointer; white-space: nowrap;
+    }
+
+    /* Splash Screen */
+    #screen-splash {
+      min-height: 100vh;
+      background: linear-gradient(160deg, #312e81 0%, #4f46e5 55%, #6d28d9 100%);
+      color: #fff;
+      padding: 28px 22px;
+      text-align: center;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    #screen-splash.active { display: flex; }
+    .splash-art {
+      width: 120px; height: 120px; border-radius: 28px;
+      background: rgba(255, 255, 255, 0.14); backdrop-filter: blur(8px);
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 18px; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+      animation: floatY 2.2s ease-in-out infinite;
+    }
+    @keyframes floatY { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+    .splash-bar-track {
+      width: 210px; height: 6px; border-radius: 99px;
+      background: rgba(255, 255, 255, 0.22); overflow: hidden; margin: 18px auto 10px;
+    }
+    .splash-bar-fill {
+      width: 45%; height: 100%; border-radius: 99px; background: #fde68a;
+      animation: splashSlide 1.3s ease-in-out infinite;
+    }
+    @keyframes splashSlide {
+      0% { transform: translateX(-100%); }
+      50% { transform: translateX(110%); }
+      100% { transform: translateX(240%); }
+    }
+    .splash-status { font-size: 0.78rem; color: #e0e7ff; font-weight: 700; min-height: 20px; }
+    .splash-net-box {
+      display: none; margin-top: 14px; padding: 11px 14px; border-radius: 12px;
+      background: rgba(254, 243, 199, 0.16); border: 1px solid rgba(253, 230, 138, 0.55);
+      color: #fef3c7; font-size: 0.75rem; line-height: 1.45; max-width: 310px;
+    }
+
     .screen { display: none; padding: 14px 14px 24px; animation: fadeIn 0.2s ease; }
     .screen.active { display: block; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
@@ -220,8 +278,103 @@
 <body>
 <div class="app-shell">
 
+  <!-- ================= GLOBAL OFFLINE / LOW-NETWORK BANNER ================= -->
+  <div id="net-banner" class="net-banner">
+    <span id="net-banner-text">Checking connection...</span>
+    <button id="net-banner-btn" class="net-action-btn" onclick="location.reload()">Retry</button>
+  </div>
+
+  <!-- ================= SPLASH SCREEN (SHOWS INSTANTLY AT 0ms) ================= -->
+  <section id="screen-splash" class="screen active">
+    <div class="splash-art" aria-hidden="true">
+      <svg width="76" height="76" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="6" y="10" width="52" height="34" rx="6" fill="#EEF2FF" stroke="#FFFFFF" stroke-width="2.5"/>
+        <rect x="11" y="15" width="42" height="24" rx="3" fill="#312E81"/>
+        <path d="M18 24H30M18 30H40" stroke="#FDE68A" stroke-width="2.8" stroke-linecap="round"/>
+        <circle cx="44" cy="23" r="3" fill="#34D399"/>
+        <path d="M22 54C22 48.5 26.5 45 32 45C37.5 45 42 48.5 42 54" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+        <path d="M26 44L32 49L38 44" stroke="#FDE68A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+
+    <h1 style="font-size:1.5rem; font-weight:900; letter-spacing:-0.3px;">Teacher Exam Pathshala</h1>
+    <p style="font-size:0.82rem; color:#e0e7ff; margin-top:5px;">BPSC TRE • DSSSB • KVS • NVS • EMRS (PGT CS)</p>
+
+    <div class="splash-bar-track">
+      <div class="splash-bar-fill"></div>
+    </div>
+    <div id="splash-status" class="splash-status">Loading PYQ Vault & Mock Engine...</div>
+
+    <div id="splash-net-box" class="splash-net-box">
+      <div id="splash-net-msg">📶 Low network detected. Study files are taking longer than usual to load.</div>
+      <button onclick="location.reload()" style="margin-top:8px; background:#fff; color:#312e81; border:none; padding:6px 14px; border-radius:9px; font-size:0.74rem; font-weight:800; cursor:pointer;">🔄 Retry Loading</button>
+    </div>
+  </section>
+
+  <!-- Early inline watcher: runs immediately even if external JS files are slow or offline -->
+  <script>
+    window.__APP_BOOTED__ = false;
+    window.__SPLASH_START__ = Date.now();
+
+    function showNetBanner(type, text, btnText, btnAction) {
+      var bar = document.getElementById("net-banner");
+      var txt = document.getElementById("net-banner-text");
+      var btn = document.getElementById("net-banner-btn");
+      if (!bar || !txt || !btn) return;
+      bar.className = "net-banner show " + type;
+      txt.innerText = text;
+      btn.innerText = btnText || "Retry";
+      btn.onclick = btnAction || function () { location.reload(); };
+    }
+
+    function hideNetBanner() {
+      var bar = document.getElementById("net-banner");
+      if (bar) bar.className = "net-banner";
+    }
+
+    function checkNetworkQuality() {
+      if (!navigator.onLine) {
+        showNetBanner("net-offline", "⚠️ No internet connection. Check Wi-Fi or mobile data.", "Retry");
+        var sBox = document.getElementById("splash-net-box");
+        var sMsg = document.getElementById("splash-net-msg");
+        if (sBox && sMsg && !window.__APP_BOOTED__) {
+          sMsg.innerText = "⚠️ No internet connection detected. Connect to the internet and tap Retry to load your PYQ bank.";
+          sBox.style.display = "block";
+        }
+        return;
+      }
+
+      var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+      if (conn) {
+        var slowType = conn.effectiveType === "slow-2g" || conn.effectiveType === "2g";
+        var highLatency = (typeof conn.rtt === "number" && conn.rtt > 650) || (typeof conn.downlink === "number" && conn.downlink > 0 && conn.downlink < 0.8);
+        if (slowType || highLatency) {
+          showNetBanner("net-slow", "📶 Low network detected — pages may load slowly.", "Dismiss", hideNetBanner);
+        }
+      }
+    }
+
+    checkNetworkQuality();
+
+    // If external PYQ files take > 3 seconds on a slow network, notify user on splash screen
+    setTimeout(function () {
+      if (!window.__APP_BOOTED__) {
+        var sBox = document.getElementById("splash-net-box");
+        var sMsg = document.getElementById("splash-net-msg");
+        var sStat = document.getElementById("splash-status");
+        if (sStat) sStat.innerText = navigator.onLine ? "Still loading on slow network..." : "Waiting for internet...";
+        if (sBox && sMsg) {
+          sMsg.innerText = navigator.onLine
+            ? "📶 Low network speed detected. Large PYQ files are taking a little longer—please wait or tap Retry."
+            : "⚠️ No internet connection. Please turn on mobile data or Wi-Fi and tap Retry.";
+          sBox.style.display = "block";
+        }
+      }
+    }, 3000);
+  </script>
+
   <!-- ================= AUTH / REGISTRATION SCREEN ================= -->
-  <section id="screen-auth" class="screen active" style="padding-top:26px;">
+  <section id="screen-auth" class="screen" style="padding-top:26px;">
     <div style="text-align:center; margin-bottom:18px;">
       <div style="width:66px; height:66px; margin:0 auto 10px; border-radius:18px; background:linear-gradient(135deg,#4f46e5,#7c3aed); color:#fff; display:flex; align-items:center; justify-content:center; font-size:2rem; box-shadow:0 8px 20px rgba(79,70,229,0.28);">🎓</div>
       <h1 style="font-size:1.35rem; font-weight:900; color:var(--text);">Teacher Exam Pathshala</h1>
@@ -254,7 +407,7 @@
           </select>
         </div>
 
-        <button class="btn btn-primary btn-full" style="padding:13px; margin-top:4px;" onclick="registerStudent()">
+        <button type="button" class="btn btn-primary btn-full" style="padding:13px; margin-top:4px;" onclick="registerStudent()">
           Start Preparing Free →
         </button>
       </div>
@@ -584,13 +737,12 @@
 <script src="pyq_kvs.js"></script>
 <script src="pyq_nvs.js"></script>
 
-<!-- 2000 CS & IT Mock Pool Files (Safe if not uploaded yet) -->
+<!-- 1,200 Extra PYQ Pool Files (Safe if not uploaded yet) -->
 <script src="cs_pool_1.js"></script>
 <script src="cs_pool_2.js"></script>
 <script src="cs_pool_3.js"></script>
 <script src="cs_pool_4.js"></script>
 <script src="gen_pool.js"></script>
-
 
 <script>
   /* =====================================================================
@@ -601,10 +753,9 @@
     upiId: "yourupi@oksbi",                  // Replace with your real UPI ID
     upiPayeeName: "Teacher Exam Pathshala",
     proPriceINR: 99,
-    proUnlockCodes: ["TEPPRO2026", "PATHSHALA99"], // Share any code after verifying payment on WhatsApp
+    proUnlockCodes: ["TEPPRO2026", "PATHSHALA99"],
     freePoolTrialLimit: 80,                  // Option A: First 80 CS pool questions free, then Pro lock
 
-    // Upload your PDF files into a folder named 'pdfs/' in your GitHub repo
     detailedPdfs: [
       { title: "BPSC TRE 4.0 CS Complete PYQ Notes", desc: "Python, DBMS, OS, Networks & COA summary", file: "pdfs/bpsc_cs_pyq_notes.pdf", free: true },
       { title: "Python & SQL 5-Year Solved PYQ PDF", desc: "Output-based coding & MySQL queries", file: "pdfs/python_sql_pyq_notes.pdf", free: false },
@@ -613,7 +764,6 @@
       { title: "Teaching Methodology & NEP 2020 Notes", desc: "Piaget, Vygotsky, Bloom, RTE & NCF 2023", file: "pdfs/teaching_methodology_notes.pdf", free: false }
     ],
 
-    // Replace '#' with your Amazon Associates & Flipkart Affiliate links once approved
     affiliateBooks: [
       { title: "NCERT Class 11 & 12 Computer Science (Python)", tag: "Must-Have Base", price: "₹280", amazon: "#amazon-link-1", flipkart: "#flipkart-link-1" },
       { title: "YCT PGT Computer Science Solved PYQ Bank", tag: "BPSC / DSSSB / KVS", price: "₹450", amazon: "#amazon-link-2", flipkart: "#flipkart-link-2" },
@@ -684,7 +834,7 @@
   };
 
   /* =====================================================================
-     3. STATE & STORAGE HELPERS
+     3. SAFE STORAGE & NETWORK LISTENERS
      ===================================================================== */
   const USER_KEY = "tep_user_v2";
   const PRO_KEY = "tep_pro";
@@ -692,12 +842,34 @@
   const MEGA_SCORES_KEY = "tep_mega_scores_v1";
   const CHAT_KEY = "tep_chat_history_v1";
 
+  const memStore = {};
   let activeTimer = null;
   let activeQuizState = null;
 
+  function safeGet(key) {
+    try { return localStorage.getItem(key); } catch (e) { return memStore[key] || null; }
+  }
+  function safeSet(key, val) {
+    memStore[key] = val;
+    try { localStorage.setItem(key, val); } catch (e) {}
+  }
+  function safeRemove(key) {
+    delete memStore[key];
+    try { localStorage.removeItem(key); } catch (e) {}
+  }
+
+  window.addEventListener("offline", () => {
+    showNetBanner("net-offline", "⚠️ No internet connection. You can keep practicing already loaded questions.", "Retry");
+  });
+
+  window.addEventListener("online", () => {
+    showNetBanner("net-online", "✓ Back online! Internet connection restored.", "OK", hideNetBanner);
+    setTimeout(hideNetBanner, 3200);
+  });
+
   function getUser() {
     try {
-      const raw = localStorage.getItem(USER_KEY);
+      const raw = safeGet(USER_KEY);
       return raw ? JSON.parse(raw) : null;
     } catch (e) { return null; }
   }
@@ -708,7 +880,7 @@
   }
 
   function isUserPro() {
-    return localStorage.getItem(PRO_KEY) === "true";
+    return safeGet(PRO_KEY) === "true";
   }
 
   function escAttr(str) {
@@ -730,15 +902,15 @@
     if (!name || !contact) {
       return alert("Please enter both your Name and Mobile/Email to continue.");
     }
-    localStorage.setItem(USER_KEY, JSON.stringify({ name, contact, exam, joined: new Date().toISOString() }));
-    bootApp();
+    safeSet(USER_KEY, JSON.stringify({ name, contact, exam, joined: new Date().toISOString() }));
+    enterApp(true);
   }
 
   function changeTargetExam(newExam) {
     const u = getUser();
     if (!u) return;
     u.exam = newExam;
-    localStorage.setItem(USER_KEY, JSON.stringify(u));
+    safeSet(USER_KEY, JSON.stringify(u));
     refreshAllViews();
     alert(`Exam format updated to ${EXAM_PROFILES[newExam].fullTitle}! All Mock Tests now follow this pattern.`);
   }
@@ -746,7 +918,7 @@
   function logoutStudent() {
     if (!confirm("Log out and return to the registration screen?")) return;
     clearActiveTimer();
-    localStorage.removeItem(USER_KEY);
+    safeRemove(USER_KEY);
     document.getElementById("app-topbar").style.display = "none";
     document.getElementById("floating-nav").classList.remove("show");
     document.getElementById("chat-fab").classList.remove("show");
@@ -771,7 +943,7 @@
   }
 
   /* =====================================================================
-     5. DATA LOADERS (PYQs, 2000 CS POOL, NOTES)
+     5. DATA LOADERS (MERGES EXISTING 800 PYQs + NEW 1,200 POOL FILES)
      ===================================================================== */
   function getPyqExamData(examKey) {
     const map = {
@@ -784,42 +956,54 @@
   }
 
   function getCombinedCsPool() {
-    
-    // Fallback to existing CS PYQs if cs_pool_1..4.js aren't uploaded yet so generator works immediately
-    if (combined.length === 0) {
-      ["bpsc", "dsssb", "kvs", "nvs"].forEach(k => {
-        const d = getPyqExamData(k);
-        if (!d || !d.questions) return;
-        d.questions.forEach((q, idx) => {
-          if ((q.sec || "").toUpperCase().startsWith("CS:")) {
-            combined.push({ ...q, _uid: `fb_${k}_${idx}` });
-          }
-        });
+    const sources = [
+      { prefix: "p1", data: (typeof csPool1 !== "undefined") ? csPool1 : null },
+      { prefix: "p2", data: (typeof csPool2 !== "undefined") ? csPool2 : null },
+      { prefix: "p3", data: (typeof csPool3 !== "undefined") ? csPool3 : null },
+      { prefix: "p4", data: (typeof csPool4 !== "undefined") ? csPool4 : null }
+    ];
+
+    const combined = [];
+    sources.forEach(src => {
+      if (!src.data) return;
+      const list = Array.isArray(src.data) ? src.data : (src.data.questions || []);
+      list.forEach((item, idx) => combined.push({ ...item, _uid: item.id || `${src.prefix}_${idx}` }));
+    });
+
+    // Always merge CS questions from the 4 PYQ Vaults as well (Option 1: 800 + 1,200 = 2,000 total)
+    ["bpsc", "dsssb", "kvs", "nvs"].forEach(k => {
+      const d = getPyqExamData(k);
+      if (!d || !d.questions) return;
+      d.questions.forEach((q, idx) => {
+        if ((q.sec || "").toUpperCase().startsWith("CS:")) {
+          combined.push({ ...q, _uid: `vault_${k}_${idx}` });
+        }
       });
-    }
+    });
+
     return combined;
   }
 
   function getSeenPoolSet() {
-    try { return new Set(JSON.parse(localStorage.getItem(CS_POOL_STORAGE_KEY) || "[]")); }
+    try { return new Set(JSON.parse(safeGet(CS_POOL_STORAGE_KEY) || "[]")); }
     catch (e) { return new Set(); }
   }
 
   function markPoolQuestionsSeen(uids) {
     const s = getSeenPoolSet();
     uids.forEach(id => s.add(id));
-    localStorage.setItem(CS_POOL_STORAGE_KEY, JSON.stringify([...s]));
+    safeSet(CS_POOL_STORAGE_KEY, JSON.stringify([...s]));
   }
 
   function getMegaScores() {
-    try { return JSON.parse(localStorage.getItem(MEGA_SCORES_KEY) || "{}"); }
+    try { return JSON.parse(safeGet(MEGA_SCORES_KEY) || "{}"); }
     catch (e) { return {}; }
   }
 
   function saveMegaScore(examCode, mockNum, netScore, total) {
     const all = getMegaScores();
     all[`${examCode}_M${mockNum}`] = { score: netScore, total };
-    localStorage.setItem(MEGA_SCORES_KEY, JSON.stringify(all));
+    safeSet(MEGA_SCORES_KEY, JSON.stringify(all));
   }
 
   function shuffleArray(arr) {
@@ -831,17 +1015,14 @@
     return a;
   }
 
-  /* Adapt any question cleanly to the student's registered exam format */
   function adaptQuestionToExam(q, examProfile) {
     const copy = { ...q, opts: [...q.opts], isBpscSkipOptAdded: false };
     if (examProfile.optionsCount === 5) {
-      // If question comes from a 4-option bank, append BPSC Option E (Skip / No Penalty)
       if (copy.opts.length === 4) {
         copy.opts.push("Skip / Unattempted (BPSC Option E — 0 Negative Penalty)");
         copy.isBpscSkipOptAdded = true;
       }
     } else if (examProfile.optionsCount === 4 && copy.opts.length > 4) {
-      // If a 5-option BPSC question is pulled into a 4-option exam, keep valid answer inside 4 options
       if (copy.ans <= 3) {
         copy.opts = copy.opts.slice(0, 4);
       } else {
@@ -861,7 +1042,6 @@
     const exam = getActiveExamProfile();
     const pro = isUserPro();
 
-    // Topbar & Hero
     document.getElementById("topbar-greeting").innerText = `Hi, ${user.name.split(" ")[0]}`;
     document.getElementById("topbar-exam-pill").innerText = `🎯 ${exam.code}`;
     document.getElementById("topbar-pro-btn").innerText = pro ? "👑 PRO ACTIVE" : "👑 GET PRO";
@@ -873,7 +1053,6 @@
     document.getElementById("mock-screen-exam-tag").innerText = `${exam.code} Pattern`;
     document.getElementById("mock-pool-badge").innerText = pro ? "PRO UNLIMITED" : `1ST ${APP_CONFIG.freePoolTrialLimit} Qs FREE`;
 
-    // Profile
     document.getElementById("prof-avatar").innerText = user.name.charAt(0).toUpperCase();
     document.getElementById("prof-name").innerText = user.name;
     document.getElementById("prof-contact").innerText = user.contact;
@@ -928,7 +1107,7 @@
       return `
         <div class="card-white" style="padding:13px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center; gap:10px;">
           <div style="min-width:0;">
-            <div style="display:flex; align-items:center; gap:6px; margin-bottom:3px;">
+            <div style="display:flex; align-items:center; gap:6px; margin-bottom:3px; flex-wrap:wrap;">
               <span style="font-size:0.84rem; font-weight:800;">${pdf.title}</span>
               ${canOpen ? `<span class="tag-free">${pdf.free ? "FREE" : "PRO ✓"}</span>` : `<span class="tag-pro">PRO 🔒</span>`}
             </div>
@@ -945,6 +1124,7 @@
 
   function openDetailedPdf(filePath, canOpen) {
     if (!canOpen) return openProModal();
+    if (!navigator.onLine) return alert("⚠️ No internet connection. Please connect to download this PDF.");
     window.open(filePath, "_blank");
   }
 
@@ -1037,7 +1217,7 @@
     clearActiveTimer();
     const data = getPyqExamData(examKey);
     if (!data || !data.questions || data.questions.length === 0) {
-      return alert("PYQ bank for this exam is being uploaded soon!");
+      return alert("PYQ bank for this exam failed to load or is still uploading. Please check your internet and reload.");
     }
 
     document.getElementById("reader-back-btn").onclick = () => { clearActiveTimer(); switchTab("pyq"); };
@@ -1105,9 +1285,7 @@
     const examPyq = getPyqExamData(exam.pyqKey) || getPyqExamData("bpsc");
     const allCsPool = getCombinedCsPool();
 
-    // Collect General Paper questions from the chosen exam (and supplement from other exams if needed)
-
-        let generalList = [];
+    let generalList = [];
     if (typeof genPoolData !== "undefined" && Array.isArray(genPoolData)) {
       generalList.push(...genPoolData);
     }
@@ -1122,9 +1300,6 @@
       }
     });
 
-    }
-
-    // Deterministic slice per Mock # (1..20) so each mock number has a distinct set
     const pickSlice = (arr, startOffset, count) => {
       if (arr.length === 0) return [];
       const out = [];
@@ -1138,12 +1313,11 @@
     const genNeeded = exam.genShare;
 
     const csPicked = pickSlice(allCsPool, (mockNum - 1) * csNeeded, Math.min(csNeeded, allCsPool.length));
-        const genPicked = pickSlice(generalList, (mockNum - 1) * genNeeded, Math.min(genNeeded, generalList.length));
-
+    const genPicked = pickSlice(generalList, (mockNum - 1) * genNeeded, Math.min(genNeeded, generalList.length));
 
     const combined = [...genPicked, ...csPicked].map(q => adaptQuestionToExam(q, exam));
     if (combined.length === 0) {
-      return alert("Questions are still loading. Please wait a second and try again.");
+      return alert("Questions could not load (check internet connection) and try reloading.");
     }
 
     runInteractiveTest({
@@ -1166,7 +1340,7 @@
      ===================================================================== */
   function resetCsPoolProgress(backTab = "mock") {
     if (!confirm("Reset your seen-question history for the CS & IT Mock Pool?")) return;
-    localStorage.removeItem(CS_POOL_STORAGE_KEY);
+    safeRemove(CS_POOL_STORAGE_KEY);
     openDynamicMockSetup(backTab);
   }
 
@@ -1177,7 +1351,7 @@
     const pro = isUserPro();
 
     if (pool.length === 0) {
-      return alert("CS & IT Mock Pool is being uploaded! Please add cs_pool_1.js.");
+      return alert("CS & IT Mock Pool could not load. Please check your internet connection and reload.");
     }
 
     const seenSet = getSeenPoolSet();
@@ -1403,7 +1577,6 @@
     let correct = 0, wrong = 0, skipped = 0;
     questions.forEach((q, idx) => {
       const userAns = answers[idx];
-      // Treat null OR auto-added BPSC Option E skip as skipped (0 penalty)
       if (userAns === null || (q.isBpscSkipOptAdded && userAns === 4)) {
         skipped++;
       } else if (userAns === q.ans) {
@@ -1500,6 +1673,7 @@
   }
 
   function sendPaymentOnWhatsApp() {
+    if (!navigator.onLine) return alert("⚠️ No internet connection. Please connect to open WhatsApp.");
     const u = getUser() || { name: "Aspirant", contact: "-", exam: "BPSC" };
     const msg = `Hello Sir! I have paid ₹${APP_CONFIG.proPriceINR} for Teacher Exam Pathshala PRO.\nName: ${u.name}\nTarget Exam: ${u.exam}\nContact: ${u.contact}\nAttaching payment screenshot here.`;
     window.open(`https://wa.me/${APP_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`, "_blank");
@@ -1509,7 +1683,7 @@
     const entered = document.getElementById("pro-code-input").value.trim().toUpperCase();
     const msgEl = document.getElementById("pro-code-msg");
     if (APP_CONFIG.proUnlockCodes.includes(entered)) {
-      localStorage.setItem(PRO_KEY, "true");
+      safeSet(PRO_KEY, "true");
       msgEl.style.color = "var(--success)";
       msgEl.innerText = "✓ PRO Activated Successfully! Unlocking all 20 Mocks & PDFs...";
       refreshAllViews();
@@ -1525,14 +1699,14 @@
      ===================================================================== */
   function loadChatHistory() {
     try {
-      const saved = JSON.parse(localStorage.getItem(CHAT_KEY) || "[]");
+      const saved = JSON.parse(safeGet(CHAT_KEY) || "[]");
       if (saved.length > 0) return saved;
     } catch (e) {}
     return [{ role: "bot", text: "Namaste! Ask any doubt about BPSC TRE, DSSSB, KVS, NVS, Computer Science topics, or Pro Batch access. You can also send your question straight to WhatsApp anytime." }];
   }
 
   function saveChatHistory(msgs) {
-    localStorage.setItem(CHAT_KEY, JSON.stringify(msgs.slice(-30)));
+    safeSet(CHAT_KEY, JSON.stringify(msgs.slice(-30)));
   }
 
   function renderChatMessages() {
@@ -1578,6 +1752,7 @@
   }
 
   function escalateChatToWhatsApp() {
+    if (!navigator.onLine) return alert("⚠️ No internet connection. Please connect to open WhatsApp.");
     const u = getUser() || { name: "Student", exam: "PGT CS" };
     const msgs = loadChatHistory().filter(m => m.role === "user");
     const lastQuery = msgs.length ? msgs[msgs.length - 1].text : "I have a doubt regarding PGT CS exam preparation.";
@@ -1586,22 +1761,37 @@
   }
 
   /* =====================================================================
-     13. APP BOOT
+     13. SPLASH TRANSITION & APP BOOT
      ===================================================================== */
-  function bootApp() {
-    const user = getUser();
-    if (!user) {
-      showScreen("screen-auth");
-      return;
-    }
-    document.getElementById("app-topbar").style.display = "flex";
-    document.getElementById("floating-nav").classList.add("show");
-    document.getElementById("chat-fab").classList.add("show");
-    refreshAllViews();
-    switchTab("home");
+  function enterApp(skipSplash = false) {
+    window.__APP_BOOTED__ = true;
+    const proceed = () => {
+      const user = getUser();
+      if (!user) {
+        document.getElementById("app-topbar").style.display = "none";
+        document.getElementById("floating-nav").classList.remove("show");
+        document.getElementById("chat-fab").classList.remove("show");
+        showScreen("screen-auth");
+        return;
+      }
+      document.getElementById("app-topbar").style.display = "flex";
+      document.getElementById("floating-nav").classList.add("show");
+      document.getElementById("chat-fab").classList.add("show");
+      refreshAllViews();
+      switchTab("home");
+    };
+
+    if (skipSplash) return proceed();
+
+    // Keep splash visible for at least 1.5s so branding feels smooth, not jarring
+    const elapsed = Date.now() - (window.__SPLASH_START__ || Date.now());
+    const remaining = Math.max(0, 1500 - elapsed);
+    const stat = document.getElementById("splash-status");
+    if (stat) stat.innerText = "Ready! Opening Pathshala...";
+    setTimeout(proceed, remaining);
   }
 
-  window.addEventListener("DOMContentLoaded", bootApp);
+  window.addEventListener("DOMContentLoaded", () => enterApp(false));
 </script>
 </body>
 </html>
