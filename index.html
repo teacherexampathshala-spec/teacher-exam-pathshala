@@ -1106,18 +1106,22 @@
     const allCsPool = getCombinedCsPool();
 
     // Collect General Paper questions from the chosen exam (and supplement from other exams if needed)
-    let genPool = [];
-    if (examPyq && examPyq.questions) {
-      genPool = examPyq.questions.filter(q => !(q.sec || "").toUpperCase().startsWith("CS:"));
+
+        let generalList = [];
+    if (typeof genPoolData !== "undefined" && Array.isArray(genPoolData)) {
+      generalList.push(...genPoolData);
     }
-    if (genPool.length < exam.genShare) {
-      ["bpsc", "dsssb", "kvs", "nvs"].forEach(k => {
-        if (k === exam.pyqKey) return;
-        const d = getPyqExamData(k);
-        if (d && d.questions) {
-          genPool.push(...d.questions.filter(q => !(q.sec || "").toUpperCase().startsWith("CS:")));
-        }
-      });
+    if (examPyq && examPyq.questions) {
+      generalList.push(...examPyq.questions.filter(q => !(q.sec || "").toUpperCase().startsWith("CS:")));
+    }
+    ["bpsc", "dsssb", "kvs", "nvs"].forEach(k => {
+      if (k === exam.pyqKey) return;
+      const d = getPyqExamData(k);
+      if (d && d.questions) {
+        generalList.push(...d.questions.filter(q => !(q.sec || "").toUpperCase().startsWith("CS:")));
+      }
+    });
+
     }
 
     // Deterministic slice per Mock # (1..20) so each mock number has a distinct set
