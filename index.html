@@ -960,29 +960,48 @@
     }).join('');
   }
 
-  function openPyqViewer(examKey, activeSec = 'ALL') {
+    let pyqTimerInterval = null;
+  let pyqQuizState = null;
+
+  function getPyqExamData(examKey) {
     const map = {
       bpsc: (typeof pyqBpsc !== 'undefined') ? pyqBpsc : null,
       dsssb: (typeof pyqDsssb !== 'undefined') ? pyqDsssb : null,
       kvs: (typeof pyqKvs !== 'undefined') ? pyqKvs : null,
       nvs: (typeof pyqNvs !== 'undefined') ? pyqNvs : null
     };
-    const data = map[examKey];
+    return map[examKey] || null;
+  }
+
+  function openPyqViewer(examKey, activeSec = 'ALL') {
+    if (pyqTimerInterval) clearInterval(pyqTimerInterval);
+    const data = getPyqExamData(examKey);
     if (!data || !data.questions || data.questions.length === 0) {
       return alert('PYQ bank for this exam is being uploaded soon!');
     }
 
-    document.getElementById('reader-back-btn').onclick = () => switchTab('pyq');
+    document.getElementById('reader-back-btn').onclick = () => {
+      if (pyqTimerInterval) clearInterval(pyqTimerInterval);
+      switchTab('pyq');
+    };
     document.getElementById('reader-title').innerText = data.title;
 
     const sections = ['ALL', ...new Set(data.questions.map(q => q.sec))];
     const filtered = activeSec === 'ALL' ? data.questions : data.questions.filter(q => q.sec === activeSec);
 
-    const chipsHtml = `<div class="chips-row" style="margin-bottom:14px;">
+    const chipsHtml = `<div class="chips-row" style="margin-bottom:12px;">
       ${sections.map(s => `<div class="subj-chip" style="${s===activeSec ? 'background:var(--accent); color:white; border-color:var(--accent);' : ''}" onclick="openPyqViewer('${examKey}', '${s}')">${s}</div>`).join('')}
     </div>`;
 
-    const countHtml = `<div style="font-size:0.76rem; font-weight:700; color:var(--muted); margin-bottom:10px;">Showing ${filtered.length} of ${data.questions.length} Questions</div>`;
+    const actionBarHtml = `
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; background:var(--mint); padding:10px 12px; border-radius:12px; margin-bottom:14px;">
+        <div style="font-size:0.76rem; font-weight:800; color:var(--success);">
+          ${filtered.length} Questions • ${filtered.length} Mins
+        </div>
+        <button onclick="startPyqQuiz('${examKey}', '${activeSec}')" style="background:var(--accent); color:white; border:none; padding:8px 13px; border-radius:10px; font-size:0.76rem; font-weight:800; cursor:pointer; white-space:nowrap;">
+          ⏱️ Timed Quiz
+        </button>
+      </div>`;
 
     const cardsHtml = filtered.map((q, idx) => `
       <div class="card-white" style="padding:15px; margin-bottom:12px;">
@@ -1001,10 +1020,178 @@
       </div>
     `).join('');
 
-    document.getElementById('reader-content').innerHTML = chipsHtml + countHtml + cardsHtml;
-    document.getElementById('reader-quiz-btn').onclick = () => switchTab('tests');
+    document.getElementById('reader-content').innerHTML = chipsHtml + actionBarHtml + cardsHtml;
+    document.getElementById('reader-quiz-btn').onclick = () => startPyqQuiz(examKey, activeSec);
     showScreen('screen-note-reader');
     document.getElementById('floating-nav').classList.add('show');
+    window.scrollTo(0, 0);
+  }
+
+  function startPyqQuiz(examKey, activeSec = 'ALL') {
+    if (pyqTimerInterval) clearInterval(pyqTimerInterval);
+    const data = getPyqExamData(examKey);
+    if (!data) return;
+
+    const questions = activeSec === 'ALL' ? data.questions : data.questions.filter(q => q.sec === activeSec);
+    pyqQuizState = {
+      examKey,
+      activeSec,
+      title: data.title,
+      questions,
+      answers: new Array(questions.length).fill(null),
+      secondsLeft: questions.length * 60
+    };
+
+    document.getElementById('reader-back-btn').onclick = () => {
+      if (pyqTimerInterval) clearInterval(pyqTimerInterval);
+      openPyqViewer(examKey, activeSec);
+    };
+    document.getElementById('reader-title').innerText = `${data.title} (${activeSec})`;
+
+    const formatTime = (sec) => {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    };
+
+    const timerBarHtml = `
+      <div style="position:sticky; top:0; z-index:20; display:flex; justify-content:space-between; align-items:center; background:#18181b; color:white; padding:10px 14px; border-radius:12px; margin-bottom:14px; box-shadow:0 4px 12px rgba(0,0,0,0.12);">
+        <div>
+          <div id="pyq-timer-clock" style="font-size:0.92rem; font-weight:800; color:#fbbf24;">⏱️ ${formatTime(pyqQuizState.secondsLeft)}</div>
+          <div id="pyq-answered-count" style="font-size:0.7rem; color:#d4d4d8;">Attempted: 0 / ${questions.length}</div>
+        </div>
+        <button onclick="submitPyqQuiz()" style="background:var(--success); color:white; border:none; padding:8px 14px; border-radius:10px; font-size:0.78rem; font-weight:800; cursor:pointer;">
+          Submit Quiz ✓
+        </button>
+      </div>`;
+
+    const quizCardsHtml = questions.map((q, qIdx) => `
+      <div class="card-white" style="padding:15px; margin-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+          <span style="font-size:0.72rem; font-weight:800; color:var(--accent);">Q${qIdx + 1} of ${questions.length} • ${q.sec}</span>
+          <span class="tag-free">${q.year || 'PYQ'}</span>
+        </div>
+        <div style="font-size:0.86rem; font-weight:700; line-height:1.45; margin-bottom:10px;">${q.q}</div>
+        <div style="display:flex; flex-direction:column; gap:7px;">
+          ${q.opts.map((opt, oIdx) => `
+            <div id="pyq-q-${qIdx}-opt-${oIdx}" onclick="selectPyqOpt(${qIdx}, ${oIdx})" style="padding:9px 11px; border:1.5px solid #e4e4e7; border-radius:10px; font-size:0.8rem; cursor:pointer; background:#fafafa; transition:0.15s;">
+              <strong>${String.fromCharCode(65 + oIdx)}.</strong> ${opt}
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `).join('');
+
+    const bottomSubmitHtml = `
+      <button onclick="submitPyqQuiz()" style="width:100%; background:var(--accent); color:white; border:none; padding:13px; border-radius:14px; font-size:0.88rem; font-weight:800; margin:6px 0 20px; cursor:pointer;">
+        Submit & View Score
+      </button>`;
+
+    document.getElementById('reader-content').innerHTML = timerBarHtml + quizCardsHtml + bottomSubmitHtml;
+    document.getElementById('reader-quiz-btn').onclick = () => submitPyqQuiz();
+    window.scrollTo(0, 0);
+
+    pyqTimerInterval = setInterval(() => {
+      if (!pyqQuizState) return clearInterval(pyqTimerInterval);
+      pyqQuizState.secondsLeft--;
+      const clockEl = document.getElementById('pyq-timer-clock');
+      if (clockEl) {
+        clockEl.innerText = `⏱️ ${formatTime(Math.max(0, pyqQuizState.secondsLeft))}`;
+        if (pyqQuizState.secondsLeft <= 60) clockEl.style.color = '#f87171';
+      }
+      if (pyqQuizState.secondsLeft <= 0) {
+        clearInterval(pyqTimerInterval);
+        submitPyqQuiz();
+      }
+    }, 1000);
+  }
+
+  function selectPyqOpt(qIdx, oIdx) {
+    if (!pyqQuizState) return;
+    pyqQuizState.answers[qIdx] = oIdx;
+
+    const totalOpts = pyqQuizState.questions[qIdx].opts.length;
+    for (let i = 0; i < totalOpts; i++) {
+      const el = document.getElementById(`pyq-q-${qIdx}-opt-${i}`);
+      if (!el) continue;
+      if (i === oIdx) {
+        el.style.borderColor = 'var(--accent)';
+        el.style.background = '#eef2ff';
+        el.style.fontWeight = '700';
+      } else {
+        el.style.borderColor = '#e4e4e7';
+        el.style.background = '#fafafa';
+        el.style.fontWeight = '400';
+      }
+    }
+
+    const attempted = pyqQuizState.answers.filter(a => a !== null).length;
+    const countEl = document.getElementById('pyq-answered-count');
+    if (countEl) countEl.innerText = `Attempted: ${attempted} / ${pyqQuizState.questions.length}`;
+  }
+
+  function submitPyqQuiz() {
+    if (pyqTimerInterval) clearInterval(pyqTimerInterval);
+    if (!pyqQuizState) return;
+
+    const { examKey, activeSec, questions, answers } = pyqQuizState;
+    let correct = 0, wrong = 0, skipped = 0;
+
+    questions.forEach((q, idx) => {
+      if (answers[idx] === null) skipped++;
+      else if (answers[idx] === q.ans) correct++;
+      else wrong++;
+    });
+
+    const pct = Math.round((correct / questions.length) * 100);
+
+    const summaryHtml = `
+      <div class="card-white" style="padding:18px; margin-bottom:14px; text-align:center; border:2px solid var(--accent);">
+        <div style="font-size:0.75rem; font-weight:800; color:var(--accent); text-transform:uppercase;">PYQ Quiz Scorecard • ${activeSec}</div>
+        <div style="font-size:1.75rem; font-weight:900; margin:6px 0;">${correct} / ${questions.length} <span style="font-size:0.95rem; color:var(--muted);">(${pct}%)</span></div>
+        <div style="display:flex; justify-content:center; gap:14px; font-size:0.78rem; font-weight:700; margin-bottom:14px;">
+          <span style="color:var(--success);">✓ Correct: ${correct}</span>
+          <span style="color:#dc2626;">✕ Wrong: ${wrong}</span>
+          <span style="color:var(--muted);">— Skipped: ${skipped}</span>
+        </div>
+        <div style="display:flex; gap:8px; justify-content:center;">
+          <button onclick="startPyqQuiz('${examKey}', '${activeSec}')" style="background:var(--accent); color:white; border:none; padding:9px 14px; border-radius:10px; font-size:0.76rem; font-weight:800; cursor:pointer;">🔄 Retake Quiz</button>
+          <button onclick="openPyqViewer('${examKey}', '${activeSec}')" style="background:var(--mint); color:var(--success); border:none; padding:9px 14px; border-radius:10px; font-size:0.76rem; font-weight:800; cursor:pointer;">📖 Study View</button>
+        </div>
+      </div>`;
+
+    const reviewHtml = questions.map((q, idx) => {
+      const userAns = answers[idx];
+      const statusBadge = userAns === null
+        ? `<span style="font-size:0.7rem; font-weight:800; color:#71717a;">— SKIPPED</span>`
+        : userAns === q.ans
+          ? `<span style="font-size:0.7rem; font-weight:800; color:var(--success);">✓ CORRECT</span>`
+          : `<span style="font-size:0.7rem; font-weight:800; color:#dc2626;">✕ WRONG</span>`;
+
+      return `
+        <div class="card-white" style="padding:15px; margin-bottom:12px;">
+          <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+            <span style="font-size:0.72rem; font-weight:800; color:var(--accent);">Q${idx + 1} • ${q.sec}</span>
+            ${statusBadge}
+          </div>
+          <div style="font-size:0.86rem; font-weight:700; line-height:1.45; margin-bottom:8px;">${q.q}</div>
+          <div style="display:flex; flex-direction:column; gap:6px; margin-bottom:8px;">
+            ${q.opts.map((opt, i) => {
+              let bg = '#fafafa', border = '#e4e4e7', color = '#27272a';
+              if (i === q.ans) { bg = 'var(--mint)'; border = 'var(--success)'; color = 'var(--success)'; }
+              else if (i === userAns && userAns !== q.ans) { bg = '#fee2e2'; border = '#ef4444'; color = '#b91c1c'; }
+              return `<div style="padding:8px 10px; border:1.5px solid ${border}; background:${bg}; color:${color}; border-radius:9px; font-size:0.79rem; font-weight:${(i===q.ans||i===userAns)?'700':'400'};">
+                <strong>${String.fromCharCode(65 + i)}.</strong> ${opt}
+              </div>`;
+            }).join('')}
+          </div>
+          ${q.exp ? `<div class="sol-exp"><strong>Explanation:</strong> ${q.exp}</div>` : ''}
+        </div>`;
+    }).join('');
+
+    document.getElementById('reader-content').innerHTML = summaryHtml + reviewHtml;
+    document.getElementById('reader-quiz-btn').onclick = () => openPyqViewer(examKey, activeSec);
+    window.scrollTo(0, 0);
   }
 
 
