@@ -589,6 +589,8 @@
 <script src="cs_pool_2.js"></script>
 <script src="cs_pool_3.js"></script>
 <script src="cs_pool_4.js"></script>
+<script src="gen_pool.js"></script>
+
 
 <script>
   /* =====================================================================
@@ -782,19 +784,7 @@
   }
 
   function getCombinedCsPool() {
-    const sources = [
-      { prefix: "p1", data: (typeof csPool1 !== "undefined") ? csPool1 : null },
-      { prefix: "p2", data: (typeof csPool2 !== "undefined") ? csPool2 : null },
-      { prefix: "p3", data: (typeof csPool3 !== "undefined") ? csPool3 : null },
-      { prefix: "p4", data: (typeof csPool4 !== "undefined") ? csPool4 : null }
-    ];
-    const combined = [];
-    sources.forEach(src => {
-      if (!src.data) return;
-      const list = Array.isArray(src.data) ? src.data : (src.data.questions || []);
-      list.forEach((item, idx) => combined.push({ ...item, _uid: item.id || `${src.prefix}_${idx}` }));
-    });
-
+    
     // Fallback to existing CS PYQs if cs_pool_1..4.js aren't uploaded yet so generator works immediately
     if (combined.length === 0) {
       ["bpsc", "dsssb", "kvs", "nvs"].forEach(k => {
