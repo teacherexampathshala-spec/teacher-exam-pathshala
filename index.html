@@ -2,82 +2,186 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0F766E" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <title>Teacher Exam Pathshala — Teaching Exam Preparation</title>
   <style>
     :root {
-      --bg: #f6f8fc;
+      /* Academic Teal & Warm Paper Palette (Eye-Comfort Material 3) */
+      --bg: #f4f6f5;
       --surface: #ffffff;
-      --text: #18181b;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --accent: #4f46e5;
-      --accent-soft: #eef2ff;
-      --success: #047857;
-      --mint: #ecfdf5;
+      --surface-alt: #f8faf9;
+      --text: #13201e;
+      --muted: #526360;
+      --border: #dfe6e3;
+
+      --accent: #0f766e;
+      --accent-dark: #134e4a;
+      --accent-soft: #e6f4f1;
+      --accent-border: #99d5cc;
+
+      --success: #15803d;
+      --mint: #ecfdf3;
+      --mint-border: #bbf7d0;
+
       --danger: #dc2626;
       --danger-bg: #fef2f2;
-      --pro: #7c3aed;
-      --pro-bg: #f5f3ff;
-      --shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+
+      --pro: #b45309;
+      --pro-dark: #92400e;
+      --pro-bg: #fffbeb;
+      --pro-border: #fde68a;
+
+      --shadow: 0 2px 10px rgba(19, 32, 30, 0.05);
+      --shadow-lg: 0 10px 26px rgba(15, 118, 110, 0.16);
       --radius: 16px;
+
+      /* Adaptive Android Shell Tokens */
+      --shell-max: 100vw;
+      --nav-h: 64px;
+      --reader-header-h: 56px;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; justify-content: center; }
+    /* Material 3 Medium / Expanded Breakpoint (Tablets, Foldables, Desktop) */
+    @media (min-width: 600px) {
+      :root {
+        --shell-max: 760px;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-text-size-adjust: 100%;
+      touch-action: manipulation;
+    }
+
+    body {
+      background: #e6ecea;
+      color: var(--text);
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      overscroll-behavior-y: contain;
+      overflow-x: hidden;
+    }
 
     .app-shell {
       width: 100%;
-      max-width: 520px;
+      max-width: var(--shell-max);
       min-height: 100vh;
+      min-height: 100dvh;
       background: var(--bg);
       position: relative;
-      padding-bottom: 88px;
+      padding-bottom: calc(var(--nav-h) + var(--safe-bottom) + 22px);
+      overflow-x: clip;
+    }
+
+    @media (min-width: 600px) {
+      .app-shell {
+        box-shadow: 0 0 36px rgba(19, 32, 30, 0.08);
+      }
+    }
+
+    /* Full-Screen Focus Mode for Reader & Timed Tests */
+    .app-shell.reader-mode {
+      padding-bottom: calc(var(--safe-bottom) + 24px);
     }
 
     /* Network Banner */
     .net-banner {
-      position: fixed; top: 0; left: 50%; transform: translateX(-50%);
-      width: 100%; max-width: 520px; z-index: 100;
-      padding: 9px 14px; font-size: 0.76rem; font-weight: 800;
-      display: none; align-items: center; justify-content: space-between; gap: 10px;
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: var(--shell-max);
+      z-index: 100;
+      padding: calc(9px + var(--safe-top)) 14px 9px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
     }
     .net-banner.show { display: flex; }
-    .net-offline { background: #dc2626; color: #fff; }
+    .net-offline { background: var(--danger); color: #fff; }
     .net-slow { background: #f59e0b; color: #18181b; }
-    .net-online { background: #059669; color: #fff; }
+    .net-online { background: var(--success); color: #fff; }
     .net-action-btn {
-      background: rgba(255,255,255,0.22); color: inherit; border: 1px solid currentColor;
-      border-radius: 8px; padding: 4px 9px; font-size: 0.7rem; font-weight: 800; cursor: pointer; white-space: nowrap;
+      background: rgba(255, 255, 255, 0.22);
+      color: inherit;
+      border: 1px solid currentColor;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      min-height: 30px;
     }
 
     /* Clean Light Teacher-Illustrated Splash Screen */
     #screen-splash {
       min-height: 100vh;
-      background: linear-gradient(180deg, #ffffff 0%, #eef2ff 100%);
+      min-height: 100dvh;
+      background: linear-gradient(180deg, #ffffff 0%, #e6f4f1 100%);
       color: var(--text);
-      padding: 32px 24px;
+      padding: calc(28px + var(--safe-top)) 24px calc(28px + var(--safe-bottom));
       text-align: center;
       flex-direction: column;
       align-items: center;
       justify-content: center;
     }
     #screen-splash.active { display: flex; }
+
     .splash-illustration {
-      width: 190px; height: 190px; border-radius: 28px;
-      background: #ffffff; border: 1.5px solid #e0e7ff;
-      box-shadow: 0 12px 32px rgba(79, 70, 229, 0.12);
-      display: flex; align-items: center; justify-content: center;
-      margin-bottom: 20px; overflow: hidden; padding: 10px;
+      width: clamp(136px, 42vw, 196px);
+      height: clamp(136px, 42vw, 196px);
+      border-radius: 28px;
+      background: #ffffff;
+      border: 1.5px solid var(--accent-border);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+      overflow: hidden;
+      padding: 10px;
     }
-    .splash-illustration img { width: 100%; height: 100%; object-fit: contain; }
+    .splash-illustration img,
+    .splash-illustration svg {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
     .splash-loader {
-      width: 190px; height: 5px; border-radius: 99px;
-      background: #e2e8f0; overflow: hidden; margin: 18px auto 10px;
+      width: clamp(150px, 48vw, 200px);
+      height: 5px;
+      border-radius: 99px;
+      background: var(--border);
+      overflow: hidden;
+      margin: 16px auto 10px;
     }
     .splash-loader-fill {
-      width: 45%; height: 100%; border-radius: 99px; background: var(--accent);
+      width: 45%;
+      height: 100%;
+      border-radius: 99px;
+      background: var(--accent);
       animation: splashSlide 1.25s ease-in-out infinite;
     }
     @keyframes splashSlide {
@@ -86,207 +190,591 @@
       100% { transform: translateX(240%); }
     }
     .splash-net-box {
-      display: none; margin-top: 14px; padding: 11px 14px; border-radius: 12px;
-      background: #fffbeb; border: 1px solid #fcd34d; color: #92400e;
-      font-size: 0.75rem; line-height: 1.45; max-width: 320px;
+      display: none;
+      margin-top: 14px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: var(--pro-bg);
+      border: 1px solid var(--pro-border);
+      color: var(--pro-dark);
+      font-size: 0.78rem;
+      line-height: 1.45;
+      max-width: 320px;
     }
 
-    .screen { display: none; padding: 14px 14px 24px; animation: fadeIn 0.18s ease; }
+    /* Landscape Mobile Guard for Splash */
+    @media (max-height: 500px) and (orientation: landscape) {
+      .splash-illustration {
+        width: 104px;
+        height: 104px;
+        margin-bottom: 10px;
+      }
+      .splash-loader { margin: 10px auto 6px; }
+    }
+
+    .screen {
+      display: none;
+      padding: clamp(12px, 3.5vw, 18px);
+      padding-bottom: 24px;
+      animation: fadeIn 0.18s ease;
+    }
     .screen.active { display: block; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
     /* Top Bar */
     .topbar {
-      position: sticky; top: 0; z-index: 30;
-      background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
-      padding: 12px 14px;
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: calc(10px + var(--safe-top)) clamp(12px, 3.5vw, 18px) 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
     }
-    .brand-title { font-size: 0.98rem; font-weight: 900; color: var(--accent); }
-    .brand-sub { font-size: 0.69rem; color: var(--muted); font-weight: 600; }
+    .brand-wrap { min-width: 0; flex: 1; }
+    .brand-title {
+      font-size: clamp(0.88rem, 3.8vw, 1.04rem);
+      font-weight: 900;
+      color: var(--accent);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
     .exam-pill {
-      background: var(--accent-soft); color: var(--accent);
-      padding: 5px 10px; border-radius: 99px; font-size: 0.72rem; font-weight: 800;
-      cursor: pointer; border: 1px solid #c7d2fe; white-space: nowrap;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      padding: 6px 10px;
+      border-radius: 99px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+      border: 1px solid var(--accent-border);
+      white-space: nowrap;
+      min-height: 32px;
     }
 
     /* Common UI */
     .card-white {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); box-shadow: var(--shadow);
-      padding: 15px; margin-bottom: 13px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: clamp(13px, 3.5vw, 16px);
+      margin-bottom: 12px;
     }
     .section-head {
-      display: flex; justify-content: space-between; align-items: center;
-      margin: 16px 2px 9px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin: 18px 2px 10px;
     }
-    .section-title { font-size: 0.92rem; font-weight: 900; color: var(--text); }
-    .section-link { font-size: 0.74rem; font-weight: 800; color: var(--accent); cursor: pointer; text-decoration: none; }
+    .section-title {
+      font-size: clamp(0.88rem, 3.6vw, 0.98rem);
+      font-weight: 900;
+      color: var(--text);
+    }
+    .section-link {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--accent);
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      padding: 4px 2px;
+    }
 
     .tag-free {
-      display: inline-block; background: var(--mint); color: var(--success);
-      font-size: 0.65rem; font-weight: 800; padding: 3px 8px; border-radius: 99px;
+      display: inline-flex;
+      align-items: center;
+      background: var(--mint);
+      color: var(--success);
+      font-size: 0.66rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 99px;
+      border: 1px solid var(--mint-border);
+      white-space: nowrap;
     }
     .tag-pro {
-      display: inline-block; background: var(--pro-bg); color: var(--pro);
-      font-size: 0.65rem; font-weight: 800; padding: 3px 8px; border-radius: 99px;
-      border: 1px solid #ddd6fe;
+      display: inline-flex;
+      align-items: center;
+      background: var(--pro-bg);
+      color: var(--pro);
+      font-size: 0.66rem;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 99px;
+      border: 1px solid var(--pro-border);
+      white-space: nowrap;
     }
     .tag-soft {
-      display: inline-block; background: var(--accent-soft); color: var(--accent);
-      font-size: 0.65rem; font-weight: 800; padding: 3px 8px; border-radius: 99px;
+      display: inline-flex;
+      align-items: center;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-size: 0.66rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 99px;
+      white-space: nowrap;
     }
 
     .btn {
-      border: none; border-radius: 12px; font-weight: 800; font-size: 0.82rem;
-      padding: 10px 14px; cursor: pointer; display: inline-flex;
-      align-items: center; justify-content: center; gap: 6px; text-decoration: none;
+      border: none;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.84rem;
+      padding: 10px 14px;
+      min-height: 44px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: transform 0.1s ease, opacity 0.15s ease;
     }
+    .btn:active { transform: scale(0.98); }
+    .btn-sm { min-height: 36px; padding: 7px 12px; font-size: 0.75rem; }
     .btn-primary { background: var(--accent); color: #fff; }
-    .btn-pro { background: linear-gradient(135deg, #6d28d9, #4f46e5); color: #fff; }
-    .btn-mint { background: var(--mint); color: var(--success); border: 1px solid #a7f3d0; }
+    .btn-pro { background: linear-gradient(135deg, #d97706, #b45309); color: #fff; }
+    .btn-mint { background: var(--mint); color: var(--success); border: 1px solid var(--mint-border); }
     .btn-outline { background: #fff; color: var(--text); border: 1.5px solid var(--border); }
     .btn-wa { background: #16a34a; color: #fff; }
     .btn-full { width: 100%; }
 
     /* Hero Banner */
     .hero-banner {
-      background: linear-gradient(135deg, #312e81, #4f46e5);
-      color: #fff; border-radius: 18px; padding: 16px; margin-bottom: 14px;
-      box-shadow: 0 8px 20px rgba(79, 70, 229, 0.22);
+      background: linear-gradient(135deg, #134e4a 0%, #0f766e 60%, #0d9488 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: clamp(14px, 4vw, 20px);
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-lg);
     }
-    .hero-banner h2 { font-size: 1.05rem; font-weight: 900; margin-bottom: 4px; }
-    .hero-banner p { font-size: 0.77rem; color: #e0e7ff; line-height: 1.45; }
+    .hero-banner h2 {
+      font-size: clamp(1rem, 4.4vw, 1.2rem);
+      font-weight: 900;
+      margin-bottom: 5px;
+    }
+    .hero-banner p {
+      font-size: clamp(0.76rem, 3.2vw, 0.84rem);
+      color: #ccfbf1;
+      line-height: 1.48;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
 
-    /* Subject Hub Grid */
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .subject-tile {
-      background: #fff; border: 1px solid var(--border); border-radius: 15px;
-      padding: 13px 12px; cursor: pointer; box-shadow: var(--shadow);
-      display: flex; align-items: center; gap: 10px;
-      transition: transform 0.12s ease;
+    /* Responsive Adaptive Grids (Compact Phone -> Standard Phone -> Tablet) */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
     }
-    .subject-tile:active { transform: scale(0.98); }
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (min-width: 600px) {
+      .grid-2 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .books-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+      }
+    }
+
+    /* Extra-Small Android Phones (<= 355px wide) */
+    @media (max-width: 355px) {
+      .topbar { padding-inline: 10px; }
+      .exam-pill { padding: 5px 7px; font-size: 0.66rem; }
+      .tag-pro { padding: 4px 7px; font-size: 0.64rem; }
+      .subject-tile {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 11px;
+        gap: 7px;
+      }
+      .books-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .subject-tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 12px;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 66px;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+    .subject-tile:active { transform: scale(0.98); border-color: var(--accent); }
     .subj-ico {
-      width: 40px; height: 40px; border-radius: 12px; flex-shrink: 0;
-      display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
     }
 
     /* Horizontal Scroll Row */
     .mock-scroll {
-      display: flex; gap: 10px; overflow-x: auto; padding: 2px 0 8px;
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 2px 2px 8px;
       scrollbar-width: none;
+      scroll-snap-type: x proximity;
     }
     .mock-scroll::-webkit-scrollbar { display: none; }
     .mock-mini-card {
-      min-width: 154px; background: #fff; border: 1.5px solid var(--border);
-      border-radius: 14px; padding: 12px; cursor: pointer; flex-shrink: 0;
-      box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: space-between;
+      min-width: clamp(148px, 44vw, 185px);
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      cursor: pointer;
+      flex-shrink: 0;
+      scroll-snap-align: start;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
-    .mock-mini-card.free-card { border-color: #10b981; background: #f0fdf9; }
+    .mock-mini-card.free-card { border-color: #16a34a; background: #f2fdf7; }
 
     /* Chips */
-    .chips-row { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; }
+    .chips-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      scrollbar-width: none;
+    }
     .chips-row::-webkit-scrollbar { display: none; }
     .subj-chip {
-      padding: 6px 11px; border-radius: 99px; font-size: 0.74rem; font-weight: 700;
-      border: 1.5px solid var(--border); background: #fff; color: var(--text);
-      white-space: nowrap; cursor: pointer;
+      padding: 8px 13px;
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+      border-radius: 99px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      white-space: nowrap;
+      cursor: pointer;
     }
 
     /* Explanation & Note Styling */
     .sol-exp {
-      margin-top: 8px; background: #f8fafc; border-left: 3px solid var(--accent);
-      padding: 8px 10px; border-radius: 8px; font-size: 0.76rem; color: #334155; line-height: 1.45;
+      margin-top: 9px;
+      background: var(--surface-alt);
+      border-left: 3px solid var(--accent);
+      padding: 9px 11px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      color: #293a37;
+      line-height: 1.52;
     }
-    .note-bullet-list { padding-left: 18px; line-height: 1.65; font-size: 0.84rem; color: #27272a; }
-    .note-bullet-list li { margin-bottom: 6px; }
+    .note-bullet-list {
+      padding-left: 18px;
+      line-height: 1.7;
+      font-size: 0.88rem;
+      color: #1f2e2b;
+    }
+    .note-bullet-list li { margin-bottom: 7px; }
+    .note-bullet-list code {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      padding: 1px 5px;
+      border-radius: 5px;
+      font-size: 0.82rem;
+    }
 
-    /* Form Controls */
+    /* Form Controls (16px prevents accidental mobile zoom on focus) */
     .input-field, .select-field {
-      width: 100%; padding: 11px 12px; border: 1.5px solid var(--border);
-      border-radius: 11px; font-size: 0.86rem; background: #fff; color: var(--text);
+      width: 100%;
+      padding: 11px 13px;
+      min-height: 46px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-size: 0.94rem;
+      background: #fff;
+      color: var(--text);
       outline: none;
     }
     .input-field:focus, .select-field:focus { border-color: var(--accent); }
-    .form-label { display: block; font-size: 0.75rem; font-weight: 800; margin-bottom: 5px; color: #334155; }
+    .form-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      margin-bottom: 5px;
+      color: #2b3d3a;
+    }
 
-    /* Bottom Navigation */
+    /* Auth Card Centered cleanly on Tablets too */
+    .auth-wrap {
+      max-width: 440px;
+      margin: 0 auto;
+      padding-top: calc(18px + var(--safe-top));
+    }
+
+    /* Bottom Navigation (Android 48dp+ Touch Targets + Safe Area) */
     .floating-nav {
-      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
-      width: 100%; max-width: 520px; z-index: 40;
-      background: #fff; border-top: 1px solid var(--border);
-      display: none; justify-content: space-around; padding: 8px 4px 10px;
-      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.06);
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: var(--shell-max);
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      display: none;
+      justify-content: space-around;
+      align-items: center;
+      padding: 6px 4px calc(8px + var(--safe-bottom));
+      box-shadow: 0 -4px 16px rgba(19, 32, 30, 0.06);
     }
     .floating-nav.show { display: flex; }
     .nav-btn {
-      background: none; border: none; color: var(--muted); cursor: pointer;
-      display: flex; flex-direction: column; align-items: center; gap: 3px;
-      font-size: 0.67rem; font-weight: 700; min-width: 58px;
+      background: none;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      flex: 1;
+      min-height: 48px;
+      border-radius: 12px;
     }
-    .nav-btn .ico { font-size: 1.15rem; }
-    .nav-btn.active { color: var(--accent); }
+    .nav-btn .ico {
+      font-size: 1.18rem;
+      line-height: 1;
+      padding: 3px 14px;
+      border-radius: 99px;
+      transition: background 0.15s ease;
+    }
+    .nav-btn.active { color: var(--accent); font-weight: 800; }
+    .nav-btn.active .ico { background: var(--accent-soft); }
 
-    /* Reader Header */
+    /* Reader / Quiz Focus Header */
     .reader-header {
-      position: sticky; top: 0; z-index: 35;
-      background: #fff; border-bottom: 1px solid var(--border);
-      padding: 10px 12px; display: flex; align-items: center; gap: 10px;
-      margin: -14px -14px 14px;
+      position: sticky;
+      top: 0;
+      z-index: 35;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      min-height: var(--reader-header-h);
+      padding: calc(10px + var(--safe-top)) clamp(12px, 3.5vw, 18px) 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: calc(-1 * clamp(12px, 3.5vw, 18px)) calc(-1 * clamp(12px, 3.5vw, 18px)) 14px;
     }
     .reader-back {
-      background: var(--accent-soft); color: var(--accent); border: none;
-      width: 34px; height: 34px; border-radius: 10px; font-size: 1rem; font-weight: 900; cursor: pointer;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      font-size: 1.1rem;
+      font-weight: 900;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Sticky Test Clock Bar sits flush under Reader Header */
+    .test-sticky-bar {
+      position: sticky;
+      top: calc(var(--reader-header-h) + var(--safe-top) + 6px);
+      z-index: 25;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--accent-dark);
+      color: #fff;
+      padding: 10px 13px;
+      border-radius: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 6px 16px rgba(19, 78, 74, 0.24);
     }
 
     /* Affiliate Book Card */
     .book-card {
-      background: #fff; border: 1px solid var(--border); border-radius: 14px;
-      padding: 12px; display: flex; flex-direction: column; justify-content: space-between;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
       box-shadow: var(--shadow);
     }
 
-    /* Floating Chat Button */
+    /* Floating Chat Button (Anchored cleanly inside shell on ALL screen sizes) */
     .chat-fab {
-      position: fixed; right: 16px; bottom: 76px; z-index: 45;
-      width: 50px; height: 50px; border-radius: 50%;
-      background: linear-gradient(135deg, #4f46e5, #7c3aed);
-      color: #fff; border: none; font-size: 1.3rem; cursor: pointer;
-      box-shadow: 0 6px 18px rgba(79, 70, 229, 0.35);
-      display: none; align-items: center; justify-content: center;
+      position: fixed;
+      right: max(16px, calc(50% - var(--shell-max) / 2 + 16px));
+      bottom: calc(var(--nav-h) + var(--safe-bottom) + 14px);
+      z-index: 45;
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #0f766e, #134e4a);
+      color: #fff;
+      border: none;
+      font-size: 1.35rem;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(15, 118, 110, 0.35);
+      display: none;
+      align-items: center;
+      justify-content: center;
     }
     .chat-fab.show { display: flex; }
 
-    /* Modal Sheet */
+    /* Modal Bottom Sheet (Android-Keyboard Safe with dvh) */
     .modal-backdrop {
-      position: fixed; inset: 0; z-index: 60;
-      background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(3px);
-      display: none; align-items: flex-end; justify-content: center;
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(19, 32, 30, 0.58);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
     }
     .modal-backdrop.open { display: flex; }
     .modal-sheet {
-      width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto;
-      background: #fff; border-radius: 22px 22px 0 0; padding: 18px 16px 24px;
+      width: 100%;
+      max-width: var(--shell-max);
+      max-height: 90vh;
+      max-height: 90dvh;
+      overflow-y: auto;
+      background: #fff;
+      border-radius: 22px 22px 0 0;
+      padding: 18px 16px calc(20px + var(--safe-bottom));
       animation: slideUp 0.2s ease;
     }
-    @keyframes slideUp { from { transform: translateY(28px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    .chat-sheet {
+      display: flex;
+      flex-direction: column;
+      height: min(78dvh, 640px);
+      overflow: hidden;
+    }
+    @keyframes slideUp {
+      from { transform: translateY(28px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
 
-    .chat-msg { padding: 9px 12px; border-radius: 12px; font-size: 0.79rem; line-height: 1.45; max-width: 86%; margin-bottom: 8px; }
-    .chat-bot { background: #f1f5f9; color: #1e293b; align-self: flex-start; border-bottom-left-radius: 4px; }
-    .chat-user { background: var(--accent); color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
+    .chat-msg {
+      padding: 10px 13px;
+      border-radius: 14px;
+      font-size: 0.84rem;
+      line-height: 1.48;
+      max-width: 86%;
+      margin-bottom: 8px;
+      word-break: break-word;
+    }
+    .chat-bot {
+      background: #eef3f1;
+      color: var(--text);
+      align-self: flex-start;
+      border-bottom-left-radius: 4px;
+    }
+    .chat-user {
+      background: var(--accent);
+      color: #fff;
+      align-self: flex-end;
+      border-bottom-right-radius: 4px;
+    }
 
     .qr-box {
-      width: 180px; height: 180px; margin: 10px auto; border: 2px dashed #c7d2fe;
-      border-radius: 16px; display: flex; align-items: center; justify-content: center;
-      flex-direction: column; background: #f8fafc; overflow: hidden; text-align: center; padding: 10px;
+      width: clamp(150px, 44vw, 184px);
+      height: clamp(150px, 44vw, 184px);
+      margin: 10px auto;
+      border: 2px dashed var(--accent-border);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      background: var(--surface-alt);
+      overflow: hidden;
+      text-align: center;
+      padding: 10px;
     }
     .qr-box img { width: 100%; height: 100%; object-fit: contain; }
+
+    .opt-row {
+      padding: 11px 12px;
+      min-height: 44px;
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      font-size: 0.84rem;
+      cursor: pointer;
+      background: var(--surface-alt);
+      line-height: 1.4;
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+    }
   </style>
 </head>
 <body>
-<div class="app-shell">
+<div id="app-shell" class="app-shell">
 
   <!-- ================= GLOBAL OFFLINE / LOW-NETWORK BANNER ================= -->
   <div id="net-banner" class="net-banner">
@@ -297,38 +785,35 @@
   <!-- ================= TEACHER-ILLUSTRATED SPLASH SCREEN ================= -->
   <section id="screen-splash" class="screen active">
     <div class="splash-illustration">
-      <!-- Automatically uses splash.png if uploaded in your repo, else shows teacher illustration -->
       <img id="splash-custom-img" src="splash.png" alt="Teacher Exam Pathshala" onerror="this.style.display='none'; document.getElementById('splash-svg-fallback').style.display='block';" />
-      <svg id="splash-svg-fallback" style="display:none;" width="160" height="160" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect x="18" y="22" width="164" height="96" rx="12" fill="#065F46" stroke="#B45309" stroke-width="6"/>
-        <path d="M36 46H96M36 62H82M36 78H108" stroke="#D1FAE5" stroke-width="5" stroke-linecap="round"/>
-        <rect x="122" y="42" width="42" height="32" rx="5" fill="#10B981" fill-opacity="0.35" stroke="#A7F3D0" stroke-width="2.5"/>
-        <path d="M132 58L139 65L154 50" stroke="#FEF08A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-        <!-- Teacher Character -->
+      <svg id="splash-svg-fallback" style="display:none;" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="18" y="22" width="164" height="96" rx="12" fill="#134E4A" stroke="#B45309" stroke-width="6"/>
+        <path d="M36 46H96M36 62H82M36 78H108" stroke="#CCFBF1" stroke-width="5" stroke-linecap="round"/>
+        <rect x="122" y="42" width="42" height="32" rx="5" fill="#14B8A6" fill-opacity="0.35" stroke="#99F6E4" stroke-width="2.5"/>
+        <path d="M132 58L139 65L154 50" stroke="#FDE68A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
         <circle cx="100" cy="120" r="21" fill="#FDBA74"/>
-        <path d="M80 117C80 103 89 96 100 96C111 96 120 103 120 117C115 110 108 108 100 108C92 108 85 110 80 117Z" fill="#1E293B"/>
-        <circle cx="93" cy="120" r="2.6" fill="#1E293B"/>
-        <circle cx="107" cy="120" r="2.6" fill="#1E293B"/>
+        <path d="M80 117C80 103 89 96 100 96C111 96 120 103 120 117C115 110 108 108 100 108C92 108 85 110 80 117Z" fill="#13201E"/>
+        <circle cx="93" cy="120" r="2.6" fill="#13201E"/>
+        <circle cx="107" cy="120" r="2.6" fill="#13201E"/>
         <path d="M94 129C96.5 132 103.5 132 106 129" stroke="#7C2D12" stroke-width="2.6" stroke-linecap="round"/>
-        <path d="M64 176C66 153 81 143 100 143C119 143 134 153 136 176H64Z" fill="#4F46E5"/>
-        <path d="M92 143L100 156L108 143" fill="#EEF2FF"/>
-        <!-- Book in hand -->
-        <rect x="116" y="150" width="32" height="22" rx="4" fill="#F59E0B" stroke="#FFFFFF" stroke-width="2"/>
+        <path d="M64 176C66 153 81 143 100 143C119 143 134 153 136 176H64Z" fill="#0F766E"/>
+        <path d="M92 143L100 156L108 143" fill="#E6F4F1"/>
+        <rect x="116" y="150" width="32" height="22" rx="4" fill="#D97706" stroke="#FFFFFF" stroke-width="2"/>
         <line x1="132" y1="150" x2="132" y2="172" stroke="#FFFFFF" stroke-width="2"/>
       </svg>
     </div>
 
-    <h1 style="font-size:1.45rem; font-weight:900; color:var(--accent);">Teacher Exam Pathshala</h1>
-    <p style="font-size:0.8rem; color:var(--muted); font-weight:600; margin-top:5px;">BPSC TRE • DSSSB • KVS • NVS • EMRS</p>
+    <h1 style="font-size:clamp(1.25rem, 5vw, 1.55rem); font-weight:900; color:var(--accent-dark);">Teacher Exam Pathshala</h1>
+    <p style="font-size:0.82rem; color:var(--muted); font-weight:600; margin-top:5px;">BPSC TRE • DSSSB • KVS • NVS • EMRS</p>
 
     <div class="splash-loader">
       <div class="splash-loader-fill"></div>
     </div>
-    <div id="splash-status" style="font-size:0.76rem; color:var(--muted); font-weight:700;">Preparing your study desk...</div>
+    <div id="splash-status" style="font-size:0.78rem; color:var(--muted); font-weight:700;">Preparing your study desk...</div>
 
     <div id="splash-net-box" class="splash-net-box">
       <div id="splash-net-msg">📶 Low network detected. Study files are taking longer than usual to load.</div>
-      <button onclick="location.reload()" style="margin-top:8px; background:var(--accent); color:#fff; border:none; padding:6px 14px; border-radius:9px; font-size:0.74rem; font-weight:800; cursor:pointer;">🔄 Retry</button>
+      <button onclick="location.reload()" style="margin-top:8px; background:var(--accent); color:#fff; border:none; padding:8px 16px; border-radius:9px; font-size:0.76rem; font-weight:800; cursor:pointer;">🔄 Retry</button>
     </div>
   </section>
 
@@ -394,53 +879,55 @@
   </script>
 
   <!-- ================= AUTH / REGISTRATION SCREEN ================= -->
-  <section id="screen-auth" class="screen" style="padding-top:26px;">
-    <div style="text-align:center; margin-bottom:18px;">
-      <div style="width:66px; height:66px; margin:0 auto 10px; border-radius:18px; background:linear-gradient(135deg,#4f46e5,#7c3aed); color:#fff; display:flex; align-items:center; justify-content:center; font-size:2rem; box-shadow:0 8px 20px rgba(79,70,229,0.24);">🎓</div>
-      <h1 style="font-size:1.35rem; font-weight:900; color:var(--text);">Teacher Exam Pathshala</h1>
-      <p style="font-size:0.8rem; color:var(--muted); margin-top:4px;">BPSC TRE • DSSSB • KVS • NVS • EMRS</p>
-    </div>
+  <section id="screen-auth" class="screen">
+    <div class="auth-wrap">
+      <div style="text-align:center; margin-bottom:20px;">
+        <div style="width:68px; height:68px; margin:0 auto 12px; border-radius:20px; background:linear-gradient(135deg,#0f766e,#134e4a); color:#fff; display:flex; align-items:center; justify-content:center; font-size:2rem; box-shadow:var(--shadow-lg);">🎓</div>
+        <h1 style="font-size:1.38rem; font-weight:900; color:var(--text);">Teacher Exam Pathshala</h1>
+        <p style="font-size:0.82rem; color:var(--muted); margin-top:4px;">BPSC TRE • DSSSB • KVS • NVS • EMRS</p>
+      </div>
 
-    <div class="card-white" style="padding:18px;">
-      <div style="font-size:0.92rem; font-weight:900; margin-bottom:4px;">Create Your Free Aspirant Profile</div>
-      <p style="font-size:0.75rem; color:var(--muted); margin-bottom:14px;">Your mock tests and study hub automatically adapt to your selected exam.</p>
+      <div class="card-white" style="padding:18px;">
+        <div style="font-size:0.96rem; font-weight:900; margin-bottom:4px;">Create Your Free Aspirant Profile</div>
+        <p style="font-size:0.78rem; color:var(--muted); margin-bottom:14px;">Your mock tests and study hub automatically adapt to your selected exam.</p>
 
-      <div style="display:flex; flex-direction:column; gap:12px;">
-        <div>
-          <label class="form-label">Full Name *</label>
-          <input id="auth-name" class="input-field" type="text" placeholder="e.g., Rahul Kumar" />
+        <div style="display:flex; flex-direction:column; gap:13px;">
+          <div>
+            <label class="form-label">Full Name *</label>
+            <input id="auth-name" class="input-field" type="text" placeholder="e.g., Rahul Kumar" autocomplete="name" />
+          </div>
+
+          <div>
+            <label class="form-label">Mobile Number or Email *</label>
+            <input id="auth-contact" class="input-field" type="text" placeholder="e.g., 9876543210" autocomplete="tel" />
+          </div>
+
+          <div>
+            <label class="form-label">Target Teaching Exam *</label>
+            <select id="auth-exam" class="select-field">
+              <option value="BPSC">BPSC TRE 4.0</option>
+              <option value="DSSSB">DSSSB (TGT / PGT)</option>
+              <option value="KVS">KVS (PGT)</option>
+              <option value="NVS">NVS (PGT)</option>
+              <option value="EMRS">EMRS (PGT)</option>
+            </select>
+          </div>
+
+          <button type="button" class="btn btn-primary btn-full" style="margin-top:4px;" onclick="registerStudent()">
+            Start Preparing Free →
+          </button>
         </div>
-
-        <div>
-          <label class="form-label">Mobile Number or Email *</label>
-          <input id="auth-contact" class="input-field" type="text" placeholder="e.g., 9876543210" />
-        </div>
-
-        <div>
-          <label class="form-label">Target Teaching Exam *</label>
-          <select id="auth-exam" class="select-field">
-            <option value="BPSC">BPSC TRE 4.0</option>
-            <option value="DSSSB">DSSSB (TGT / PGT)</option>
-            <option value="KVS">KVS (PGT)</option>
-            <option value="NVS">NVS (PGT)</option>
-            <option value="EMRS">EMRS (PGT)</option>
-          </select>
-        </div>
-
-        <button type="button" class="btn btn-primary btn-full" style="padding:13px; margin-top:4px;" onclick="registerStudent()">
-          Start Preparing Free →
-        </button>
       </div>
     </div>
   </section>
 
   <!-- ================= MAIN TOPBAR ================= -->
   <header id="app-topbar" class="topbar" style="display:none;">
-    <div>
+    <div class="brand-wrap">
       <div class="brand-title">Teacher Exam Pathshala</div>
       <div id="topbar-greeting" class="brand-sub">Welcome</div>
     </div>
-    <div style="display:flex; align-items:center; gap:6px;">
+    <div class="topbar-actions">
       <button id="topbar-exam-pill" class="exam-pill" onclick="switchTab('profile')" title="Change Target Exam">🎯 BPSC</button>
       <button id="topbar-pro-btn" class="tag-pro" style="cursor:pointer;" onclick="openProModal()">👑 PRO</button>
     </div>
@@ -449,31 +936,31 @@
   <!-- ================= HOME SCREEN ================= -->
   <section id="screen-home" class="screen">
     <div class="hero-banner">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-        <span id="home-exam-badge" style="background:rgba(255,255,255,0.18); padding:3px 9px; border-radius:99px; font-size:0.68rem; font-weight:800;">BPSC TRE 4.0</span>
-        <span id="home-pro-status" style="font-size:0.7rem; font-weight:800; color:#fde68a;">FREE PLAN</span>
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px; flex-wrap:wrap;">
+        <span id="home-exam-badge" style="background:rgba(255,255,255,0.18); padding:4px 10px; border-radius:99px; font-size:0.7rem; font-weight:800;">BPSC TRE 4.0</span>
+        <span id="home-pro-status" style="font-size:0.72rem; font-weight:800; color:#fde68a;">FREE PLAN</span>
       </div>
       <h2 id="home-welcome">Ready to crack your exam?</h2>
       <p>Complete General Paper, Teaching Methodology, Computer Science notes, PYQs & full-length mock tests.</p>
-      <div style="display:flex; gap:8px; margin-top:12px;">
-        <button class="btn" style="background:#fff; color:var(--accent); flex:1; padding:9px;" onclick="launchMegaMock(1)">🚀 Free Mock #1</button>
-        <button class="btn" style="background:rgba(255,255,255,0.18); color:#fff; flex:1; padding:9px;" onclick="switchTab('pyq')">📚 PYQ Vault</button>
+      <div class="hero-actions">
+        <button class="btn" style="background:#fff; color:var(--accent-dark); flex:1; min-width:130px;" onclick="launchMegaMock(1)">🚀 Free Mock #1</button>
+        <button class="btn" style="background:rgba(255,255,255,0.18); color:#fff; flex:1; min-width:130px;" onclick="switchTab('pyq')">📚 PYQ Vault</button>
       </div>
     </div>
 
-    <!-- ALL SUBJECTS HUB (GK/GS, MATHS, REASONING, ENGLISH, HINDI, TEACHING METHODOLOGY, CS) -->
+    <!-- ALL SUBJECTS HUB -->
     <div class="section-head">
       <div class="section-title">📚 Subject-Wise Study & Practice Hub</div>
       <span class="section-link" onclick="switchTab('notes')">All Notes →</span>
     </div>
     <div id="home-subjects-grid" class="grid-2"></div>
 
-    <!-- 2,000 PYQ MEGA MOCK SERIES (20 x 100 Qs) -->
+    <!-- 2,000 PYQ MEGA MOCK SERIES -->
     <div class="section-head">
       <div class="section-title">🔥 2,000 PYQ Mega Mock Series</div>
       <span class="section-link" onclick="switchTab('mock')">All 20 Mocks →</span>
     </div>
-    <div style="font-size:0.73rem; color:var(--muted); margin:-4px 2px 8px;">
+    <div style="font-size:0.76rem; color:var(--muted); margin:-4px 2px 9px;">
       20 Full Mock Tests (Mixed General Paper + Computer Science) for <strong id="home-series-exam">your exam</strong>
     </div>
     <div id="home-mega-mocks-row" class="mock-scroll"></div>
@@ -488,18 +975,18 @@
     <!-- AFFILIATE RECOMMENDED BOOKS -->
     <div class="section-head">
       <div class="section-title">📖 Recommended Exam Books</div>
-      <span style="font-size:0.68rem; color:var(--muted); font-weight:700;">Best Picks</span>
+      <span style="font-size:0.7rem; color:var(--muted); font-weight:700;">Best Picks</span>
     </div>
-    <div id="affiliate-books-grid" class="grid-2"></div>
+    <div id="affiliate-books-grid" class="books-grid"></div>
 
     <!-- COMMUNITY & SOCIAL HUB -->
-    <div class="card-white" style="margin-top:14px; background:linear-gradient(135deg,#f8fafc,#eef2ff); border:1.5px solid #c7d2fe;">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
-        <div>
-          <div style="font-size:0.86rem; font-weight:900; color:var(--accent);">📢 Join Our Aspirant Community</div>
-          <div style="font-size:0.73rem; color:var(--muted); margin-top:2px;">WhatsApp, Telegram, YouTube, Instagram & Facebook</div>
+    <div class="card-white" style="margin-top:14px; background:linear-gradient(135deg,#f8faf9,#e6f4f1); border:1.5px solid var(--accent-border);">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+        <div style="flex:1; min-width:170px;">
+          <div style="font-size:0.88rem; font-weight:900; color:var(--accent-dark);">📢 Join Our Aspirant Community</div>
+          <div style="font-size:0.75rem; color:var(--muted); margin-top:2px;">WhatsApp, Telegram, YouTube, Instagram & Facebook</div>
         </div>
-        <a href="community.html" class="btn btn-primary" style="padding:8px 12px; font-size:0.75rem; white-space:nowrap;">Open Hub →</a>
+        <a href="community.html" class="btn btn-primary btn-sm" style="white-space:nowrap;">Open Hub →</a>
       </div>
     </div>
   </section>
@@ -520,40 +1007,37 @@
     <div id="full-pdf-list"></div>
   </section>
 
-  <!-- ================= PYQ VAULT SCREEN (ALL 4 EXAMS FREE) ================= -->
+  <!-- ================= PYQ VAULT SCREEN ================= -->
   <section id="screen-pyq" class="screen">
-    <div class="card-white" style="background:var(--mint); border-color:#a7f3d0; padding:12px 14px;">
-      <div style="font-size:0.82rem; font-weight:900; color:var(--success);">🎉 All 4 PYQ Vaults Are 100% Free!</div>
-      <div style="font-size:0.73rem; color:#065f46; margin-top:2px;">Read section-wise explanations or tap <strong>⏱️ Timed Quiz</strong> inside any exam.</div>
+    <div class="card-white" style="background:var(--mint); border-color:var(--mint-border); padding:13px 14px;">
+      <div style="font-size:0.86rem; font-weight:900; color:var(--success);">🎉 All 4 PYQ Vaults Are 100% Free!</div>
+      <div style="font-size:0.76rem; color:#14532d; margin-top:2px;">Read section-wise explanations or tap <strong>⏱️ Timed Quiz</strong> inside any exam.</div>
     </div>
     <div id="pyq-vault-cards"></div>
   </section>
 
   <!-- ================= MOCK TESTS SCREEN ================= -->
   <section id="screen-mock" class="screen">
-    <!-- Custom CS & IT Practice Builder -->
     <div class="card-white" style="border:1.5px solid var(--accent); cursor:pointer;" onclick="openDynamicMockSetup('mock')">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
-        <span style="font-size:0.72rem; font-weight:900; color:var(--accent);">⚡ SMART CS & IT PRACTICE BUILDER</span>
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:5px; flex-wrap:wrap;">
+        <span style="font-size:0.74rem; font-weight:900; color:var(--accent);">⚡ SMART CS & IT PRACTICE BUILDER</span>
         <span id="mock-pool-badge" class="tag-free">FREE TRIAL</span>
       </div>
-      <div style="font-size:0.94rem; font-weight:900; margin-bottom:3px;">Custom CS & IT Mock Generator</div>
-      <div style="font-size:0.75rem; color:var(--muted);">Pick any CS topic, track unseen questions & practice in your exam format</div>
+      <div style="font-size:0.98rem; font-weight:900; margin-bottom:3px;">Custom CS & IT Mock Generator</div>
+      <div style="font-size:0.78rem; color:var(--muted);">Pick any CS topic, track unseen questions & practice in your exam format</div>
     </div>
 
-    <!-- Subject Practice Quick Mocks (General Paper + Teaching Methodology) -->
     <div class="section-head">
       <div class="section-title">🎯 Subject-Wise Practice Quizzes</div>
       <span class="tag-free">FREE</span>
     </div>
     <div id="mock-subject-quizzes" class="chips-row" style="margin-bottom:6px;"></div>
 
-    <!-- 20 Full-Length 100-Q Mega Mock Series -->
     <div class="section-head">
       <div class="section-title">🏆 20 Mega Mock Tests (100 Qs Each)</div>
       <span id="mock-screen-exam-tag" class="tag-soft">BPSC TRE</span>
     </div>
-    <p style="font-size:0.74rem; color:var(--muted); margin-bottom:10px;">
+    <p style="font-size:0.77rem; color:var(--muted); margin-bottom:10px; line-height:1.45;">
       Mixed General Paper & Computer Science tests in your exam's official pattern. <strong>Mock #1 is Free</strong>; Mocks #2–20 unlock with Pro.
     </p>
     <div id="full-mega-mocks-grid" class="grid-2"></div>
@@ -562,11 +1046,11 @@
   <!-- ================= PROFILE SCREEN ================= -->
   <section id="screen-profile" class="screen">
     <div class="card-white">
-      <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
-        <div style="width:52px; height:52px; border-radius:16px; background:var(--accent-soft); color:var(--accent); display:flex; align-items:center; justify-content:center; font-size:1.5rem; font-weight:900;" id="prof-avatar">A</div>
-        <div style="flex:1;">
-          <div style="font-size:1rem; font-weight:900;" id="prof-name">Aspirant</div>
-          <div style="font-size:0.75rem; color:var(--muted);" id="prof-contact">-</div>
+      <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
+        <div style="width:52px; height:52px; border-radius:16px; background:var(--accent-soft); color:var(--accent-dark); display:flex; align-items:center; justify-content:center; font-size:1.45rem; font-weight:900; flex-shrink:0;" id="prof-avatar">A</div>
+        <div style="flex:1; min-width:0;">
+          <div style="font-size:1rem; font-weight:900; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" id="prof-name">Aspirant</div>
+          <div style="font-size:0.78rem; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" id="prof-contact">-</div>
         </div>
         <span id="prof-plan-badge" class="tag-free">FREE</span>
       </div>
@@ -583,15 +1067,15 @@
       </div>
     </div>
 
-    <div class="card-white" id="prof-pro-card" style="background:linear-gradient(135deg,#f5f3ff,#eef2ff); border-color:#c4b5fd;">
-      <div style="font-size:0.88rem; font-weight:900; color:var(--pro); margin-bottom:4px;">👑 Upgrade to Pathshala PRO</div>
-      <p style="font-size:0.75rem; color:#4c1d95; margin-bottom:10px;">Unlock all 20 Mega Mock Tests, Unlimited Custom CS Pool Mocks, and Detailed Study PDFs.</p>
+    <div class="card-white" id="prof-pro-card" style="background:linear-gradient(135deg,#fffbeb,#fef3c7); border-color:var(--pro-border);">
+      <div style="font-size:0.92rem; font-weight:900; color:var(--pro-dark); margin-bottom:4px;">👑 Upgrade to Pathshala PRO</div>
+      <p style="font-size:0.78rem; color:#78350f; margin-bottom:12px; line-height:1.45;">Unlock all 20 Mega Mock Tests, Unlimited Custom CS Pool Mocks, and Detailed Study PDFs.</p>
       <button class="btn btn-pro btn-full" onclick="openProModal()">Unlock Pro via UPI / Code →</button>
     </div>
 
     <div class="card-white">
-      <div style="font-size:0.84rem; font-weight:900; margin-bottom:10px;">Connect & Support</div>
-      <div style="display:flex; flex-direction:column; gap:8px;">
+      <div style="font-size:0.88rem; font-weight:900; margin-bottom:10px;">Connect & Support</div>
+      <div style="display:flex; flex-direction:column; gap:9px;">
         <a href="community.html" class="btn btn-outline btn-full">📢 Social Media, YouTube & Telegram Hub</a>
         <button class="btn btn-mint btn-full" onclick="openChatDrawer()">💬 Student Query Chat</button>
         <button class="btn btn-outline btn-full" style="color:var(--danger); border-color:#fecaca;" onclick="logoutStudent()">Log Out / Switch Account</button>
@@ -602,9 +1086,9 @@
   <!-- ================= REUSABLE READER / QUIZ RUNNER SCREEN ================= -->
   <section id="screen-note-reader" class="screen">
     <div class="reader-header">
-      <button id="reader-back-btn" class="reader-back">←</button>
+      <button id="reader-back-btn" class="reader-back" aria-label="Go Back">←</button>
       <div style="flex:1; min-width:0;">
-        <div id="reader-title" style="font-size:0.9rem; font-weight:900; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Viewer</div>
+        <div id="reader-title" style="font-size:0.94rem; font-weight:900; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Viewer</div>
       </div>
       <button id="reader-quiz-btn" style="display:none;"></button>
     </div>
@@ -615,28 +1099,28 @@
   <nav id="floating-nav" class="floating-nav">
     <button class="nav-btn active" data-tab="home" onclick="switchTab('home')"><span class="ico">🏠</span><span>Home</span></button>
     <button class="nav-btn" data-tab="notes" onclick="switchTab('notes')"><span class="ico">📄</span><span>Notes</span></button>
-    <button class="nav-btn" data-tab="pyq" onclick="switchTab('pyq')"><span class="ico">🏛️</span><span>PYQ Vault</span></button>
+    <button class="nav-btn" data-tab="pyq" onclick="switchTab('pyq')"><span class="ico">🏛️</span><span>PYQ</span></button>
     <button class="nav-btn" data-tab="mock" onclick="switchTab('mock')"><span class="ico">⏱️</span><span>Mocks</span></button>
     <button class="nav-btn" data-tab="profile" onclick="switchTab('profile')"><span class="ico">👤</span><span>Profile</span></button>
   </nav>
 
   <!-- ================= FLOATING CHAT BUTTON ================= -->
-  <button id="chat-fab" class="chat-fab" onclick="openChatDrawer()" title="Student Query Chat">💬</button>
+  <button id="chat-fab" class="chat-fab" onclick="openChatDrawer()" title="Student Query Chat" aria-label="Open Student Query Chat">💬</button>
 
   <!-- ================= PRO MODAL (UPI QR + WHATSAPP + CODE) ================= -->
   <div id="pro-modal" class="modal-backdrop" onclick="if(event.target===this) closeProModal()">
     <div class="modal-sheet">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <div style="font-size:1.05rem; font-weight:900; color:var(--pro);">👑 Pathshala PRO Batch</div>
-        <button onclick="closeProModal()" style="background:#f1f5f9; border:none; width:30px; height:30px; border-radius:50%; font-weight:900; cursor:pointer;">✕</button>
+        <div style="font-size:1.05rem; font-weight:900; color:var(--pro-dark);">👑 Pathshala PRO Batch</div>
+        <button onclick="closeProModal()" style="background:#eef3f1; border:none; width:34px; height:34px; border-radius:50%; font-weight:900; cursor:pointer;">✕</button>
       </div>
 
-      <div style="background:var(--pro-bg); border:1px solid #ddd6fe; border-radius:14px; padding:12px; margin-bottom:12px;">
+      <div style="background:var(--pro-bg); border:1px solid var(--pro-border); border-radius:14px; padding:12px; margin-bottom:12px;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-          <span style="font-size:0.78rem; font-weight:800; color:var(--pro);">ONE-TIME EXAM SEASON ACCESS</span>
-          <span id="pro-price-badge" style="font-size:1.15rem; font-weight:900; color:var(--pro);">₹99</span>
+          <span style="font-size:0.78rem; font-weight:800; color:var(--pro-dark);">ONE-TIME EXAM SEASON ACCESS</span>
+          <span id="pro-price-badge" style="font-size:1.2rem; font-weight:900; color:var(--pro-dark);">₹99</span>
         </div>
-        <ul style="font-size:0.75rem; color:#3b0764; padding-left:16px; line-height:1.6;">
+        <ul style="font-size:0.78rem; color:#78350f; padding-left:16px; line-height:1.6;">
           <li>All <strong>20 Mega Mock Tests</strong> (2,000 Mixed PYQs)</li>
           <li>Unlimited <strong>Custom CS & IT Pool Mocks</strong></li>
           <li>All <strong>Detailed PYQ & Subject PDFs</strong></li>
@@ -644,49 +1128,49 @@
       </div>
 
       <div class="card-white" style="padding:13px; text-align:center; margin-bottom:10px;">
-        <div style="font-size:0.76rem; font-weight:900;">Step 1: Pay via UPI QR or UPI ID</div>
+        <div style="font-size:0.8rem; font-weight:900;">Step 1: Pay via UPI QR or UPI ID</div>
         <div class="qr-box">
           <img src="upi_qr.png" alt="UPI Scanner" onerror="this.style.display='none'; document.getElementById('qr-fallback').style.display='block';" />
-          <div id="qr-fallback" style="display:none; font-size:0.72rem; color:var(--muted);">
+          <div id="qr-fallback" style="display:none; font-size:0.74rem; color:var(--muted);">
             <div style="font-size:1.8rem; margin-bottom:4px;">📱</div>
             <strong>Upload <code>upi_qr.png</code></strong><br/>to GitHub root to show your UPI QR Scanner here
           </div>
         </div>
-        <div style="font-size:0.78rem; font-weight:800; margin-bottom:8px;">
+        <div style="font-size:0.82rem; font-weight:800; margin-bottom:9px;">
           UPI ID: <span id="pro-upi-text" style="color:var(--accent);">yourupi@oksbi</span>
         </div>
-        <div style="display:flex; gap:8px;">
-          <button class="btn btn-outline" style="flex:1; font-size:0.75rem; padding:8px;" onclick="copyUpiId()">📋 Copy UPI ID</button>
-          <a id="pro-upi-deeplink" href="#" class="btn btn-primary" style="flex:1; font-size:0.75rem; padding:8px;">⚡ Pay via UPI App</a>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-outline btn-sm" style="flex:1; min-width:120px;" onclick="copyUpiId()">📋 Copy UPI ID</button>
+          <a id="pro-upi-deeplink" href="#" class="btn btn-primary btn-sm" style="flex:1; min-width:120px;">⚡ Pay via UPI App</a>
         </div>
       </div>
 
       <div class="card-white" style="padding:13px; margin-bottom:10px;">
-        <div style="font-size:0.76rem; font-weight:900; margin-bottom:6px;">Step 2: Send Payment Screenshot on WhatsApp</div>
-        <p style="font-size:0.72rem; color:var(--muted); margin-bottom:9px;">Tap below to send your screenshot and receive your instant Activation Code.</p>
+        <div style="font-size:0.8rem; font-weight:900; margin-bottom:6px;">Step 2: Send Payment Screenshot on WhatsApp</div>
+        <p style="font-size:0.75rem; color:var(--muted); margin-bottom:9px;">Tap below to send your screenshot and receive your instant Activation Code.</p>
         <button class="btn btn-wa btn-full" onclick="sendPaymentOnWhatsApp()">💬 Send Screenshot on WhatsApp</button>
       </div>
 
       <div class="card-white" style="padding:13px; margin-bottom:0;">
-        <div style="font-size:0.76rem; font-weight:900; margin-bottom:6px;">Step 3: Enter Pro Activation Code</div>
+        <div style="font-size:0.8rem; font-weight:900; margin-bottom:6px;">Step 3: Enter Pro Activation Code</div>
         <div style="display:flex; gap:8px;">
           <input id="pro-code-input" class="input-field" type="text" placeholder="Enter Code" style="text-transform:uppercase;" />
           <button class="btn btn-pro" onclick="activateProCode()" style="white-space:nowrap;">Unlock ✓</button>
         </div>
-        <div id="pro-code-msg" style="font-size:0.72rem; font-weight:700; margin-top:6px;"></div>
+        <div id="pro-code-msg" style="font-size:0.74rem; font-weight:700; margin-top:6px;"></div>
       </div>
     </div>
   </div>
 
   <!-- ================= STUDENT QUERY CHAT MODAL ================= -->
   <div id="chat-modal" class="modal-backdrop" onclick="if(event.target===this) closeChatDrawer()">
-    <div class="modal-sheet" style="display:flex; flex-direction:column; height:76vh;">
-      <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:10px; border-bottom:1px solid var(--border);">
+    <div class="modal-sheet chat-sheet">
+      <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:10px; border-bottom:1px solid var(--border); flex-shrink:0;">
         <div>
-          <div style="font-size:0.95rem; font-weight:900; color:var(--accent);">💬 Student Query Desk</div>
-          <div style="font-size:0.7rem; color:var(--muted);">Instant help + Direct WhatsApp support</div>
+          <div style="font-size:0.96rem; font-weight:900; color:var(--accent-dark);">💬 Student Query Desk</div>
+          <div style="font-size:0.72rem; color:var(--muted);">Instant help + Direct WhatsApp support</div>
         </div>
-        <button onclick="closeChatDrawer()" style="background:#f1f5f9; border:none; width:30px; height:30px; border-radius:50%; font-weight:900; cursor:pointer;">✕</button>
+        <button onclick="closeChatDrawer()" style="background:#eef3f1; border:none; width:34px; height:34px; border-radius:50%; font-weight:900; cursor:pointer;">✕</button>
       </div>
 
       <div class="chips-row" style="margin:10px 0 6px; flex-shrink:0;">
@@ -698,18 +1182,17 @@
 
       <div id="chat-messages" style="flex:1; overflow-y:auto; display:flex; flex-direction:column; padding:6px 2px;"></div>
 
-      <div style="border-top:1px solid var(--border); padding-top:10px; display:flex; flex-direction:column; gap:8px;">
+      <div style="border-top:1px solid var(--border); padding-top:10px; display:flex; flex-direction:column; gap:8px; flex-shrink:0;">
         <div style="display:flex; gap:8px;">
           <input id="chat-input" class="input-field" type="text" placeholder="Type your doubt here..." onkeydown="if(event.key==='Enter') handleStudentChatSubmit()" />
           <button class="btn btn-primary" onclick="handleStudentChatSubmit()">Send</button>
         </div>
-        <button class="btn btn-wa btn-full" style="padding:8px; font-size:0.75rem;" onclick="escalateChatToWhatsApp()">
+        <button class="btn btn-wa btn-full btn-sm" onclick="escalateChatToWhatsApp()">
           📲 Ask Teacher Directly on WhatsApp
         </button>
       </div>
     </div>
   </div>
-
 </div>
 
 <!-- ================= EXTERNAL DATA FILES ================= -->
@@ -729,9 +1212,9 @@
      1. MASTER CONFIGURATION — EDIT LINKS, NUMBERS, UPI, SPLASH & PDFs HERE
      ===================================================================== */
   const APP_CONFIG = {
-    splashImage: "splash.png",               // If your repo has a custom teacher splash image, put its exact filename here
-    whatsappNumber: "91XXXXXXXXXX",          // Replace with your 12-digit WhatsApp number (e.g., 919876543210)
-    upiId: "yourupi@oksbi",                  // Replace with your real UPI ID
+    splashImage: "splash.png",
+    whatsappNumber: "91XXXXXXXXXX",
+    upiId: "yourupi@oksbi",
     upiPayeeName: "Teacher Exam Pathshala",
     proPriceINR: 99,
     proUnlockCodes: ["TEPPRO2026", "PATHSHALA99"],
@@ -755,7 +1238,7 @@
   };
 
   /* =====================================================================
-     2. EXAM PROFILES (SILENT BACKGROUND SCORING & OPTION FORMATTING)
+     2. EXAM PROFILES
      ===================================================================== */
   const EXAM_PROFILES = {
     BPSC: { code: "BPSC", label: "BPSC TRE 4.0", optionsCount: 5, negMark: 0.33, genShare: 35, csShare: 65, pyqKey: "bpsc" },
@@ -766,7 +1249,7 @@
   };
 
   /* =====================================================================
-     3. COMPLETE SUBJECT CATALOG (ALL GENERAL PAPER + TEACHING + CS)
+     3. COMPLETE SUBJECT CATALOG
      ===================================================================== */
   const SUBJECT_HUB = [
     {
@@ -865,7 +1348,7 @@
       name: "English",
       sub: "Grammar, Voice, Vocab",
       icon: "🔤",
-      bg: "#e0e7ff",
+      bg: "#e0f2fe",
       match: (sec) => /english/i.test(sec),
       notes: [
         {
@@ -935,7 +1418,7 @@
       name: "Computer Science",
       sub: "Python, SQL, OS, Networks, DSA",
       icon: "💻",
-      bg: "#f3e8ff",
+      bg: "#ccfbf1",
       match: (sec) => /^cs:|ict|computer/i.test(sec),
       notes: [
         {
@@ -952,7 +1435,7 @@
   ];
 
   /* =====================================================================
-     4. SAFE STORAGE & NETWORK LISTENERS
+     4. SAFE STORAGE, SANITISATION & NETWORK LISTENERS
      ===================================================================== */
   const USER_KEY = "tep_user_v2";
   const PRO_KEY = "tep_pro";
@@ -968,6 +1451,15 @@
   function safeGet(k) { try { return localStorage.getItem(k); } catch (e) { return memStore[k] || null; } }
   function safeSet(k, v) { memStore[k] = v; try { localStorage.setItem(k, v); } catch (e) {} }
   function safeRemove(k) { delete memStore[k]; try { localStorage.removeItem(k); } catch (e) {} }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
 
   window.addEventListener("offline", () => {
     showNetBanner("net-offline", "⚠️ No internet connection. Loaded questions still work offline.", "Retry");
@@ -989,7 +1481,7 @@
   function clearActiveTimer() { if (activeTimer) { clearInterval(activeTimer); activeTimer = null; } }
 
   /* =====================================================================
-     5. AUTH & NAVIGATION
+     5. AUTH & NAVIGATION (WITH NATIVE FOCUS MODE FOR READER/QUIZ)
      ===================================================================== */
   function registerStudent() {
     const name = document.getElementById("auth-name").value.trim();
@@ -1013,6 +1505,7 @@
     if (!confirm("Log out and return to the login screen?")) return;
     clearActiveTimer();
     safeRemove(USER_KEY);
+    document.getElementById("app-shell").classList.remove("reader-mode");
     document.getElementById("app-topbar").style.display = "none";
     document.getElementById("floating-nav").classList.remove("show");
     document.getElementById("chat-fab").classList.remove("show");
@@ -1023,6 +1516,22 @@
     document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
     const el = document.getElementById(id);
     if (el) el.classList.add("active");
+
+    const shell = document.getElementById("app-shell");
+    const isReader = (id === "screen-note-reader");
+    const isMainTab = ["screen-home", "screen-notes", "screen-pyq", "screen-mock", "screen-profile"].includes(id);
+
+    shell.classList.toggle("reader-mode", isReader);
+    if (isReader) {
+      document.getElementById("app-topbar").style.display = "none";
+      document.getElementById("floating-nav").classList.remove("show");
+      document.getElementById("chat-fab").classList.remove("show");
+    } else if (isMainTab) {
+      document.getElementById("app-topbar").style.display = "flex";
+      document.getElementById("floating-nav").classList.add("show");
+      document.getElementById("chat-fab").classList.add("show");
+    }
+
     window.scrollTo(0, 0);
   }
 
@@ -1031,7 +1540,6 @@
     const map = { home: "screen-home", notes: "screen-notes", pyq: "screen-pyq", mock: "screen-mock", profile: "screen-profile" };
     showScreen(map[tab] || "screen-home");
     document.querySelectorAll(".nav-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.tab === tab));
-    document.getElementById("floating-nav").classList.add("show");
   }
 
   /* =====================================================================
@@ -1175,8 +1683,8 @@
     const pro = isUserPro();
 
     document.getElementById("topbar-greeting").innerText = `Hi, ${user.name.split(" ")[0]}`;
-    document.getElementById("topbar-exam-pill").innerText = `🎯 ${exam.label}`;
-    document.getElementById("topbar-pro-btn").innerText = pro ? "👑 PRO ACTIVE" : "👑 PRO";
+    document.getElementById("topbar-exam-pill").innerText = `🎯 ${exam.code}`;
+    document.getElementById("topbar-pro-btn").innerText = pro ? "👑 PRO ✓" : "👑 PRO";
     document.getElementById("home-exam-badge").innerText = exam.label.toUpperCase();
     document.getElementById("home-pro-status").innerText = pro ? "✓ PRO ACTIVE" : "FREE PLAN";
     document.getElementById("home-welcome").innerText = `Welcome, ${user.name.split(" ")[0]}!`;
@@ -1206,8 +1714,8 @@
       <div class="subject-tile" onclick="openSubjectHub('${s.id}', 'home')">
         <div class="subj-ico" style="background:${s.bg};">${s.icon}</div>
         <div style="min-width:0;">
-          <div style="font-size:0.83rem; font-weight:900; color:var(--text);">${s.name}</div>
-          <div style="font-size:0.69rem; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${s.sub}</div>
+          <div style="font-size:0.84rem; font-weight:900; color:var(--text); line-height:1.25;">${s.name}</div>
+          <div style="font-size:0.7rem; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-top:2px;">${s.sub}</div>
         </div>
       </div>
     `).join("");
@@ -1232,12 +1740,12 @@
     document.getElementById("reader-title").innerText = `${subj.icon} ${subj.name}`;
 
     const actionBanner = `
-      <div class="card-white" style="background:${subj.bg}; border-color:transparent; display:flex; justify-content:space-between; align-items:center; gap:10px;">
+      <div class="card-white" style="background:${subj.bg}; border-color:transparent; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
         <div>
-          <div style="font-size:0.9rem; font-weight:900; color:#18181b;">${subj.name} Hub</div>
-          <div style="font-size:0.73rem; color:#334155;">${allNotes.length} Revision Notes • ${allQs.length} Practice PYQs</div>
+          <div style="font-size:0.94rem; font-weight:900; color:#13201e;">${subj.name} Hub</div>
+          <div style="font-size:0.75rem; color:#2b3d3a;">${allNotes.length} Revision Notes • ${allQs.length} Practice PYQs</div>
         </div>
-        <button class="btn btn-primary" style="padding:8px 12px; font-size:0.75rem; white-space:nowrap;" onclick="startSubjectPracticeQuiz('${subjectId}', '${backTab}')">
+        <button class="btn btn-primary btn-sm" style="white-space:nowrap;" onclick="startSubjectPracticeQuiz('${subjectId}', '${backTab}')">
           ⏱️ Practice Quiz
         </button>
       </div>`;
@@ -1247,9 +1755,9 @@
         <div class="section-title">📘 Revision Notes</div>
       </div>
       ${allNotes.map((n, idx) => `
-        <div class="card-white" style="padding:13px; margin-bottom:10px; cursor:pointer; display:flex; justify-content:space-between; align-items:center;" onclick="openSubjectNoteDetail(${idx}, '${subjectId}', '${backTab}')">
-          <div style="font-size:0.84rem; font-weight:800;">${n.title}</div>
-          <span style="color:var(--accent); font-weight:900; font-size:0.78rem;">Read →</span>
+        <div class="card-white" style="padding:13px; margin-bottom:10px; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:10px;" onclick="openSubjectNoteDetail(${idx}, '${subjectId}', '${backTab}')">
+          <div style="font-size:0.86rem; font-weight:800;">${n.title}</div>
+          <span style="color:var(--accent); font-weight:900; font-size:0.8rem; white-space:nowrap;">Read →</span>
         </div>
       `).join("")}`;
 
@@ -1260,18 +1768,18 @@
         <span class="tag-free">${allQs.length} Qs</span>
       </div>
       ${previewQs.length === 0
-        ? `<div class="card-white" style="font-size:0.78rem; color:var(--muted);">Questions for this subject are being loaded.</div>`
+        ? `<div class="card-white" style="font-size:0.8rem; color:var(--muted);">Questions for this subject are being loaded.</div>`
         : previewQs.map((q, idx) => `
           <div class="card-white" style="padding:14px; margin-bottom:10px;">
-            <div style="display:flex; justify-content:space-between; margin-bottom:5px;">
-              <span style="font-size:0.71rem; font-weight:800; color:var(--accent);">Q${idx + 1} • ${q.sec || subj.name}</span>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+              <span style="font-size:0.73rem; font-weight:800; color:var(--accent);">Q${idx + 1} • ${q.sec || subj.name}</span>
               <span class="tag-free">${q.year || "PYQ"}</span>
             </div>
-            <div style="font-size:0.84rem; font-weight:700; line-height:1.45; margin-bottom:7px; white-space:pre-line;">${q.q}</div>
-            <div style="font-size:0.79rem; color:#3f3f46; line-height:1.5; margin-bottom:7px;">
+            <div style="font-size:0.86rem; font-weight:700; line-height:1.5; margin-bottom:8px; white-space:pre-line;">${q.q}</div>
+            <div style="font-size:0.82rem; color:#2b3d3a; line-height:1.55; margin-bottom:8px;">
               ${q.opts.map((o, i) => `<div><strong>${String.fromCharCode(65 + i)}.</strong> ${o}</div>`).join("")}
             </div>
-            <div style="background:var(--mint); color:var(--success); padding:6px 10px; border-radius:9px; font-size:0.74rem; font-weight:800;">
+            <div style="background:var(--mint); color:var(--success); padding:7px 10px; border-radius:9px; font-size:0.76rem; font-weight:800;">
               ✓ Answer: ${String.fromCharCode(65 + q.ans)}. ${q.opts[q.ans]}
             </div>
             ${q.exp ? `<div class="sol-exp"><strong>Explanation:</strong> ${q.exp}</div>` : ""}
@@ -1287,7 +1795,7 @@
     if (!note) return;
     document.getElementById("reader-back-btn").onclick = () => openSubjectHub(subjectId, backTab);
     document.getElementById("reader-title").innerText = note.title;
-    document.getElementById("reader-content").innerHTML = `<div class="card-white" style="line-height:1.65; font-size:0.86rem;">${note.body}</div>`;
+    document.getElementById("reader-content").innerHTML = `<div class="card-white" style="line-height:1.7; font-size:0.88rem;">${note.body}</div>`;
     showScreen("screen-note-reader");
   }
 
@@ -1313,18 +1821,18 @@
       const unlocked = (num === 1) || pro;
       const prev = scores[`${exam.code}_M${num}`];
       const badge = unlocked ? `<span class="tag-free">${num === 1 ? "FREE" : "OPEN"}</span>` : `<span class="tag-pro">PRO 🔒</span>`;
-      const scoreTag = prev ? `<div style="font-size:0.69rem; font-weight:800; color:var(--success); margin-top:4px;">Score: ${prev.score}/${prev.total}</div>` : "";
+      const scoreTag = prev ? `<div style="font-size:0.72rem; font-weight:800; color:var(--success); margin-top:5px;">Score: ${prev.score}/${prev.total}</div>` : "";
       const cls = isScrollCard ? `mock-mini-card ${num === 1 ? "free-card" : ""}` : "card-white";
-      const style = isScrollCard ? "" : `margin-bottom:0; cursor:pointer; ${num === 1 ? "border:1.5px solid #10b981; background:#f0fdf9;" : ""}`;
+      const style = isScrollCard ? "" : `margin-bottom:0; cursor:pointer; ${num === 1 ? "border:1.5px solid #16a34a; background:#f2fdf7;" : ""}`;
 
       return `
         <div class="${cls}" style="${style}" onclick="launchMegaMock(${num})">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-            <span style="font-size:0.7rem; font-weight:900; color:var(--accent);">${exam.label}</span>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px;">
+            <span style="font-size:0.7rem; font-weight:900; color:var(--accent);">${exam.code}</span>
             ${badge}
           </div>
-          <div style="font-size:0.86rem; font-weight:900;">Mega Mock #${num}</div>
-          <div style="font-size:0.71rem; color:var(--muted); margin-top:3px;">100 Qs • General + CS</div>
+          <div style="font-size:0.88rem; font-weight:900;">Mega Mock #${num}</div>
+          <div style="font-size:0.72rem; color:var(--muted); margin-top:3px;">100 Qs • General + CS</div>
           ${scoreTag}
         </div>`;
     };
@@ -1344,14 +1852,14 @@
       const canOpen = pdf.free || pro;
       return `
         <div class="card-white" style="padding:13px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center; gap:10px;">
-          <div style="min-width:0;">
+          <div style="min-width:0; flex:1;">
             <div style="display:flex; align-items:center; gap:6px; margin-bottom:3px; flex-wrap:wrap;">
-              <span style="font-size:0.84rem; font-weight:800;">${pdf.title}</span>
+              <span style="font-size:0.85rem; font-weight:800;">${pdf.title}</span>
               ${canOpen ? `<span class="tag-free">${pdf.free ? "FREE" : "PRO ✓"}</span>` : `<span class="tag-pro">PRO 🔒</span>`}
             </div>
-            <div style="font-size:0.72rem; color:var(--muted);">${pdf.desc}</div>
+            <div style="font-size:0.74rem; color:var(--muted);">${pdf.desc}</div>
           </div>
-          <button class="btn ${canOpen ? "btn-mint" : "btn-pro"}" style="padding:7px 11px; font-size:0.73rem; white-space:nowrap;" onclick="openDetailedPdf('${escAttr(pdf.file)}', ${canOpen})">
+          <button class="btn btn-sm ${canOpen ? "btn-mint" : "btn-pro"}" style="white-space:nowrap; flex-shrink:0;" onclick="openDetailedPdf('${escAttr(pdf.file)}', ${canOpen})">
             ${canOpen ? "📥 PDF" : "Unlock"}
           </button>
         </div>`;
@@ -1370,13 +1878,13 @@
     document.getElementById("affiliate-books-grid").innerHTML = APP_CONFIG.affiliateBooks.map(b => `
       <div class="book-card">
         <div>
-          <span class="tag-soft" style="margin-bottom:5px;">${b.tag}</span>
-          <div style="font-size:0.8rem; font-weight:800; line-height:1.35; margin-bottom:4px;">${b.title}</div>
-          <div style="font-size:0.76rem; font-weight:900; color:var(--success); margin-bottom:8px;">Approx. ${b.price}</div>
+          <span class="tag-soft" style="margin-bottom:6px;">${b.tag}</span>
+          <div style="font-size:0.82rem; font-weight:800; line-height:1.38; margin-bottom:5px;">${b.title}</div>
+          <div style="font-size:0.78rem; font-weight:900; color:var(--success); margin-bottom:9px;">Approx. ${b.price}</div>
         </div>
-        <div style="display:flex; gap:6px;">
-          <a href="${b.amazon}" target="_blank" onclick="return checkAffiliateLink(this.href)" class="btn" style="flex:1; background:#ff9900; color:#111; padding:6px; font-size:0.7rem;">Amazon</a>
-          <a href="${b.flipkart}" target="_blank" onclick="return checkAffiliateLink(this.href)" class="btn" style="flex:1; background:#2874f0; color:#fff; padding:6px; font-size:0.7rem;">Flipkart</a>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <a href="${b.amazon}" target="_blank" onclick="return checkAffiliateLink(this.href)" class="btn btn-sm" style="flex:1; min-width:64px; background:#f59e0b; color:#13201e; padding:6px;">Amazon</a>
+          <a href="${b.flipkart}" target="_blank" onclick="return checkAffiliateLink(this.href)" class="btn btn-sm" style="flex:1; min-width:64px; background:#2563eb; color:#fff; padding:6px;">Flipkart</a>
         </div>
       </div>
     `).join("");
@@ -1402,12 +1910,12 @@
     window._loadedNotesList = list;
 
     document.getElementById("inapp-notes-list").innerHTML = list.map((n, idx) => `
-      <div class="card-white" style="padding:13px; margin-bottom:10px; cursor:pointer; display:flex; justify-content:space-between; align-items:center;" onclick="openNoteReader(${idx})">
-        <div>
+      <div class="card-white" style="padding:13px; margin-bottom:10px; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:10px;" onclick="openNoteReader(${idx})">
+        <div style="min-width:0;">
           <span class="tag-soft" style="margin-bottom:4px;">${n.subjectLabel}</span>
-          <div style="font-size:0.85rem; font-weight:800;">📘 ${n.title}</div>
+          <div style="font-size:0.86rem; font-weight:800;">📘 ${n.title}</div>
         </div>
-        <span style="color:var(--accent); font-weight:900; font-size:0.78rem;">Read →</span>
+        <span style="color:var(--accent); font-weight:900; font-size:0.8rem; white-space:nowrap;">Read →</span>
       </div>
     `).join("");
   }
@@ -1417,7 +1925,7 @@
     if (!item) return;
     document.getElementById("reader-back-btn").onclick = () => switchTab("notes");
     document.getElementById("reader-title").innerText = item.title;
-    document.getElementById("reader-content").innerHTML = `<div class="card-white" style="line-height:1.65; font-size:0.86rem;">${item.body}</div>`;
+    document.getElementById("reader-content").innerHTML = `<div class="card-white" style="line-height:1.7; font-size:0.88rem;">${item.body}</div>`;
     showScreen("screen-note-reader");
   }
 
@@ -1433,11 +1941,11 @@
       const count = ex.data && ex.data.questions ? ex.data.questions.length : 0;
       return `
         <div class="card-white" style="cursor:pointer;" onclick="openPyqViewer('${ex.key}', 'ALL')">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
             <span style="font-size:0.94rem; font-weight:900;">${ex.name}</span>
             <span class="tag-free">FREE</span>
           </div>
-          <div style="font-size:0.75rem; color:var(--muted);">${count} Section-wise PYQs • Study View + ⏱️ Timed Quiz</div>
+          <div style="font-size:0.76rem; color:var(--muted);">${count} Section-wise PYQs • Study View + ⏱️ Timed Quiz</div>
         </div>`;
     }).join("");
   }
@@ -1463,22 +1971,22 @@
     </div>`;
 
     const barHtml = `
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; background:var(--mint); padding:10px 12px; border-radius:12px; margin-bottom:13px;">
-        <div style="font-size:0.76rem; font-weight:800; color:var(--success);">${filtered.length} Questions</div>
-        <button class="btn btn-primary" style="padding:7px 12px; font-size:0.75rem;" onclick="startPyqTimedQuiz('${examKey}', '${escAttr(activeSec)}')">⏱️ Timed Quiz</button>
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; background:var(--mint); border:1px solid var(--mint-border); padding:10px 12px; border-radius:12px; margin-bottom:13px;">
+        <div style="font-size:0.8rem; font-weight:800; color:var(--success);">${filtered.length} Questions</div>
+        <button class="btn btn-primary btn-sm" onclick="startPyqTimedQuiz('${examKey}', '${escAttr(activeSec)}')">⏱️ Timed Quiz</button>
       </div>`;
 
     const cardsHtml = filtered.map((q, idx) => `
       <div class="card-white" style="padding:14px; margin-bottom:11px;">
-        <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
-          <span style="font-size:0.72rem; font-weight:800; color:var(--accent);">Q${idx + 1} • ${q.sec}</span>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+          <span style="font-size:0.73rem; font-weight:800; color:var(--accent);">Q${idx + 1} • ${q.sec}</span>
           <span class="tag-free">${q.year || "PYQ"}</span>
         </div>
-        <div style="font-size:0.85rem; font-weight:700; line-height:1.45; margin-bottom:8px; white-space:pre-line;">${q.q}</div>
-        <div style="font-size:0.8rem; color:#3f3f46; line-height:1.55; margin-bottom:8px;">
+        <div style="font-size:0.87rem; font-weight:700; line-height:1.5; margin-bottom:8px; white-space:pre-line;">${q.q}</div>
+        <div style="font-size:0.82rem; color:#2b3d3a; line-height:1.58; margin-bottom:8px;">
           ${q.opts.map((o, i) => `<div><strong>${String.fromCharCode(65 + i)}.</strong> ${o}</div>`).join("")}
         </div>
-        <div style="background:var(--mint); color:var(--success); padding:7px 10px; border-radius:10px; font-size:0.75rem; font-weight:800;">
+        <div style="background:var(--mint); color:var(--success); padding:8px 10px; border-radius:10px; font-size:0.78rem; font-weight:800;">
           ✓ Answer: ${String.fromCharCode(65 + q.ans)}. ${q.opts[q.ans]}
         </div>
         ${q.exp ? `<div class="sol-exp"><strong>Explanation:</strong> ${q.exp}</div>` : ""}
@@ -1505,7 +2013,7 @@
   }
 
   /* =====================================================================
-     9. 20 MEGA MOCK TESTS (MIXED GENERAL PAPER + CS AS PER REGISTERED EXAM)
+     9. 20 MEGA MOCK TESTS
      ===================================================================== */
   function launchMegaMock(mockNum) {
     if (mockNum > 1 && !isUserPro()) return openProModal();
@@ -1558,7 +2066,7 @@
   }
 
   /* =====================================================================
-     10. CUSTOM CS & IT POOL BUILDER (OPTION A TRIAL -> PRO)
+     10. CUSTOM CS & IT POOL BUILDER
      ===================================================================== */
   function resetCsPoolProgress(backTab = "mock") {
     if (!confirm("Reset your practiced question history for the CS & IT Pool?")) return;
@@ -1586,20 +2094,20 @@
 
     document.getElementById("reader-content").innerHTML = `
       <div class="card-white">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:7px;">
           <span style="font-size:0.74rem; font-weight:800; color:var(--accent);">PRACTICE PROGRESS</span>
-          <span style="font-size:0.74rem; font-weight:800; color:var(--success);">${seenCount} / ${pool.length} Completed (${pct}%)</span>
+          <span style="font-size:0.76rem; font-weight:800; color:var(--success);">${seenCount} / ${pool.length} (${pct}%)</span>
         </div>
-        <div style="width:100%; height:8px; background:#e2e8f0; border-radius:99px; overflow:hidden; margin-bottom:8px;">
+        <div style="width:100%; height:9px; background:var(--border); border-radius:99px; overflow:hidden; margin-bottom:8px;">
           <div style="width:${pct}%; height:100%; background:var(--success);"></div>
         </div>
-        <div style="display:flex; justify-content:space-between; font-size:0.73rem; color:var(--muted);">
+        <div style="display:flex; justify-content:space-between; font-size:0.75rem; color:var(--muted);">
           <span>Fresh Unseen Ready: <strong>${unseenCount}</strong></span>
-          <button onclick="resetCsPoolProgress('${backTab}')" style="background:none; border:none; color:var(--danger); font-weight:700; font-size:0.72rem; cursor:pointer; text-decoration:underline;">Reset</button>
+          <button onclick="resetCsPoolProgress('${backTab}')" style="background:none; border:none; color:var(--danger); font-weight:700; font-size:0.74rem; cursor:pointer; text-decoration:underline;">Reset</button>
         </div>
       </div>
 
-      <div class="card-white" style="display:flex; flex-direction:column; gap:12px;">
+      <div class="card-white" style="display:flex; flex-direction:column; gap:13px;">
         <div>
           <label class="form-label">1. Select CS & IT Topic</label>
           <select id="dyn-mock-sec" class="select-field">
@@ -1615,11 +2123,11 @@
             <option value="100">Extended Full Mock (100 Questions)</option>
           </select>
         </div>
-        <label style="display:flex; align-items:center; gap:8px; font-size:0.78rem; font-weight:700; background:var(--mint); color:var(--success); padding:10px; border-radius:10px;">
-          <input type="checkbox" id="dyn-mock-unseen" checked style="width:16px; height:16px; accent-color:var(--success);">
+        <label style="display:flex; align-items:center; gap:9px; font-size:0.8rem; font-weight:700; background:var(--mint); color:var(--success); padding:11px; border-radius:11px; min-height:44px;">
+          <input type="checkbox" id="dyn-mock-unseen" checked style="width:18px; height:18px; accent-color:var(--success);">
           Prioritize Unseen Questions First
         </label>
-        <button class="btn btn-primary btn-full" style="padding:13px;" onclick="startCustomPoolMock('${backTab}')">
+        <button class="btn btn-primary btn-full" onclick="startCustomPoolMock('${backTab}')">
           🚀 Start ${exam.label} Mock Test
         </button>
       </div>
@@ -1686,25 +2194,25 @@
     const fmt = (s) => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
 
     const stickyBar = `
-      <div style="position:sticky; top:55px; z-index:25; display:flex; justify-content:space-between; align-items:center; background:#18181b; color:#fff; padding:10px 13px; border-radius:12px; margin-bottom:12px; box-shadow:0 4px 12px rgba(0,0,0,0.16);">
+      <div class="test-sticky-bar">
         <div>
-          <div id="test-clock" style="font-size:0.95rem; font-weight:900; color:#fbbf24;">⏱️ ${fmt(activeQuizState.secondsLeft)}</div>
-          <div id="test-attempt-info" style="font-size:0.7rem; color:#d4d4d8;">Attempted: 0 / ${questions.length}</div>
+          <div id="test-clock" style="font-size:1rem; font-weight:900; color:#fde68a;">⏱️ ${fmt(activeQuizState.secondsLeft)}</div>
+          <div id="test-attempt-info" style="font-size:0.72rem; color:#ccfbf1;">Attempted: 0 / ${questions.length}</div>
         </div>
-        <button class="btn" style="background:var(--success); color:#fff; padding:7px 13px; font-size:0.76rem;" onclick="submitInteractiveTest()">Submit ✓</button>
+        <button class="btn btn-sm" style="background:#16a34a; color:#fff;" onclick="submitInteractiveTest()">Submit ✓</button>
       </div>`;
 
     const qHtml = questions.map((q, qIdx) => `
       <div class="card-white" style="padding:14px; margin-bottom:11px;">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-          <span style="font-size:0.72rem; font-weight:800; color:var(--accent);">Q${qIdx + 1} of ${questions.length} • ${q.sec || "General"}</span>
-          <span id="clr-${qIdx}" onclick="clearTestOpt(${qIdx})" style="display:none; font-size:0.71rem; font-weight:800; color:var(--danger); cursor:pointer;">✕ Clear</span>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+          <span style="font-size:0.73rem; font-weight:800; color:var(--accent);">Q${qIdx + 1} of ${questions.length} • ${q.sec || "General"}</span>
+          <span id="clr-${qIdx}" onclick="clearTestOpt(${qIdx})" style="display:none; font-size:0.73rem; font-weight:800; color:var(--danger); cursor:pointer; padding:4px;">✕ Clear</span>
         </div>
-        <div style="font-size:0.85rem; font-weight:700; line-height:1.45; margin-bottom:10px; white-space:pre-line;">${q.q}</div>
-        <div style="display:flex; flex-direction:column; gap:7px;">
+        <div style="font-size:0.88rem; font-weight:700; line-height:1.5; margin-bottom:10px; white-space:pre-line;">${q.q}</div>
+        <div style="display:flex; flex-direction:column; gap:8px;">
           ${q.opts.map((opt, oIdx) => `
-            <div id="tq-${qIdx}-o-${oIdx}" onclick="pickTestOpt(${qIdx}, ${oIdx})" style="padding:9px 11px; border:1.5px solid var(--border); border-radius:10px; font-size:0.8rem; cursor:pointer; background:#fafafa;">
-              <strong>${String.fromCharCode(65 + oIdx)}.</strong> ${opt}
+            <div id="tq-${qIdx}-o-${oIdx}" class="opt-row" onclick="pickTestOpt(${qIdx}, ${oIdx})">
+              <strong>${String.fromCharCode(65 + oIdx)}.</strong><span>${opt}</span>
             </div>
           `).join("")}
         </div>
@@ -1712,7 +2220,7 @@
     `).join("");
 
     document.getElementById("reader-content").innerHTML = stickyBar + qHtml + `
-      <button class="btn btn-primary btn-full" style="padding:13px; margin:6px 0 22px;" onclick="submitInteractiveTest()">
+      <button class="btn btn-primary btn-full" style="margin:6px 0 24px;" onclick="submitInteractiveTest()">
         Submit Test & View Result
       </button>`;
     showScreen("screen-note-reader");
@@ -1723,7 +2231,7 @@
       const el = document.getElementById("test-clock");
       if (el) {
         el.innerText = `⏱️ ${fmt(Math.max(0, activeQuizState.secondsLeft))}`;
-        if (activeQuizState.secondsLeft <= 60) el.style.color = "#f87171";
+        if (activeQuizState.secondsLeft <= 60) el.style.color = "#fca5a5";
       }
       if (activeQuizState.secondsLeft <= 0) {
         clearActiveTimer();
@@ -1740,7 +2248,7 @@
       const el = document.getElementById(`tq-${qIdx}-o-${i}`);
       if (!el) continue;
       el.style.borderColor = (i === oIdx) ? "var(--accent)" : "var(--border)";
-      el.style.background = (i === oIdx) ? "var(--accent-soft)" : "#fafafa";
+      el.style.background = (i === oIdx) ? "var(--accent-soft)" : "var(--surface-alt)";
       el.style.fontWeight = (i === oIdx) ? "700" : "400";
     }
     const clr = document.getElementById(`clr-${qIdx}`);
@@ -1756,7 +2264,7 @@
       const el = document.getElementById(`tq-${qIdx}-o-${i}`);
       if (!el) continue;
       el.style.borderColor = "var(--border)";
-      el.style.background = "#fafafa";
+      el.style.background = "var(--surface-alt)";
       el.style.fontWeight = "400";
     }
     const clr = document.getElementById(`clr-${qIdx}`);
@@ -1793,17 +2301,17 @@
 
     const scoreCard = `
       <div class="card-white" style="text-align:center; border:2px solid var(--accent);">
-        <div style="font-size:0.73rem; font-weight:800; color:var(--accent); text-transform:uppercase;">Final Scorecard</div>
-        <div style="font-size:1.85rem; font-weight:900; margin:6px 0;">${netScore} <span style="font-size:0.95rem; color:var(--muted);">/ ${questions.length}</span></div>
-        <div style="font-size:0.76rem; color:var(--muted); margin-bottom:10px;">Accuracy: <strong>${acc}%</strong></div>
-        <div style="display:flex; justify-content:center; gap:14px; font-size:0.78rem; font-weight:700; margin-bottom:14px;">
+        <div style="font-size:0.75rem; font-weight:800; color:var(--accent); text-transform:uppercase;">Final Scorecard</div>
+        <div style="font-size:2rem; font-weight:900; margin:6px 0; color:var(--text);">${netScore} <span style="font-size:1rem; color:var(--muted);">/ ${questions.length}</span></div>
+        <div style="font-size:0.8rem; color:var(--muted); margin-bottom:10px;">Accuracy: <strong>${acc}%</strong></div>
+        <div style="display:flex; justify-content:center; gap:14px; flex-wrap:wrap; font-size:0.8rem; font-weight:700; margin-bottom:14px;">
           <span style="color:var(--success);">✓ Right: ${correct}</span>
           <span style="color:var(--danger);">✕ Wrong: ${wrong}</span>
           <span style="color:var(--muted);">— Skipped: ${skipped}</span>
         </div>
-        <div style="display:flex; gap:8px;">
-          <button id="score-retry-btn" class="btn btn-primary" style="flex:1;">🔄 Practice Again</button>
-          <button id="score-back-btn" class="btn btn-outline" style="flex:1;">← Back</button>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button id="score-retry-btn" class="btn btn-primary" style="flex:1; min-width:130px;">🔄 Practice Again</button>
+          <button id="score-back-btn" class="btn btn-outline" style="flex:1; min-width:110px;">← Back</button>
         </div>
       </div>`;
 
@@ -1811,24 +2319,24 @@
       const userAns = answers[idx];
       const isSkipped = userAns === null || (q.isBpscSkipOptAdded && userAns === 4);
       const badge = isSkipped
-        ? `<span style="font-size:0.7rem; font-weight:800; color:#64748b;">— SKIPPED</span>`
+        ? `<span style="font-size:0.72rem; font-weight:800; color:var(--muted);">— SKIPPED</span>`
         : userAns === q.ans
-          ? `<span style="font-size:0.7rem; font-weight:800; color:var(--success);">✓ CORRECT</span>`
-          : `<span style="font-size:0.7rem; font-weight:800; color:var(--danger);">✕ WRONG</span>`;
+          ? `<span style="font-size:0.72rem; font-weight:800; color:var(--success);">✓ CORRECT</span>`
+          : `<span style="font-size:0.72rem; font-weight:800; color:var(--danger);">✕ WRONG</span>`;
 
       return `
         <div class="card-white" style="padding:14px; margin-bottom:11px;">
-          <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
-            <span style="font-size:0.72rem; font-weight:800; color:var(--accent);">Q${idx + 1} • ${q.sec || "General"}</span>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+            <span style="font-size:0.73rem; font-weight:800; color:var(--accent);">Q${idx + 1} • ${q.sec || "General"}</span>
             ${badge}
           </div>
-          <div style="font-size:0.84rem; font-weight:700; line-height:1.45; margin-bottom:8px; white-space:pre-line;">${q.q}</div>
-          <div style="display:flex; flex-direction:column; gap:6px;">
+          <div style="font-size:0.86rem; font-weight:700; line-height:1.5; margin-bottom:8px; white-space:pre-line;">${q.q}</div>
+          <div style="display:flex; flex-direction:column; gap:7px;">
             ${q.opts.map((opt, i) => {
-              let bg = "#fafafa", border = "var(--border)", color = "var(--text)";
+              let bg = "var(--surface-alt)", border = "var(--border)", color = "var(--text)";
               if (i === q.ans) { bg = "var(--mint)"; border = "var(--success)"; color = "var(--success)"; }
               else if (!isSkipped && i === userAns && userAns !== q.ans) { bg = "var(--danger-bg)"; border = "var(--danger)"; color = "var(--danger)"; }
-              return `<div style="padding:8px 10px; border:1.5px solid ${border}; background:${bg}; color:${color}; border-radius:9px; font-size:0.79rem; font-weight:${(i === q.ans || i === userAns) ? "700" : "400"};">
+              return `<div style="padding:9px 11px; border:1.5px solid ${border}; background:${bg}; color:${color}; border-radius:10px; font-size:0.82rem; font-weight:${(i === q.ans || i === userAns) ? "700" : "400"};">
                 <strong>${String.fromCharCode(65 + i)}.</strong> ${opt}
               </div>`;
             }).join("")}
@@ -1888,7 +2396,7 @@
   }
 
   /* =====================================================================
-     13. STUDENT QUERY CHAT
+     13. STUDENT QUERY CHAT (XSS-SAFE)
      ===================================================================== */
   function loadChatHistory() {
     try {
@@ -1901,7 +2409,9 @@
 
   function renderChatMessages() {
     const box = document.getElementById("chat-messages");
-    box.innerHTML = loadChatHistory().map(m => `<div class="chat-msg ${m.role === "user" ? "chat-user" : "chat-bot"}">${m.text}</div>`).join("");
+    box.innerHTML = loadChatHistory().map(m =>
+      `<div class="chat-msg ${m.role === "user" ? "chat-user" : "chat-bot"}">${escapeHtml(m.text)}</div>`
+    ).join("");
     box.scrollTop = box.scrollHeight;
   }
   function openChatDrawer() { renderChatMessages(); document.getElementById("chat-modal").classList.add("open"); }
@@ -1943,7 +2453,9 @@
   function enterApp(skipSplash = false) {
     window.__APP_BOOTED__ = true;
     const customSplash = document.getElementById("splash-custom-img");
-    if (customSplash && APP_CONFIG.splashImage) customSplash.src = APP_CONFIG.splashImage;
+    if (customSplash && APP_CONFIG.splashImage && customSplash.getAttribute("src") !== APP_CONFIG.splashImage) {
+      customSplash.src = APP_CONFIG.splashImage;
+    }
 
     const proceed = () => {
       const user = getUser();
@@ -1954,9 +2466,6 @@
         showScreen("screen-auth");
         return;
       }
-      document.getElementById("app-topbar").style.display = "flex";
-      document.getElementById("floating-nav").classList.add("show");
-      document.getElementById("chat-fab").classList.add("show");
       refreshAllViews();
       switchTab("home");
     };
