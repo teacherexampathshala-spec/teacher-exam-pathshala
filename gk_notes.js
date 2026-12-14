@@ -148,4 +148,72 @@ const gkNotes = {
           "Electron discovered by J.J. Thomson, Proton by Goldstein/Rutherford, Neutron by James Chadwick.",
           "Atomic Number = number of protons; Mass Number = protons + neutrons. Isotopes have same atomic number, different mass number.",
           "pH Scale (0–14): Below 7 is Acidic, 7 is Neutral (pure water), Above 7 is Basic. Human blood pH is ~7.4.",
-          "Acids
+          "Acids turn blue litmus red; Bases turn red litmus blue. Aqua Regia (3 HCl : 1 HNO₃) dissolves gold.",
+          "Common Acids: Vinegar (Acetic), Lemon (Citric), Ant sting (Formic/Methanoic), Curd (Lactic), Stomach (HCl).",
+          "Washing Soda: Na₂CO₃·10H₂O; Baking Soda: NaHCO₃; Bleaching Powder: CaOCl₂; Plaster of Paris: CaSO₄·½H₂O."
+        ]
+      },
+      {
+        heading: "2. Metals, Alloys & Gases",
+        points: [
+          "Mercury is the only liquid metal at room temperature; Bromine is the only liquid non-metal.",
+          "Sodium and Potassium are soft metals stored in kerosene; Diamond is the hardest natural substance (allotrope of Carbon).",
+          "Alloys: Brass (Copper + Zinc), Bronze (Copper + Tin), Solder (Lead + Tin), Stainless Steel (Iron + Chromium + Nickel).",
+          "Galvanization coats iron with Zinc to prevent rusting.",
+          "LPG contains Butane & Propane (Ethyl Mercaptan added for smell); CNG & Biogas mainly contain Methane (CH₄).",
+          "Dry Ice is solid Carbon Dioxide (CO₂); Laughing Gas is Nitrous Oxide (N₂O)."
+        ]
+      }
+    ]
+  },
+
+  biology: {
+    title: "Biology (Human Body & Plants)",
+    icon: "🧬",
+    readTime: "3 min read",
+    sections: [
+      {
+        heading: "1. Cell, Human Systems & Blood",
+        points: [
+          "Cell was discovered by Robert Hooke (1665); Mitochondria is the Powerhouse of the cell; Ribosomes make proteins; Lysosomes are Suicidal Bags.",
+          "Human body has 206 bones; Longest bone is Femur (thigh); Smallest bone is Stapes (ear); Hardest part is Tooth Enamel.",
+          "Blood Group O− is Universal Donor; AB+ is Universal Recipient (discovered by Karl Landsteiner).",
+          "Hemoglobin (contains Iron) transports oxygen in RBCs; WBCs fight infection; Platelets help in blood clotting.",
+          "Liver is the largest internal organ & gland (produces Bile); Pituitary is the Master Gland; Pancreas secretes Insulin (deficiency causes Diabetes).",
+          "Kidney's functional unit is Nephron; Brain's largest part is Cerebrum (thinking/memory); Cerebellum controls balance."
+        ]
+      },
+      {
+        heading: "2. Vitamins, Diseases & Plants",
+        points: [
+          "Fat-soluble vitamins: A, D, E, K. Water-soluble vitamins: B-complex and C.",
+          "Deficiency Diseases: Vit A (Night Blindness), Vit B1 (Beriberi), Vit C (Scurvy), Vit D (Rickets), Vit K (Poor Blood Clotting), Iodine (Goitre).",
+          "Malaria is caused by Plasmodium (protozoa) spread by female Anopheles mosquito; Dengue by Aedes aegypti.",
+          "Photosynthesis occurs in Chloroplasts (Chlorophyll contains Magnesium) and releases Oxygen.",
+          "Xylem transports water & minerals upward; Phloem transports food throughout the plant."
+        ]
+      }
+    ]
+  },
+
+  evs: {
+    title: "Environment & Ecology (EVS)",
+    icon: "🌿",
+    readTime: "3 min read",
+    sections: [
+      {
+        heading: "1. Ecosystems, Conservation & Acts",
+        points: [
+          "10% Energy Law (Lindeman): Only 10% of energy transfers from one trophic level to the next in a food chain.",
+          "Major Greenhouse Gases: CO₂, Methane (CH₄), Nitrous Oxide (N₂O), CFCs, and Water Vapour.",
+          "Ozone Layer (Stratosphere) absorbs harmful UV rays; depleted by CFCs. Montreal Protocol (1987) protects the ozone layer.",
+          "Kyoto Protocol (1997) & Paris Agreement (2015) focus on reducing greenhouse gas emissions and climate change.",
+          "Key Indian Acts: Wildlife Protection Act (1972), Project Tiger (1973), Forest Conservation Act (1980), Environment Protection Act (1986).",
+          "Chipko Movement (1973, Uttarakhand) was led by Sunderlal Bahuguna & Gaura Devi to save trees.",
+          "First National Park in India: Jim Corbett (1936, Uttarakhand); Kaziranga (Assam) is famous for One-Horned Rhinoceros; Valmiki National Park is in Bihar.",
+          "World Environment Day is celebrated on 5 June; Earth Day on 22 April; Ozone Day on 16 September."
+        ]
+      }
+    ]
+  }
+};
