@@ -3,1343 +3,1610 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="color-scheme" content="light only" />
-  <title>Teacher Exam Pathshala</title>
-  <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#ffffff" />
-  <link rel="apple-touch-icon" href="icon.png" />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>Teacher Exam Pathshala — PGT CS & Teaching Exam Prep</title>
   <style>
     :root {
-      color-scheme: light only;
-      --bg: #ffffff;
+      --bg: #f4f6fb;
       --surface: #ffffff;
-      --card-soft: #f7f6fb;
-      --accent: #c81d82;
-      --accent-soft: #f7e6f0;
-      --lavender: #efe7f4;
-      --mint: #e6f6ee;
-      --peach: #fef0e6;
-      --sky: #e8f1fc;
-      --lemon: #fef9e3;
       --text: #18181b;
-      --muted: #71717a;
-      --success: #16a34a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #4f46e5;
+      --accent-dark: #3730a3;
+      --accent-soft: #eef2ff;
+      --success: #047857;
+      --mint: #ecfdf5;
+      --warn: #b45309;
+      --warn-bg: #fffbeb;
       --danger: #dc2626;
-      --border: #e7e5ee;
+      --danger-bg: #fef2f2;
+      --pro: #7c3aed;
+      --pro-bg: #f5f3ff;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --radius: 16px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    html, body {
-      background: #ffffff !important;
-      color: var(--text) !important;
-      min-height: 100vh;
-      padding-bottom: 105px;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; justify-content: center; }
 
     .app-shell {
-      max-width: 460px;
-      margin: 0 auto;
+      width: 100%;
+      max-width: 520px;
       min-height: 100vh;
+      background: var(--bg);
       position: relative;
-      padding: 16px 16px 0;
-      background: #ffffff;
+      padding-bottom: 88px;
     }
 
-    .screen { display: none; animation: fadeIn 0.22s ease; }
+    .screen { display: none; padding: 14px 14px 24px; animation: fadeIn 0.2s ease; }
     .screen.active { display: block; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
-    .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; gap: 8px; }
-    .icon-circle {
-      width: 42px; height: 42px; border-radius: 50%; background: var(--surface);
-      border: 1px solid var(--border); display: flex; align-items: center; justify-content: center;
-      cursor: pointer; font-size: 1.05rem; color: var(--text); position: relative; flex-shrink: 0;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    /* Top Bar */
+    .topbar {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(255,255,255,0.95); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 14px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
     }
-    .notif-dot { position: absolute; top: 8px; right: 9px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); border: 1.5px solid white; }
-
-    .lang-toggle {
-      display: inline-flex; align-items: center; background: var(--surface); border: 1px solid var(--border);
-      border-radius: 20px; padding: 3px; font-size: 0.72rem; font-weight: 800; cursor: pointer;
+    .brand-title { font-size: 1rem; font-weight: 900; color: var(--accent); letter-spacing: -0.2px; }
+    .brand-sub { font-size: 0.69rem; color: var(--muted); font-weight: 600; }
+    .exam-pill {
+      background: var(--accent-soft); color: var(--accent);
+      padding: 5px 10px; border-radius: 99px; font-size: 0.72rem; font-weight: 800;
+      cursor: pointer; border: 1px solid #c7d2fe; white-space: nowrap;
     }
-    .lang-toggle span { padding: 4px 8px; border-radius: 16px; color: var(--muted); }
-    .lang-toggle span.active { background: var(--accent); color: white; }
 
-    .section-head { display: flex; justify-content: space-between; align-items: center; margin: 18px 0 10px; }
-    .section-head h2 { font-size: 0.98rem; font-weight: 800; }
-    .see-all { font-size: 0.76rem; font-weight: 700; color: var(--accent); cursor: pointer; }
-
-    .seg-toggle {
-      display: flex; background: var(--card-soft); border: 1px solid var(--border);
-      padding: 4px; border-radius: 28px; margin-bottom: 16px;
+    /* Cards & Helpers */
+    .card-white {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); box-shadow: var(--shadow);
+      padding: 15px; margin-bottom: 13px;
     }
-    .seg-btn {
-      flex: 1; padding: 10px 8px; border: none; border-radius: 24px; background: transparent;
-      font-weight: 700; font-size: 0.82rem; color: var(--muted); cursor: pointer; transition: 0.2s;
+    .section-head {
+      display: flex; justify-content: space-between; align-items: center;
+      margin: 16px 2px 9px;
     }
-    .seg-btn.active { background: var(--accent); color: white; box-shadow: 0 4px 10px rgba(200,29,130,0.22); }
+    .section-title { font-size: 0.92rem; font-weight: 900; color: var(--text); }
+    .section-link { font-size: 0.74rem; font-weight: 800; color: var(--accent); cursor: pointer; text-decoration: none; }
 
-    .exam-switch-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
-    .pill-solid { background: var(--accent); color: white; border: none; padding: 6px 12px; border-radius: 20px; font-size: 0.74rem; font-weight: 700; cursor: pointer; }
-    .pill-outline { background: var(--surface); color: var(--accent); border: 1.5px solid var(--accent); padding: 5px 12px; border-radius: 20px; font-size: 0.74rem; font-weight: 700; cursor: pointer; }
-
-    .stats-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 14px 10px;
-      display: grid; grid-template-columns: repeat(3, 1fr); text-align: center;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.03); margin-bottom: 14px;
+    .tag-free {
+      display: inline-block; background: var(--mint); color: var(--success);
+      font-size: 0.66rem; font-weight: 800; padding: 3px 8px; border-radius: 99px;
     }
-    .stats-card > div:not(:last-child) { border-right: 1px solid var(--border); }
-    .stats-card strong { font-size: 1.15rem; font-weight: 800; display: block; }
-    .stats-card span { font-size: 0.68rem; color: var(--muted); font-weight: 600; }
-
-    .featured-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 16px;
-      display: flex; justify-content: space-between; align-items: center; gap: 12px;
-      box-shadow: 0 8px 22px rgba(0,0,0,0.04);
+    .tag-pro {
+      display: inline-block; background: var(--pro-bg); color: var(--pro);
+      font-size: 0.66rem; font-weight: 800; padding: 3px 8px; border-radius: 99px;
+      border: 1px solid #ddd6fe;
     }
-    .live-dot { display: inline-flex; align-items: center; gap: 6px; font-size: 0.7rem; font-weight: 700; color: var(--success); background: var(--mint); padding: 3px 10px; border-radius: 12px; margin-bottom: 6px; }
-    .live-dot::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--success); }
-    .featured-title { font-size: 1.02rem; font-weight: 800; margin-bottom: 3px; }
-    .featured-sub { font-size: 0.74rem; color: var(--muted); margin-bottom: 10px; }
-    .progress-track { width: 135px; height: 6px; background: var(--accent-soft); border-radius: 10px; overflow: hidden; margin-bottom: 12px; }
-    .progress-fill { width: 60%; height: 100%; background: var(--accent); border-radius: 10px; }
-    .play-row { display: flex; align-items: center; gap: 10px; cursor: pointer; }
-    .play-btn { width: 36px; height: 36px; border-radius: 50%; background: var(--accent); color: white; border: none; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; }
-    .featured-art { width: 84px; height: 84px; border-radius: 20px; background: linear-gradient(135deg, var(--lavender), var(--accent-soft)); display: flex; align-items: center; justify-content: center; font-size: 2.4rem; flex-shrink: 0; overflow: hidden; }
+    .tag-exam {
+      display: inline-block; background: var(--accent-soft); color: var(--accent);
+      font-size: 0.66rem; font-weight: 800; padding: 3px 8px; border-radius: 99px;
+    }
 
+    .btn {
+      border: none; border-radius: 12px; font-weight: 800; font-size: 0.82rem;
+      padding: 10px 14px; cursor: pointer; display: inline-flex;
+      align-items: center; justify-content: center; gap: 6px; text-decoration: none;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-pro { background: linear-gradient(135deg, #6d28d9, #4f46e5); color: #fff; }
+    .btn-mint { background: var(--mint); color: var(--success); border: 1px solid #a7f3d0; }
+    .btn-outline { background: #fff; color: var(--text); border: 1.5px solid var(--border); }
+    .btn-wa { background: #16a34a; color: #fff; }
+    .btn-full { width: 100%; }
+
+    /* Hero Banner */
+    .hero-banner {
+      background: linear-gradient(135deg, #312e81, #4f46e5);
+      color: #fff; border-radius: 18px; padding: 16px; margin-bottom: 14px;
+      box-shadow: 0 8px 20px rgba(79, 70, 229, 0.25);
+    }
+    .hero-banner h2 { font-size: 1.05rem; font-weight: 900; margin-bottom: 4px; }
+    .hero-banner p { font-size: 0.77rem; color: #e0e7ff; line-height: 1.4; }
+
+    /* Grids & Scroll Rows */
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .pillar-card { background: var(--surface); border-radius: 18px; padding: 12px; display: flex; align-items: center; gap: 10px; cursor: pointer; border: 1px solid var(--border); }
-    .pillar-icon { width: 38px; height: 38px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.15rem; flex-shrink: 0; }
-    .pillar-card h4 { font-size: 0.82rem; font-weight: 800; }
-    .pillar-card p { font-size: 0.67rem; color: var(--muted); margin-top: 2px; }
+    .mock-scroll {
+      display: flex; gap: 10px; overflow-x: auto; padding: 2px 0 8px;
+      scrollbar-width: none;
+    }
+    .mock-scroll::-webkit-scrollbar { display: none; }
+    .mock-mini-card {
+      min-width: 158px; background: #fff; border: 1.5px solid var(--border);
+      border-radius: 14px; padding: 12px; cursor: pointer; flex-shrink: 0;
+      box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .mock-mini-card.free-card { border-color: #10b981; background: #f0fdf9; }
 
-    .grid-tile { background: var(--surface); border-radius: 20px; padding: 14px 12px; cursor: pointer; border: 1px solid var(--border); position: relative; box-shadow: 0 4px 12px rgba(0,0,0,0.03); }
-    .grid-tile.highlight { border: 1.5px solid #e6a8cd; background: #fdf7fb; }
-    .tile-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
-    .tile-icon { width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
-    .grid-tile h3 { font-size: 0.86rem; font-weight: 800; margin-bottom: 2px; }
-    .grid-tile p { font-size: 0.7rem; color: var(--muted); }
-
-    .chips-row { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
+    /* Chips */
+    .chips-row { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; }
     .chips-row::-webkit-scrollbar { display: none; }
-    .subj-chip { background: var(--surface); border: 1px solid var(--border); padding: 8px 14px; border-radius: 20px; font-size: 0.78rem; font-weight: 700; white-space: nowrap; cursor: pointer; }
+    .subj-chip {
+      padding: 6px 11px; border-radius: 99px; font-size: 0.74rem; font-weight: 700;
+      border: 1.5px solid var(--border); background: #fff; color: var(--text);
+      white-space: nowrap; cursor: pointer;
+    }
 
-    .pro-banner { background: linear-gradient(135deg, #c81d82, #8c135b); color: white; border-radius: 20px; padding: 15px 16px; margin-top: 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    .pro-banner h4 { font-size: 0.88rem; font-weight: 800; margin-bottom: 2px; }
-    .pro-banner p { font-size: 0.7rem; opacity: 0.9; }
-    .pro-btn-white { background: white; color: var(--accent); border: none; padding: 8px 14px; border-radius: 18px; font-size: 0.74rem; font-weight: 800; cursor: pointer; white-space: nowrap; }
+    /* Explanation Box */
+    .sol-exp {
+      margin-top: 8px; background: #f8fafc; border-left: 3px solid var(--accent);
+      padding: 8px 10px; border-radius: 8px; font-size: 0.76rem; color: #334155; line-height: 1.45;
+    }
 
-    .info-strip { background: var(--lavender); color: var(--text); border-radius: 14px; padding: 9px 12px; font-size: 0.72rem; font-weight: 700; margin-bottom: 14px; text-align: center; }
+    /* Form Controls */
+    .input-field, .select-field {
+      width: 100%; padding: 11px 12px; border: 1.5px solid var(--border);
+      border-radius: 11px; font-size: 0.86rem; background: #fff; color: var(--text);
+      outline: none;
+    }
+    .input-field:focus, .select-field:focus { border-color: var(--accent); }
+    .form-label { display: block; font-size: 0.75rem; font-weight: 800; margin-bottom: 5px; color: #334155; }
 
-    .tag-free { background: var(--mint); color: var(--success); font-size: 0.64rem; font-weight: 800; padding: 3px 8px; border-radius: 10px; white-space: nowrap; }
-    .tag-pro { background: var(--accent-soft); color: var(--accent); font-size: 0.64rem; font-weight: 800; padding: 3px 8px; border-radius: 10px; white-space: nowrap; }
-
-    .lesson-card { background: var(--surface); border-radius: 20px; padding: 13px 14px; margin-bottom: 10px; display: flex; align-items: center; gap: 12px; cursor: pointer; border: 1px solid var(--border); box-shadow: 0 3px 10px rgba(0,0,0,0.02); }
-    .lesson-info { flex: 1; }
-    .lesson-title { font-size: 0.86rem; font-weight: 800; margin-bottom: 2px; }
-    .lesson-meta { font-size: 0.72rem; color: var(--muted); }
-
-    .card-white { background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 20px 18px; box-shadow: 0 8px 22px rgba(0,0,0,0.04); margin-bottom: 14px; }
-    .form-group { margin-bottom: 12px; text-align: left; }
-    .form-group label { display: block; font-size: 0.76rem; font-weight: 700; margin-bottom: 5px; }
-    .form-input { width: 100%; padding: 11px 13px; border-radius: 14px; border: 1px solid var(--border); background: var(--card-soft); color: var(--text); font-size: 0.88rem; outline: none; }
-    .form-input:focus { border-color: var(--accent); background: #ffffff; }
-    .error-msg { color: var(--danger); font-size: 0.76rem; font-weight: 700; margin-bottom: 10px; display: none; text-align: center; }
-
-    .btn-row { display: flex; gap: 10px; }
-    .btn { flex: 1; padding: 12px; border-radius: 16px; border: none; font-weight: 800; font-size: 0.86rem; cursor: pointer; }
-    .btn-primary { background: var(--accent); color: white; box-shadow: 0 6px 14px rgba(200,29,130,0.22); }
-    .btn-soft { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
-    .btn-danger-outline { width: 100%; padding: 12px; border-radius: 16px; border: 1.5px solid #fecaca; background: #fef2f2; color: var(--danger); font-weight: 800; font-size: 0.88rem; cursor: pointer; }
-
-    .test-header { display: flex; justify-content: space-between; align-items: center; background: var(--surface); border: 1px solid var(--border); padding: 10px 14px; border-radius: 18px; margin-bottom: 12px; gap: 8px; }
-    .timer-pill { background: #fee2e2; color: var(--danger); padding: 5px 10px; border-radius: 12px; font-weight: 800; font-size: 0.82rem; }
-    .palette { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
-    .p-btn { width: 32px; height: 32px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-weight: 700; font-size: 0.78rem; cursor: pointer; }
-    .p-btn.current { border: 2px solid var(--accent); color: var(--accent); }
-    .p-btn.answered { background: var(--accent); color: white; border-color: var(--accent); }
-
-    .opt-btn { display: block; width: 100%; text-align: left; padding: 12px 14px; margin-bottom: 8px; border-radius: 14px; border: 1px solid var(--border); background: var(--card-soft); color: var(--text); font-size: 0.86rem; cursor: pointer; }
-    .opt-btn.selected { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 700; }
-
-    .score-banner { background: linear-gradient(135deg, var(--accent), #8c135b); color: white; border-radius: 24px; padding: 20px; text-align: center; margin-bottom: 14px; }
-    .score-num { font-size: 2rem; font-weight: 800; margin: 4px 0; }
-    .weak-row, .sol-item { padding: 11px 0; border-bottom: 1px solid var(--border); }
-    .weak-row { display: flex; justify-content: space-between; align-items: center; }
-    .sol-exp { background: var(--card-soft); padding: 9px 11px; border-radius: 12px; font-size: 0.76rem; margin-top: 6px; line-height: 1.45; }
-
-    .prof-photo-wrap { position: relative; width: 84px; height: 84px; margin: 0 auto 12px; }
-    .prof-photo { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; background: var(--accent-soft); color: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 1.8rem; font-weight: 800; border: 3px solid white; box-shadow: 0 6px 16px rgba(0,0,0,0.08); }
-    .cam-badge { position: absolute; bottom: 0; right: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: white; border: 2px solid white; display: flex; align-items: center; justify-content: center; font-size: 0.78rem; cursor: pointer; }
-    .detail-row { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 0.82rem; }
-    .detail-row:last-child { border-bottom: none; }
-
+    /* Bottom Navigation */
     .floating-nav {
-      position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
-      width: calc(100% - 32px); max-width: 428px; background: #ffffff;
-      border: 1px solid var(--border); border-radius: 32px; padding: 7px; display: none; justify-content: space-between;
-      align-items: center; box-shadow: 0 12px 30px rgba(24,24,27,0.12); z-index: 100;
+      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 100%; max-width: 520px; z-index: 40;
+      background: #fff; border-top: 1px solid var(--border);
+      display: none; justify-content: space-around; padding: 8px 4px 10px;
+      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.06);
     }
     .floating-nav.show { display: flex; }
-    .f-nav-btn { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 14px; border-radius: 24px; border: none; background: transparent; color: var(--muted); font-size: 0.8rem; font-weight: 700; cursor: pointer; }
-    .f-nav-btn span.label { display: none; }
-    .f-nav-btn.active { background: var(--accent); color: white; padding: 10px 18px; }
-    .f-nav-btn.active span.label { display: inline; }
+    .nav-btn {
+      background: none; border: none; color: var(--muted); cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      font-size: 0.67rem; font-weight: 700; min-width: 58px;
+    }
+    .nav-btn .ico { font-size: 1.15rem; }
+    .nav-btn.active { color: var(--accent); }
 
-    .modal-bg { display: none; position: fixed; inset: 0; background: rgba(24,24,27,0.55); backdrop-filter: blur(4px); justify-content: center; align-items: center; z-index: 200; padding: 20px; }
-    .modal-bg.show { display: flex; }
-    .modal-card { background: #ffffff; border-radius: 26px; padding: 24px; max-width: 350px; width: 100%; text-align: center; }
+    /* Reader Header */
+    .reader-header {
+      position: sticky; top: 0; z-index: 35;
+      background: #fff; border-bottom: 1px solid var(--border);
+      padding: 10px 12px; display: flex; align-items: center; gap: 10px;
+      margin: -14px -14px 14px;
+    }
+    .reader-back {
+      background: var(--accent-soft); color: var(--accent); border: none;
+      width: 34px; height: 34px; border-radius: 10px; font-size: 1rem; font-weight: 900; cursor: pointer;
+    }
+
+    /* Affiliate Book Card */
+    .book-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 14px;
+      padding: 12px; display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: var(--shadow);
+    }
+
+    /* Floating Chat Button & Drawer */
+    .chat-fab {
+      position: fixed; right: 16px; bottom: 76px; z-index: 45;
+      width: 50px; height: 50px; border-radius: 50%;
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: #fff; border: none; font-size: 1.3rem; cursor: pointer;
+      box-shadow: 0 6px 18px rgba(79, 70, 229, 0.35);
+      display: none; align-items: center; justify-content: center;
+    }
+    .chat-fab.show { display: flex; }
+
+    /* Modal Backdrop */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 60;
+      background: rgba(15, 23, 42, 0.62); backdrop-filter: blur(3px);
+      display: none; align-items: flex-end; justify-content: center;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-sheet {
+      width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto;
+      background: #fff; border-radius: 22px 22px 0 0; padding: 18px 16px 24px;
+      animation: slideUp 0.22s ease;
+    }
+    @keyframes slideUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+    .chat-msg { padding: 9px 12px; border-radius: 12px; font-size: 0.79rem; line-height: 1.45; max-width: 86%; margin-bottom: 8px; }
+    .chat-bot { background: #f1f5f9; color: #1e293b; align-self: flex-start; border-bottom-left-radius: 4px; }
+    .chat-user { background: var(--accent); color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
+
+    .qr-box {
+      width: 180px; height: 180px; margin: 10px auto; border: 2px dashed #c7d2fe;
+      border-radius: 16px; display: flex; align-items: center; justify-content: center;
+      flex-direction: column; background: #f8fafc; overflow: hidden; text-align: center; padding: 10px;
+    }
+    .qr-box img { width: 100%; height: 100%; object-fit: contain; }
   </style>
 </head>
 <body>
-
 <div class="app-shell">
 
-  <!-- 1. STATIC SPLASH SCREEN -->
-  <div id="screen-splash" class="screen active">
-    <div style="display:flex; flex-direction:column; justify-content:space-between; min-height:calc(100vh - 32px); padding:28px 0 28px; text-align:center;">
-      <div style="margin:auto 0;">
-        <img src="logo.png" alt="Logo" onerror="this.style.display='none'; document.getElementById('logo-fb').style.display='inline-flex';" style="width:74px; height:74px; border-radius:20px; object-fit:cover; margin-bottom:12px; box-shadow:0 8px 20px rgba(200,29,130,0.22);" />
-        <div id="logo-fb" style="display:none; width:74px; height:74px; border-radius:20px; background:var(--accent); color:white; align-items:center; justify-content:center; font-size:2rem; margin:0 auto 12px;">💻</div>
-        <h1 style="font-size:1.45rem; font-weight:800; color:var(--text);">Teacher Exam Pathshala</h1>
-        <p style="font-size:0.82rem; font-weight:700; color:var(--accent); margin-top:3px;">PGT & TGT Computer Science</p>
+  <!-- ================= AUTH / REGISTRATION SCREEN ================= -->
+  <section id="screen-auth" class="screen active" style="padding-top:26px;">
+    <div style="text-align:center; margin-bottom:18px;">
+      <div style="width:66px; height:66px; margin:0 auto 10px; border-radius:18px; background:linear-gradient(135deg,#4f46e5,#7c3aed); color:#fff; display:flex; align-items:center; justify-content:center; font-size:2rem; box-shadow:0 8px 20px rgba(79,70,229,0.28);">🎓</div>
+      <h1 style="font-size:1.35rem; font-weight:900; color:var(--text);">Teacher Exam Pathshala</h1>
+      <p style="font-size:0.8rem; color:var(--muted); margin-top:4px;">BPSC TRE • DSSSB • KVS • NVS • EMRS (PGT Computer Science)</p>
+    </div>
 
-        <div style="margin:24px auto; max-width:270px;">
-          <img src="intro.png?v=2" alt="Teachers" onerror="this.style.display='none'; document.getElementById('teachers-fb').style.display='block';" style="width:100%; border-radius:24px; object-fit:contain;" />
-          <div id="teachers-fb" style="display:none; font-size:4.2rem; padding:24px 0;">👨‍🏫👩‍🏫</div>
+    <div class="card-white" style="padding:18px;">
+      <div style="font-size:0.9rem; font-weight:900; margin-bottom:4px;">Create Your Free Aspirant Profile</div>
+      <p style="font-size:0.75rem; color:var(--muted); margin-bottom:14px;">Your mock test format (5-Option BPSC vs 4-Option DSSSB/KVS/NVS) adapts automatically to your chosen exam.</p>
+
+      <div style="display:flex; flex-direction:column; gap:12px;">
+        <div>
+          <label class="form-label">Full Name *</label>
+          <input id="auth-name" class="input-field" type="text" placeholder="e.g., Rahul Kumar" />
         </div>
 
-        <p style="font-size:0.9rem; font-weight:700; color:var(--text); max-width:280px; margin:0 auto; line-height:1.45;">
-          “Shape the future. Become the teacher you once needed.”
-        </p>
-      </div>
-
-      <div style="width:100%;">
-        <div style="width:100%; height:6px; background:var(--accent-soft); border-radius:10px; overflow:hidden;">
-          <div id="splash-bar" style="width:0%; height:100%; background:var(--accent); transition:width 4s linear;"></div>
+        <div>
+          <label class="form-label">Mobile Number or Email *</label>
+          <input id="auth-contact" class="input-field" type="text" placeholder="e.g., 9876543210" />
         </div>
+
+        <div>
+          <label class="form-label">Target Teaching Exam *</label>
+          <select id="auth-exam" class="select-field">
+            <option value="BPSC">BPSC TRE 4.0 (PGT CS — 5-Option, −0.33 Neg)</option>
+            <option value="DSSSB">DSSSB (TGT / PGT CS — 4-Option, −0.25 Neg)</option>
+            <option value="KVS">KVS (PGT Computer Science — 4-Option CBT)</option>
+            <option value="NVS">NVS (PGT Computer Science — 4-Option, −0.25 Neg)</option>
+            <option value="EMRS">EMRS (PGT Computer Science — 4-Option, −0.25 Neg)</option>
+          </select>
+        </div>
+
+        <button class="btn btn-primary btn-full" style="padding:13px; margin-top:4px;" onclick="registerStudent()">
+          Start Preparing Free →
+        </button>
       </div>
     </div>
-  </div>
 
-  <!-- 2. LOCAL LOGIN FORM -->
-  <div id="screen-auth" class="screen">
-    <div style="text-align:center; margin:16px 0 20px;">
-      <img src="logo.png" alt="Logo" onerror="this.style.display='none';" style="width:68px; height:68px; border-radius:18px; object-fit:cover; margin-bottom:10px; box-shadow:0 6px 16px rgba(200,29,130,0.18);" />
-      <h2 style="font-size:1.35rem; font-weight:800;">Teacher Exam Pathshala</h2>
-      <p style="font-size:0.8rem; color:var(--muted); margin-top:4px;">Enter your details to start learning</p>
+    <div style="text-align:center; font-size:0.73rem; color:var(--muted); margin-top:10px;">
+      ✓ 800 Free PYQs (BPSC, DSSSB, KVS, NVS) &nbsp;•&nbsp; ✓ 1 Free 100-Q Mega Mock
+    </div>
+  </section>
+
+  <!-- ================= MAIN TOPBAR (SHOWN AFTER LOGIN) ================= -->
+  <header id="app-topbar" class="topbar" style="display:none;">
+    <div>
+      <div class="brand-title">Teacher Exam Pathshala</div>
+      <div id="topbar-greeting" class="brand-sub">Welcome, Aspirant</div>
+    </div>
+    <div style="display:flex; align-items:center; gap:6px;">
+      <button id="topbar-exam-pill" class="exam-pill" onclick="switchTab('profile')" title="Change Target Exam">🎯 BPSC</button>
+      <button id="topbar-pro-btn" class="tag-pro" style="cursor:pointer;" onclick="openProModal()">👑 PRO</button>
+    </div>
+  </header>
+
+  <!-- ================= HOME SCREEN ================= -->
+  <section id="screen-home" class="screen">
+    <div class="hero-banner">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+        <span id="home-exam-badge" style="background:rgba(255,255,255,0.18); padding:3px 9px; border-radius:99px; font-size:0.68rem; font-weight:800;">BPSC TRE LATEST PATTERN</span>
+        <span id="home-pro-status" style="font-size:0.7rem; font-weight:800; color:#fde68a;">FREE PLAN</span>
+      </div>
+      <h2 id="home-welcome">Ready to crack your exam?</h2>
+      <p id="home-pattern-desc">Practice in authentic exam format with live timers, exact negative marking, and detailed solutions.</p>
+      <div style="display:flex; gap:8px; margin-top:12px;">
+        <button class="btn" style="background:#fff; color:var(--accent); flex:1; padding:9px;" onclick="launchMegaMock(1)">🚀 Start Free Mock #1</button>
+        <button class="btn" style="background:rgba(255,255,255,0.18); color:#fff; flex:1; padding:9px;" onclick="switchTab('pyq')">📚 800 Free PYQs</button>
+      </div>
+    </div>
+
+    <!-- 2000 PYQ MEGA MOCK SERIES (20 x 100 Qs) -->
+    <div class="section-head">
+      <div class="section-title">🔥 2,000 PYQ Mega Series (20 Mocks)</div>
+      <span class="section-link" onclick="switchTab('mock')">View All 20 →</span>
+    </div>
+    <div style="font-size:0.73rem; color:var(--muted); margin:-4px 2px 8px;">
+      100 Questions each (Mixed General Paper + CS) tailored to <strong id="home-series-exam">your exam</strong> • Mock #1 Free
+    </div>
+    <div id="home-mega-mocks-row" class="mock-scroll"></div>
+
+    <!-- QUICK HUB GRID -->
+    <div class="section-head">
+      <div class="section-title">⚡ Quick Study Tools</div>
+    </div>
+    <div class="grid-2">
+      <div class="card-white" style="margin-bottom:0; cursor:pointer;" onclick="openDynamicMockSetup('home')">
+        <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+          <span style="font-size:1.25rem;">🎯</span>
+          <span class="tag-free">80 Qs Trial</span>
+        </div>
+        <div style="font-size:0.84rem; font-weight:800;">2000 CS Pool Builder</div>
+        <div style="font-size:0.71rem; color:var(--muted); margin-top:2px;">Unseen tracker & custom neg mark</div>
+      </div>
+
+      <div class="card-white" style="margin-bottom:0; cursor:pointer;" onclick="switchTab('pyq')">
+        <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+          <span style="font-size:1.25rem;">🏛️</span>
+          <span class="tag-free">ALL 4 FREE</span>
+        </div>
+        <div style="font-size:0.84rem; font-weight:800;">800 PYQ Vault</div>
+        <div style="font-size:0.71rem; color:var(--muted); margin-top:2px;">BPSC, DSSSB, KVS & NVS + Quiz</div>
+      </div>
+
+      <div class="card-white" style="margin-bottom:0; cursor:pointer;" onclick="switchTab('notes')">
+        <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+          <span style="font-size:1.25rem;">📄</span>
+          <span class="tag-exam">PDF + 2-Min</span>
+        </div>
+        <div style="font-size:0.84rem; font-weight:800;">Detailed PYQ Notes</div>
+        <div style="font-size:0.71rem; color:var(--muted); margin-top:2px;">Quick notes + downloadable PDFs</div>
+      </div>
+
+      <div class="card-white" style="margin-bottom:0; cursor:pointer;" onclick="openChatDrawer()">
+        <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+          <span style="font-size:1.25rem;">💬</span>
+          <span class="tag-free">LIVE HELP</span>
+        </div>
+        <div style="font-size:0.84rem; font-weight:800;">Student Query Chat</div>
+        <div style="font-size:0.71rem; color:var(--muted); margin-top:2px;">Ask exam, syllabus & CS doubts</div>
+      </div>
+    </div>
+
+    <!-- DETAILED PYQ NOTES PDF PREVIEW -->
+    <div class="section-head">
+      <div class="section-title">📥 Detailed PYQ & Subject PDFs</div>
+      <span class="section-link" onclick="switchTab('notes')">All Notes →</span>
+    </div>
+    <div id="home-pdf-list"></div>
+
+    <!-- AFFILIATE RECOMMENDED BOOKS -->
+    <div class="section-head">
+      <div class="section-title">📖 Recommended Books for PGT CS</div>
+      <span style="font-size:0.68rem; color:var(--muted); font-weight:700;">Best Picks</span>
+    </div>
+    <div id="affiliate-books-grid" class="grid-2"></div>
+
+    <!-- COMMUNITY & SOCIAL HUB LINK -->
+    <div class="card-white" style="margin-top:14px; background:linear-gradient(135deg,#f8fafc,#eef2ff); border:1.5px solid #c7d2fe;">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+        <div>
+          <div style="font-size:0.86rem; font-weight:900; color:var(--accent);">📢 Join Our Aspirant Community</div>
+          <div style="font-size:0.73rem; color:var(--muted); margin-top:2px;">WhatsApp, Telegram, YouTube, Instagram & Facebook study updates</div>
+        </div>
+        <a href="community.html" class="btn btn-primary" style="padding:8px 12px; font-size:0.75rem; white-space:nowrap;">Open Hub →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= NOTES & DETAILED PDFs SCREEN ================= -->
+  <section id="screen-notes" class="screen">
+    <div class="section-head" style="margin-top:2px;">
+      <div class="section-title">📥 Detailed PYQ Notes (PDF Downloads)</div>
+      <span class="tag-exam">GitHub PDFs</span>
+    </div>
+    <p style="font-size:0.74rem; color:var(--muted); margin-bottom:10px;">
+      High-yield topic-wise PYQ explanations and last-minute cheat sheets. Sample PDF is free; full bundle unlocks with Pro.
+    </p>
+    <div id="full-pdf-list"></div>
+
+    <div class="section-head">
+      <div class="section-title">⚡ 2-Minute Quick Revision Notes</div>
+      <span class="tag-free">FREE</span>
+    </div>
+    <div id="inapp-notes-list"></div>
+  </section>
+
+  <!-- ================= PYQ VAULT SCREEN (ALL 4 EXAMS FREE) ================= -->
+  <section id="screen-pyq" class="screen">
+    <div class="card-white" style="background:var(--mint); border-color:#a7f3d0; padding:12px 14px;">
+      <div style="font-size:0.82rem; font-weight:900; color:var(--success);">🎉 All 4 PYQ Vaults Are 100% Free!</div>
+      <div style="font-size:0.73rem; color:#065f46; margin-top:2px;">Study section-wise with explanations or tap <strong>⏱️ Timed Quiz</strong> inside any exam.</div>
+    </div>
+
+    <div id="pyq-vault-cards"></div>
+  </section>
+
+  <!-- ================= MOCK TESTS SCREEN ================= -->
+  <section id="screen-mock" class="screen">
+    <!-- Custom 2000 CS & IT Pool Generator (Option A: 80 Qs Free Trial -> Pro) -->
+    <div class="card-white" style="border:1.5px solid var(--accent); cursor:pointer;" onclick="openDynamicMockSetup('mock')">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+        <span style="font-size:0.72rem; font-weight:900; color:var(--accent);">⚡ SMART 2,000 CS & IT POOL GENERATOR</span>
+        <span id="mock-pool-badge" class="tag-free">1ST 80 Qs FREE</span>
+      </div>
+      <div style="font-size:0.95rem; font-weight:900; margin-bottom:4px;">Custom CS & IT Mock Builder</div>
+      <div style="font-size:0.75rem; color:var(--muted);">Unseen-question tracking • Adapts to your registered exam pattern automatically</div>
+    </div>
+
+    <!-- 20 Full-Length 100-Q Mega Mock Series -->
+    <div class="section-head">
+      <div class="section-title">🏆 20 Mega Mock Tests (100 Qs Each)</div>
+      <span id="mock-screen-exam-tag" class="tag-exam">BPSC Pattern</span>
+    </div>
+    <p style="font-size:0.74rem; color:var(--muted); margin-bottom:10px;">
+      Each test contains <strong>100 mixed questions</strong> (General Paper + Computer Science) formatted for your selected exam. <strong>Mock #1 is Free</strong>; Mocks #2–20 unlock with Pro.
+    </p>
+    <div id="full-mega-mocks-grid" class="grid-2"></div>
+  </section>
+
+  <!-- ================= PROFILE SCREEN ================= -->
+  <section id="screen-profile" class="screen">
+    <div class="card-white">
+      <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
+        <div style="width:52px; height:52px; border-radius:16px; background:var(--accent-soft); color:var(--accent); display:flex; align-items:center; justify-content:center; font-size:1.5rem; font-weight:900;" id="prof-avatar">A</div>
+        <div style="flex:1;">
+          <div style="font-size:1rem; font-weight:900;" id="prof-name">Aspirant</div>
+          <div style="font-size:0.75rem; color:var(--muted);" id="prof-contact">-</div>
+        </div>
+        <span id="prof-plan-badge" class="tag-free">FREE</span>
+      </div>
+
+      <div style="border-top:1px solid var(--border); padding-top:12px;">
+        <label class="form-label">🎯 Target Exam Pattern (Auto-Updates All Mocks)</label>
+        <select id="prof-exam-select" class="select-field" onchange="changeTargetExam(this.value)">
+          <option value="BPSC">BPSC TRE 4.0 (5-Option A–E, −0.33 Neg)</option>
+          <option value="DSSSB">DSSSB TGT/PGT CS (4-Option A–D, −0.25 Neg)</option>
+          <option value="KVS">KVS PGT CS (4-Option A–D, 0 Neg)</option>
+          <option value="NVS">NVS PGT CS (4-Option A–D, −0.25 Neg)</option>
+          <option value="EMRS">EMRS PGT CS (4-Option A–D, −0.25 Neg)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="card-white" id="prof-pro-card" style="background:linear-gradient(135deg,#f5f3ff,#eef2ff); border-color:#c4b5fd;">
+      <div style="font-size:0.88rem; font-weight:900; color:var(--pro); margin-bottom:4px;">👑 Upgrade to Pathshala PRO</div>
+      <p style="font-size:0.75rem; color:#4c1d95; margin-bottom:10px;">Unlock all 20 Mega Mock Tests (2,000 PYQs), Unlimited Custom CS Pool Mocks, and Detailed Handwritten/PYQ PDFs.</p>
+      <button class="btn btn-pro btn-full" onclick="openProModal()">Unlock Pro via UPI / Code →</button>
     </div>
 
     <div class="card-white">
-      <div id="auth-error" class="error-msg"></div>
-      <div class="form-group"><label>Full Name</label><input type="text" id="setup-name" class="form-input" placeholder="Enter your full name" /></div>
-      <div class="form-group"><label>Mobile Number (+91)</label><input type="tel" id="setup-phone" class="form-input" maxlength="10" placeholder="10-digit mobile number" /></div>
-      <div class="form-group"><label>Email ID</label><input type="email" id="setup-email" class="form-input" placeholder="yourname@gmail.com" /></div>
-      <div class="form-group">
-        <label>Primary Target Exam</label>
-        <select id="setup-exam" class="form-input">
-          <option value="BPSC TRE">BPSC TRE (PGT CS)</option>
-          <option value="DSSSB">DSSSB (TGT / PGT CS)</option>
-          <option value="KVS">KVS (PGT CS)</option>
-          <option value="NVS">NVS (PGT CS)</option>
-        </select>
+      <div style="font-size:0.84rem; font-weight:900; margin-bottom:10px;">Connect & Support</div>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <a href="community.html" class="btn btn-outline btn-full">📢 Social Media, YouTube & Telegram Hub</a>
+        <button class="btn btn-mint btn-full" onclick="openChatDrawer()">💬 Ask a Doubt (Student Query Chat)</button>
+        <button class="btn btn-outline btn-full" style="color:var(--danger); border-color:#fecaca;" onclick="logoutStudent()">Log Out / Switch Account</button>
       </div>
-      <div class="form-group">
-        <label>State / Location</label>
-        <select id="setup-state" class="form-input">
-          <option value="Bihar">Bihar</option>
-          <option value="Delhi NCR">Delhi NCR</option>
-          <option value="Uttar Pradesh">Uttar Pradesh</option>
-          <option value="Jharkhand">Jharkhand</option>
-          <option value="Rajasthan">Rajasthan</option>
-          <option value="Haryana">Haryana</option>
-          <option value="Other">Other State</option>
-        </select>
+    </div>
+  </section>
+
+  <!-- ================= REUSABLE READER / TEST RUNNER SCREEN ================= -->
+  <section id="screen-note-reader" class="screen">
+    <div class="reader-header">
+      <button id="reader-back-btn" class="reader-back">←</button>
+      <div style="flex:1; min-width:0;">
+        <div id="reader-title" style="font-size:0.9rem; font-weight:900; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Viewer</div>
       </div>
-      <button class="btn btn-primary" style="width:100%; margin-top:6px;" onclick="saveLocalProfile()">Start Learning →</button>
-    </div>
-  </div>
-
-  <!-- 3. HOME PAGE -->
-  <div id="screen-home" class="screen">
-    <div class="top-bar" style="align-items:flex-start;">
-      <div>
-        <div id="home-greeting" style="font-size:1.25rem; font-weight:800;">Hi, Student</div>
-        <div class="exam-switch-row">
-          <button class="pill-solid" id="home-exam-btn" onclick="cycleMyExam()">My Exam: BPSC TRE ▾</button>
-          <button class="pill-outline" onclick="switchTab('allexams')">All Exams & Free Courses ↗</button>
-        </div>
-      </div>
-      <button class="icon-circle" onclick="switchTab('alerts')" title="Exam Alerts">🔔<span class="notif-dot"></span></button>
-    </div>
-
-    <div class="stats-card">
-      <div><strong id="stat-tests">0</strong><span>Tests Taken</span></div>
-      <div><strong id="stat-acc">0%</strong><span>Avg. Accuracy</span></div>
-      <div><strong id="stat-weak" style="color:var(--accent);">0</strong><span>Weak Topics</span></div>
-    </div>
-
-    <div class="section-head" style="margin-top:6px;"><h2>Today's Focus</h2></div>
-    <div class="featured-card">
-      <div>
-        <div class="live-dot">Ready to Attempt</div>
-        <div class="featured-title" id="focus-title">BPSC TRE CS Mock #1</div>
-        <div class="featured-sub">10+ Qs (Easy to Hard) • Timed • Analysis</div>
-        <div class="progress-track"><div class="progress-fill"></div></div>
-        <div class="play-row" onclick="startSmartQuiz('CS_MIXED', 'Computer Science Mock #1', false)">
-          <button class="play-btn">▶</button>
-          <span style="font-size:0.84rem; font-weight:800;">Start Test</span>
-        </div>
-      </div>
-      <div class="featured-art">💻</div>
-    </div>
-
-    <div class="section-head"><h2>Preparation Pillars</h2></div>
-    <div class="grid-2">
-      <div class="pillar-card" style="background:#fdf2f8;" onclick="switchTab('tests')"><div class="pillar-icon" style="background:#f7dce9;">⏱️</div><div><h4>Mock Tests</h4><p>Timed Practice Sets</p></div></div>
-      <div class="pillar-card" style="background:#eff4ff;" onclick="switchTab('notes')"><div class="pillar-icon" style="background:#dce7ff;">📘</div><div><h4>Study Notes</h4><p>CS Revision Guides</p></div></div>
-      <div class="pillar-card" style="background:#eefaf3;" onclick="switchTab('pyq')"><div class="pillar-icon" style="background:#d5f2e1;">📂</div><div><h4>PYQ Vault</h4><p>Past Exam Papers</p></div></div>
-      <div class="pillar-card" style="background:#fff5eb;" onclick="switchTab('profile')"><div class="pillar-icon" style="background:#fde3c8;">🎯</div><div><h4>Weak Areas</h4><p>Score & Analysis</p></div></div>
-    </div>
-
-    <div class="section-head"><h2>CS Subjects</h2><span class="see-all" onclick="switchTab('notes')">See All ›</span></div>
-    <div class="chips-row">
-      <div class="subj-chip" onclick="openNoteReader('python','home','CS')">Python 🐍</div>
-      <div class="subj-chip" onclick="openNoteReader('dbms','home','CS')">DBMS 🗄️</div>
-      <div class="subj-chip" onclick="openNoteReader('os','home','CS')">OS ⚙️</div>
-      <div class="subj-chip" onclick="openNoteReader('digital','home','CS')">Digital Logic 🔌</div>
-      <div class="subj-chip" onclick="openNoteReader('networks','home','CS')">Networks 🌐</div>
-      <div class="subj-chip" onclick="openNoteReader('dsa','home','CS')">DSA 🌳</div>
-    </div>
-
-    <div class="section-head"><h2>General Paper & Common</h2></div>
-    <div class="grid-2">
-      <div class="pillar-card" style="background:var(--lemon);" onclick="switchTab('gkgs')"><div class="pillar-icon" style="background:#faecc0;">🌍</div><div><h4>GK / GS</h4><p>History, Geo, Polity</p></div></div>
-      <div class="pillar-card" style="background:var(--lavender);" onclick="switchTab('pedagogy')"><div class="pillar-icon" style="background:#e2d2ee;">🎓</div><div><h4>Teaching Aptitude</h4><p>Pedagogy & NEP</p></div></div>
-      <div class="pillar-card" style="background:var(--mint);" onclick="switchTab('language')"><div class="pillar-icon" style="background:#ccecd9;">🗣️</div><div><h4>Language</h4><p>Hindi & English</p></div></div>
-      <div class="pillar-card" style="background:var(--peach);" onclick="switchTab('ca')"><div class="pillar-icon" style="background:#fbdcc6;">📰</div><div><h4>Current Affairs</h4><p>Daily & Monthly</p></div></div>
-    </div>
-    <div class="lesson-card" style="margin-top:10px;" onclick="switchTab('mathreas')">
-      <div class="pillar-icon" style="background:var(--sky);">🧮</div>
-      <div class="lesson-info"><div class="lesson-title">Maths & Reasoning Hub</div><div class="lesson-meta">Bilingual (EN/हिं) • 10+ Qs • Formula Notes</div></div>
-      <span class="tag-free">OPEN</span>
-    </div>
-
-    <div class="pro-banner" id="home-pro-banner">
-      <div><h4>Pro Batch Access 👑</h4><p>Detailed PDFs, Full-Length Mocks & PYQs</p></div>
-      <button class="pro-btn-white" onclick="openModal()">View Info</button>
-    </div>
-  </div>
-
-  <!-- 4. ALL EXAMS HUB -->
-  <div id="screen-allexams" class="screen">
-    <div class="top-bar"><button class="icon-circle" onclick="switchTab('home')">‹</button><div style="font-weight:800; font-size:1rem;">All Exams & Free Courses</div><div style="width:42px;"></div></div>
-    <div class="section-head" style="margin-top:0;"><h2>Select Target Exam</h2></div>
-    <div class="grid-2">
-      <div class="grid-tile" onclick="selectExamFromHub('BPSC TRE')"><div class="tile-top"><div class="tile-icon" style="background:var(--lavender);">🏛️</div><span class="tag-free">Free + Pro</span></div><h3>BPSC TRE</h3><p>Bihar PGT CS</p></div>
-      <div class="grid-tile" onclick="selectExamFromHub('DSSSB')"><div class="tile-top"><div class="tile-icon" style="background:var(--sky);">🏫</div><span class="tag-free">Free + Pro</span></div><h3>DSSSB</h3><p>Delhi TGT & PGT CS</p></div>
-      <div class="grid-tile" onclick="selectExamFromHub('KVS')"><div class="tile-top"><div class="tile-icon" style="background:var(--mint);">📚</div><span class="tag-free">Free + Pro</span></div><h3>KVS</h3><p>Kendriya Vidyalaya</p></div>
-      <div class="grid-tile" onclick="selectExamFromHub('NVS')"><div class="tile-top"><div class="tile-icon" style="background:var(--peach);">🎓</div><span class="tag-free">Free + Pro</span></div><h3>NVS</h3><p>Navodaya Vidyalaya</p></div>
-    </div>
-    <div style="border:1.5px dashed #cbd5e1; border-radius:16px; padding:12px; text-align:center; font-size:0.75rem; font-weight:700; color:var(--muted); margin:14px 0;">+ More State CS Exams Coming Soon (EMRS, RPSC, HTET)</div>
-    <div class="section-head"><h2>Free Courses & Starter Packs</h2></div>
-    <div class="lesson-card" onclick="switchTab('notes')"><div class="pillar-icon" style="background:var(--mint);">🐍</div><div class="lesson-info"><div class="lesson-title">NCERT Class 11-12 Python & SQL</div><div class="lesson-meta">Common for All CS Exams</div></div><span class="tag-free">FREE</span></div>
-    <div class="lesson-card" onclick="switchTab('pyq')"><div class="pillar-icon" style="background:var(--lavender);">📄</div><div class="lesson-info"><div class="lesson-title">CS PYQ Starter Pack</div><div class="lesson-meta">BPSC, DSSSB, KVS, NVS</div></div><span class="tag-free">FREE</span></div>
-  </div>
-
-  <!-- 5. GK / GS HUB -->
-  <div id="screen-gkgs" class="screen">
-    <div class="top-bar"><button class="icon-circle" onclick="switchTab('home')">‹</button><div style="font-weight:800; font-size:1rem;">GK / GS Hub</div><div class="lang-toggle" onclick="toggleLang()"><span class="l-en active">EN</span><span class="l-hi">हिं</span></div></div>
-    <div class="seg-toggle">
-      <button class="seg-btn active" id="gk-tab-mcq" onclick="setHubMode('gk','mcq')">Practice MCQs</button>
-      <button class="seg-btn" id="gk-tab-notes" onclick="setHubMode('gk','notes')">Study Notes</button>
-    </div>
-    <div class="grid-2" id="gkgs-grid"></div>
-  </div>
-
-  <!-- 6. TEACHING METHODOLOGY HUB -->
-  <div id="screen-pedagogy" class="screen">
-    <div class="top-bar"><button class="icon-circle" onclick="switchTab('home')">‹</button><div style="font-weight:800; font-size:1rem;">Teaching Methodology</div><div style="width:42px;"></div></div>
-    <div class="seg-toggle">
-      <button class="seg-btn active" id="ped-tab-mcq" onclick="setHubMode('ped','mcq')">Practice MCQs</button>
-      <button class="seg-btn" id="ped-tab-notes" onclick="setHubMode('ped','notes')">Study Notes</button>
-    </div>
-    <div class="grid-2" id="pedagogy-grid"></div>
-  </div>
-
-  <!-- 7. LANGUAGE PREP HUB -->
-  <div id="screen-language" class="screen">
-    <div class="top-bar"><button class="icon-circle" onclick="switchTab('home')">‹</button><div style="font-weight:800; font-size:1rem;">Language Prep</div><div style="width:42px;"></div></div>
-    <div class="seg-toggle">
-      <button class="seg-btn active" id="lang-tab-en" onclick="renderLanguageGrid('en')">English</button>
-      <button class="seg-btn" id="lang-tab-hi" onclick="renderLanguageGrid('hi')">Hindi (हिंदी)</button>
-    </div>
-    <div class="grid-2" id="language-grid"></div>
-    <div class="lesson-card" style="margin-top:12px;" id="lang-notes-card" onclick="openNoteReader('english_notes','language','ENG')">
-      <div class="pillar-icon" style="background:var(--accent-soft);">📘</div>
-      <div class="lesson-info"><div class="lesson-title" id="lang-notes-title">English Grammar Revision Notes</div><div class="lesson-meta">In-App Long Reader • Rules & One-Liners</div></div>
-      <span class="tag-free">READ</span>
-    </div>
-  </div>
-
-  <!-- 8. CURRENT AFFAIRS HUB -->
-  <div id="screen-ca" class="screen">
-    <div class="top-bar"><button class="icon-circle" onclick="switchTab('home')">‹</button><div style="font-weight:800; font-size:1rem;">Current Affairs</div><div class="lang-toggle" onclick="toggleLang()"><span class="l-en active">EN</span><span class="l-hi">हिं</span></div></div>
-    <div class="lesson-card" style="border:1.5px solid #e6a8cd;" onclick="startSmartQuiz('CA', 'Daily 10-Q CA Quiz', true)">
-      <div class="pillar-icon" style="background:var(--accent-soft);">📅</div>
-      <div class="lesson-info"><div class="lesson-title">Daily CA Quick Quiz</div><div class="lesson-meta">Dec 2026 • Bilingual • Instant Solutions</div></div>
-      <button class="pill-solid">Start ›</button>
-    </div>
-    <div class="section-head"><h2>Browse by Category</h2></div>
-    <div class="grid-2">
-      <div class="grid-tile" onclick="startSmartQuiz('CA', 'National & India CA', true)"><div class="tile-top"><div class="tile-icon" style="background:var(--lavender);">🏛️</div></div><h3>National & India</h3><p>Schemes & Polity</p></div>
-      <div class="grid-tile" onclick="startSmartQuiz('CA', 'Education & Tech CA', true)"><div class="tile-top"><div class="tile-icon" style="background:var(--mint);">💻</div></div><h3>Education & Tech</h3><p>NEP & AI News</p></div>
-      <div class="grid-tile" onclick="startSmartQuiz('CA', 'State Special CA', true)"><div class="tile-top"><div class="tile-icon" style="background:var(--lemon);">📍</div></div><h3>State Special</h3><p>Bihar & Delhi GK</p></div>
-      <div class="grid-tile" onclick="startSmartQuiz('CA', 'Awards & Sports CA', true)"><div class="tile-top"><div class="tile-icon" style="background:var(--peach);">🏆</div></div><h3>Awards & Sports</h3><p>Books & Honours</p></div>
-    </div>
-  </div>
-
-  <!-- 9. MATHS & REASONING HUB -->
-  <div id="screen-mathreas" class="screen">
-    <div class="top-bar"><button class="icon-circle" onclick="switchTab('home')">‹</button><div style="font-weight:800; font-size:1rem;">Maths & Reasoning</div><div class="lang-toggle" onclick="toggleLang()"><span class="l-en active">EN</span><span class="l-hi">हिं</span></div></div>
-    <div class="seg-toggle">
-      <button class="seg-btn active" id="mr-tab-maths" onclick="renderMathReasGrid('maths')">Maths</button>
-      <button class="seg-btn" id="mr-tab-reas" onclick="renderMathReasGrid('reas')">Reasoning</button>
-    </div>
-    <div class="grid-2" id="mathreas-grid"></div>
-    <div class="lesson-card" style="margin-top:12px;" id="mr-notes-card" onclick="openNoteReader('maths_notes','mathreas','MATHS')">
-      <div class="pillar-icon" style="background:var(--accent-soft);">📘</div>
-      <div class="lesson-info"><div class="lesson-title" id="mr-notes-title">Maths Formula & Short Tricks Notes</div><div class="lesson-meta">In-App Long Reader • Quick Formulas</div></div>
-      <span class="tag-free">READ</span>
-    </div>
-  </div>
-
-  <!-- 10. STUDY NOTES & PDFs SCREEN -->
-  <div id="screen-notes" class="screen">
-    <div class="top-bar"><button class="icon-circle" onclick="switchTab('home')">‹</button><div style="font-weight:800; font-size:1rem;">Study Notes & PDFs</div><div style="width:42px;"></div></div>
-    <div class="seg-toggle">
-      <button class="seg-btn active" id="notes-tab-free" onclick="renderNotesGrid('free')">Free Revision</button>
-      <button class="seg-btn" id="notes-tab-pro" onclick="renderNotesGrid('pro')">Detailed PDFs 👑</button>
-    </div>
-    <div class="grid-2" id="notes-grid"></div>
-  </div>
-
-  <!-- 10B. UNIVERSAL IN-APP STUDY NOTES READER -->
-  <div id="screen-note-reader" class="screen">
-    <div class="top-bar">
-      <button class="icon-circle" id="reader-back-btn" onclick="switchTab('notes')">‹</button>
-      <div id="reader-title" style="font-weight:800; font-size:1rem; flex:1; text-align:center;">Study Notes</div>
-      <div style="width:42px;"></div>
+      <button id="reader-quiz-btn" style="display:none;"></button>
     </div>
     <div id="reader-content"></div>
-    <button class="btn btn-primary" style="width:100%; margin-top:8px;" id="reader-quiz-btn">Take Quick Quiz on This Subject →</button>
-  </div>
+  </section>
 
-  <!-- 11. MOCK TESTS SCREEN -->
-  <div id="screen-tests" class="screen">
-    <div class="top-bar"><button class="icon-circle" onclick="switchTab('home')">‹</button><div style="font-weight:800; font-size:1rem;">Mock Tests</div><div class="lang-toggle" onclick="toggleLang()"><span class="l-en active">EN</span><span class="l-hi">हिं</span></div></div>
-    <div class="seg-toggle">
-      <button class="seg-btn active" id="tests-tab-gen" onclick="renderTestsGrid('gen')">General Paper</button>
-      <button class="seg-btn" id="tests-tab-cs" onclick="renderTestsGrid('cs')">Computer Science</button>
-    </div>
-    <div class="info-strip">ℹ️ Free Mode: 10+ Qs (Easy → Moderate → Hard) • Timed</div>
-    <div class="grid-2" id="tests-grid"></div>
-    <div class="lesson-card" style="margin-top:12px; border:1.5px solid #e6a8cd;" onclick="openProOrStartFull()">
-      <div class="pillar-icon" style="background:var(--accent-soft);">🏅</div>
-      <div class="lesson-info"><div class="lesson-title">Full-Length Pro Mocks 👑</div><div class="lesson-meta">150 Qs • Scorecard & Weak Area Analysis</div></div>
-      <span class="tag-pro" id="full-mock-badge">PRO 🔒</span>
-    </div>
-  </div>
+  <!-- ================= FLOATING BOTTOM NAVIGATION ================= -->
+  <nav id="floating-nav" class="floating-nav">
+    <button class="nav-btn active" data-tab="home" onclick="switchTab('home')"><span class="ico">🏠</span><span>Home</span></button>
+    <button class="nav-btn" data-tab="notes" onclick="switchTab('notes')"><span class="ico">📄</span><span>Notes</span></button>
+    <button class="nav-btn" data-tab="pyq" onclick="switchTab('pyq')"><span class="ico">🏛️</span><span>PYQ Vault</span></button>
+    <button class="nav-btn" data-tab="mock" onclick="switchTab('mock')"><span class="ico">⏱️</span><span>Mocks</span></button>
+    <button class="nav-btn" data-tab="profile" onclick="switchTab('profile')"><span class="ico">👤</span><span>Profile</span></button>
+  </nav>
 
-  <!-- 12. PYQ VAULT & ALERTS -->
-  <div id="screen-pyq" class="screen">
-    <div class="top-bar"><button class="icon-circle" onclick="switchTab('home')">‹</button><div style="font-weight:800;">PYQ Vault</div><div style="width:42px;"></div></div>
-    <div id="pyq-list"></div>
-  </div>
+  <!-- ================= FLOATING CHAT BUTTON ================= -->
+  <button id="chat-fab" class="chat-fab" onclick="openChatDrawer()" title="Student Query Chat">💬</button>
 
-  <div id="screen-alerts" class="screen">
-    <div class="top-bar"><button class="icon-circle" onclick="switchTab('home')">‹</button><div style="font-weight:800;">Exam Alerts & Jobs</div><div style="width:42px;"></div></div>
-    <div id="alerts-list"></div>
-  </div>
-
-  <!-- 13. MY PROFILE SCREEN -->
-  <div id="screen-profile" class="screen">
-    <div class="top-bar"><button class="icon-circle" onclick="switchTab('home')">‹</button><div style="font-weight:800;">My Profile</div><div style="width:42px;"></div></div>
-    <div class="card-white" style="text-align:center;">
-      <div class="prof-photo-wrap">
-        <img id="prof-img" class="prof-photo" style="display:none;" alt="Profile" />
-        <div id="prof-initials" class="prof-photo">CS</div>
-        <label class="cam-badge" title="Upload Photo">📷<input type="file" accept="image/*" style="display:none;" onchange="handlePhotoUpload(event)" /></label>
+  <!-- ================= PRO UPGRADE MODAL (UPI + WHATSAPP + CODE) ================= -->
+  <div id="pro-modal" class="modal-backdrop" onclick="if(event.target===this) closeProModal()">
+    <div class="modal-sheet">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <div style="font-size:1.05rem; font-weight:900; color:var(--pro);">👑 Pathshala PRO Batch</div>
+        <button onclick="closeProModal()" style="background:#f1f5f9; border:none; width:30px; height:30px; border-radius:50%; font-weight:900; cursor:pointer;">✕</button>
       </div>
-      <h3 id="prof-name" style="font-size:1.15rem; font-weight:800;">Student Name</h3>
-      <div style="display:flex; justify-content:center; gap:8px; margin-top:8px;">
-        <span class="tag-free" id="prof-exam-badge">BPSC TRE</span>
-        <span class="tag-pro" id="prof-plan-badge">Free Member</span>
+
+      <div style="background:var(--pro-bg); border:1px solid #ddd6fe; border-radius:14px; padding:12px; margin-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <span style="font-size:0.78rem; font-weight:800; color:var(--pro);">ONE-TIME EXAM SEASON ACCESS</span>
+          <span id="pro-price-badge" style="font-size:1.15rem; font-weight:900; color:var(--pro);">₹99</span>
+        </div>
+        <ul style="font-size:0.75rem; color:#3b0764; padding-left:16px; line-height:1.6;">
+          <li>All <strong>20 Mega Mock Tests</strong> (2,000 Mixed PYQs in your exam pattern)</li>
+          <li>Unlimited <strong>2,000 CS & IT Custom Pool Mocks</strong> with Unseen Tracker</li>
+          <li>All <strong>Detailed PYQ & Handwritten Study PDFs</strong></li>
+        </ul>
+      </div>
+
+      <!-- Step 1: UPI QR Scanner & ID -->
+      <div class="card-white" style="padding:13px; text-align:center; margin-bottom:10px;">
+        <div style="font-size:0.76rem; font-weight:900; color:var(--text);">Step 1: Pay via UPI QR or UPI ID</div>
+        <div class="qr-box" id="pro-qr-container">
+          <img src="upi_qr.png" alt="UPI Scanner" onerror="this.style.display='none'; document.getElementById('qr-fallback').style.display='block';" />
+          <div id="qr-fallback" style="display:none; font-size:0.72rem; color:var(--muted);">
+            <div style="font-size:1.8rem; margin-bottom:4px;">📱</div>
+            <strong>Upload <code>upi_qr.png</code></strong><br/>to GitHub root to show your UPI QR Scanner here
+          </div>
+        </div>
+        <div style="font-size:0.78rem; font-weight:800; margin-bottom:8px;">
+          UPI ID: <span id="pro-upi-text" style="color:var(--accent);">yourupi@oksbi</span>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-outline" style="flex:1; font-size:0.75rem; padding:8px;" onclick="copyUpiId()">📋 Copy UPI ID</button>
+          <a id="pro-upi-deeplink" href="#" class="btn btn-primary" style="flex:1; font-size:0.75rem; padding:8px;">⚡ Pay via UPI App</a>
+        </div>
+      </div>
+
+      <!-- Step 2: Send Screenshot on WhatsApp -->
+      <div class="card-white" style="padding:13px; margin-bottom:10px;">
+        <div style="font-size:0.76rem; font-weight:900; margin-bottom:6px;">Step 2: Send Payment Screenshot on WhatsApp</div>
+        <p style="font-size:0.72rem; color:var(--muted); margin-bottom:9px;">Tap below to send your name, target exam, and screenshot to receive your instant Activation Code.</p>
+        <button class="btn btn-wa btn-full" onclick="sendPaymentOnWhatsApp()">💬 Send Screenshot on WhatsApp</button>
+      </div>
+
+      <!-- Step 3: Enter Pro Activation Code -->
+      <div class="card-white" style="padding:13px; margin-bottom:0;">
+        <div style="font-size:0.76rem; font-weight:900; margin-bottom:6px;">Step 3: Already Received Your Activation Code?</div>
+        <div style="display:flex; gap:8px;">
+          <input id="pro-code-input" class="input-field" type="text" placeholder="Enter Code (e.g., TEPPRO2026)" style="text-transform:uppercase;" />
+          <button class="btn btn-pro" onclick="activateProCode()" style="white-space:nowrap;">Unlock ✓</button>
+        </div>
+        <div id="pro-code-msg" style="font-size:0.72rem; font-weight:700; margin-top:6px;"></div>
       </div>
     </div>
-    <div class="card-white">
-      <div style="font-weight:800; font-size:0.92rem; margin-bottom:6px;">Basic Details</div>
-      <div class="detail-row"><span>📞</span><span id="prof-phone">Phone: —</span></div>
-      <div class="detail-row"><span>✉️</span><span id="prof-email">Email: —</span></div>
-      <div class="detail-row"><span>🎓</span><span id="prof-course">Course Opted: —</span></div>
-    </div>
-    <div class="card-white">
-      <div style="font-weight:800; font-size:0.92rem; margin-bottom:8px;">Attempted Mock Scores</div>
-      <div id="prof-scores-list" style="font-size:0.8rem; color:var(--muted);">No mock tests attempted yet.</div>
-    </div>
-    <button class="btn-danger-outline" onclick="handleLogout()">↪ Logout</button>
   </div>
 
-  <!-- 14. LIVE EXAM SCREEN -->
-  <div id="screen-exam" class="screen">
-    <div class="test-header">
-      <span id="exam-title-bar" style="font-weight:800; font-size:0.84rem; flex:1;">Mock Test</span>
-      <div class="lang-toggle" id="exam-lang-toggle" onclick="toggleLang()"><span class="l-en active">EN</span><span class="l-hi">हिं</span></div>
-      <span class="timer-pill" id="timer-display">10:00</span>
-    </div>
-    <div class="palette" id="question-palette"></div>
-    <div class="card-white">
-      <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
-        <span id="q-topic-badge" style="font-size:0.74rem; font-weight:800; color:var(--accent);"></span>
-        <span id="q-diff-badge" class="tag-free">EASY</span>
+  <!-- ================= STUDENT QUERY CHAT MODAL ================= -->
+  <div id="chat-modal" class="modal-backdrop" onclick="if(event.target===this) closeChatDrawer()">
+    <div class="modal-sheet" style="display:flex; flex-direction:column; height:76vh;">
+      <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:10px; border-bottom:1px solid var(--border);">
+        <div>
+          <div style="font-size:0.95rem; font-weight:900; color:var(--accent);">💬 Student Query Desk</div>
+          <div style="font-size:0.7rem; color:var(--muted);">Instant answers + Direct WhatsApp escalation</div>
+        </div>
+        <button onclick="closeChatDrawer()" style="background:#f1f5f9; border:none; width:30px; height:30px; border-radius:50%; font-weight:900; cursor:pointer;">✕</button>
       </div>
-      <div id="q-text" style="font-size:0.95rem; font-weight:700; line-height:1.45; margin-bottom:14px;"></div>
-      <div id="options-container"></div>
-    </div>
-    <div class="btn-row">
-      <button class="btn btn-soft" onclick="prevQuestion()">Previous</button>
-      <button class="btn btn-primary" onclick="nextQuestion()">Next</button>
-    </div>
-    <button class="btn" style="background:var(--danger); color:white; width:100%; margin-top:10px;" onclick="submitTest()">Submit Test</button>
-  </div>
 
-  <!-- 15. RESULT SCREEN -->
-  <div id="screen-result" class="screen">
-    <div class="score-banner">
-      <div style="font-size:0.8rem; opacity:0.9;">Final Scorecard</div>
-      <div class="score-num" id="res-score">0 / 0</div>
-      <div id="res-accuracy" style="font-size:0.82rem; font-weight:700;"></div>
+      <div class="chips-row" style="margin:10px 0 6px; flex-shrink:0;">
+        <div class="subj-chip" onclick="sendQuickQuery('BPSC TRE 4.0 exam pattern?')">BPSC Pattern</div>
+        <div class="subj-chip" onclick="sendQuickQuery('DSSSB / KVS negative marking?')">DSSSB / KVS Pattern</div>
+        <div class="subj-chip" onclick="sendQuickQuery('How to unlock Pro mocks & PDFs?')">Unlock Pro</div>
+        <div class="subj-chip" onclick="sendQuickQuery('Where are the 2000 PYQ Mocks?')">2000 PYQ Mocks</div>
+      </div>
+
+      <div id="chat-messages" style="flex:1; overflow-y:auto; display:flex; flex-direction:column; padding:6px 2px;"></div>
+
+      <div style="border-top:1px solid var(--border); padding-top:10px; display:flex; flex-direction:column; gap:8px;">
+        <div style="display:flex; gap:8px;">
+          <input id="chat-input" class="input-field" type="text" placeholder="Type your CS or exam query..." onkeydown="if(event.key==='Enter') handleStudentChatSubmit()" />
+          <button class="btn btn-primary" onclick="handleStudentChatSubmit()">Send</button>
+        </div>
+        <button class="btn btn-wa btn-full" style="padding:8px; font-size:0.75rem;" onclick="escalateChatToWhatsApp()">
+          📲 Ask Teacher Directly on WhatsApp
+        </button>
+      </div>
     </div>
-    <div class="stats-card">
-      <div><strong style="color:var(--success);" id="res-correct">0</strong><span>Correct</span></div>
-      <div><strong style="color:var(--danger);" id="res-wrong">0</strong><span>Wrong</span></div>
-      <div><strong style="color:var(--muted);" id="res-skip">0</strong><span>Skipped</span></div>
-    </div>
-    <div class="card-white">
-      <div style="font-weight:800; font-size:0.92rem; margin-bottom:4px;">Strong & Weak Area Analysis</div>
-      <div style="font-size:0.72rem; color:var(--muted); margin-bottom:8px;">Topics below 50% accuracy are flagged as Weak Areas.</div>
-      <div id="weak-area-list"></div>
-    </div>
-    <div class="card-white">
-      <div style="font-weight:800; font-size:0.92rem; margin-bottom:6px;">Detailed Solution Review</div>
-      <div id="solutions-list"></div>
-    </div>
-    <button class="btn btn-primary" style="width:100%;" onclick="switchTab('tests')">Back to Mock Tests</button>
   </div>
 
 </div>
 
-<!-- FLOATING BOTTOM NAV -->
-<nav class="floating-nav" id="floating-nav">
-  <button class="f-nav-btn active" id="nav-home" onclick="switchTab('home')"><span>🏠</span><span class="label">Home</span></button>
-  <button class="f-nav-btn" id="nav-notes" onclick="switchTab('notes')"><span>📘</span><span class="label">Notes</span></button>
-  <button class="f-nav-btn" id="nav-tests" onclick="switchTab('tests')"><span>📝</span><span class="label">Tests</span></button>
-  <button class="f-nav-btn" id="nav-profile" onclick="switchTab('profile')"><span>👤</span><span class="label">Profile</span></button>
-</nav>
-
-<!-- PRO MODAL -->
-<div class="modal-bg" id="pro-modal">
-  <div class="modal-card">
-    <div style="font-size:2.4rem; margin-bottom:8px;">👑</div>
-    <h3 style="font-size:1.1rem; font-weight:800; margin-bottom:8px;">Pro Batch Member Content</h3>
-    <p style="font-size:0.82rem; color:var(--muted); margin-bottom:18px; line-height:1.5;">
-      This module is part of the <strong>Teacher Exam Pathshala Pro Batch</strong> (Detailed PDFs, Full-Length Mocks & PYQs). Already enrolled? Sign in with your registered account to sync access.
-    </p>
-    <button class="btn btn-primary" style="width:100%;" onclick="closeModal()">Got It</button>
-  </div>
-</div>
-
-<!-- PRE-LINKED SEPARATE CONTENT FILES (Add anytime without editing index.html) -->
+<!-- ================= EXTERNAL DATA FILES ================= -->
 <script src="notes.js"></script>
-<script src="gk_notes.js"></script>
-<script src="ped_notes.js"></script>
-<script src="lang_notes.js"></script>
-<script src="mr_notes.js"></script>
-<script src="questions.js"></script>
-  <script src="pyq_bpsc.js"></script>
+<script src="pyq_bpsc.js"></script>
 <script src="pyq_dsssb.js"></script>
 <script src="pyq_kvs.js"></script>
 <script src="pyq_nvs.js"></script>
 
+<!-- 2000 CS & IT Mock Pool Files (Safe if not uploaded yet) -->
+<script src="cs_pool_1.js"></script>
+<script src="cs_pool_2.js"></script>
+<script src="cs_pool_3.js"></script>
+<script src="cs_pool_4.js"></script>
 
 <script>
-  let currentUser = null;
-  let appLang = 'en';
-  const examCycle = ['BPSC TRE', 'DSSSB', 'KVS', 'NVS'];
-  let activeExam = 'BPSC TRE';
+  /* =====================================================================
+     1. MASTER CONFIGURATION — EDIT YOUR LINKS, NUMBERS, UPI & PDFs HERE
+     ===================================================================== */
+  const APP_CONFIG = {
+    whatsappNumber: "91XXXXXXXXXX",          // Replace with your 12-digit WhatsApp number (e.g., 919876543210)
+    upiId: "yourupi@oksbi",                  // Replace with your real UPI ID
+    upiPayeeName: "Teacher Exam Pathshala",
+    proPriceINR: 99,
+    proUnlockCodes: ["TEPPRO2026", "PATHSHALA99"], // Share any code after verifying payment on WhatsApp
+    freePoolTrialLimit: 80,                  // Option A: First 80 CS pool questions free, then Pro lock
 
-  // ================= STARTER QUESTION BANK (10+ Easy/Mod/Hard; auto-merges questions.js) =================
-  const questionBank = [
-    // CS (10 Questions: 4 Easy, 3 Moderate, 3 Hard)
-    { cat:'CS', sub:'OS', level:'easy', q_en:"Which is NOT a necessary condition for Deadlock?", opts_en:["Mutual Exclusion","Hold and Wait","Preemption","Circular Wait"], ans:2, exp:"Coffman's 4 conditions require NO Preemption." },
-    { cat:'CS', sub:'DBMS', level:'easy', q_en:"Which SQL command removes all rows without deleting table structure?", opts_en:["DROP","TRUNCATE","REMOVE","ALTER"], ans:1, exp:"TRUNCATE deletes all rows while keeping the schema." },
-    { cat:'CS', sub:'Python', level:'easy', q_en:"Which data type in Python is immutable?", opts_en:["List","Dictionary","Set","Tuple"], ans:3, exp:"Tuples cannot be modified after creation." },
-    { cat:'CS', sub:'Web & Cyber', level:'easy', q_en:"Which port number is used by HTTPS?", opts_en:["21","25","80","443"], ans:3, exp:"HTTP uses Port 80; HTTPS uses Port 443." },
-    { cat:'CS', sub:'Digital Logic', level:'moderate', q_en:"What is the 2's complement of binary 0101?", opts_en:["1010","1011","1101","1001"], ans:1, exp:"1's complement of 0101 is 1010; +1 gives 1011." },
-    { cat:'CS', sub:'DBMS', level:'moderate', q_en:"Which Normal Form eliminates transitive dependency?", opts_en:["1NF","2NF","3NF","BCNF"], ans:2, exp:"3NF eliminates transitive dependency of non-prime attributes." },
-    { cat:'CS', sub:'COA', level:'moderate', q_en:"Which register holds the address of the next instruction to be fetched?", opts_en:["IR","MAR","PC","AC"], ans:2, exp:"Program Counter (PC) stores the address of the next instruction." },
-    { cat:'CS', sub:'Networks', level:'hard', q_en:"Which OSI layer handles logical addressing and routing?", opts_en:["Data Link","Network","Transport","Session"], ans:1, exp:"Layer 3 (Network) handles IP addressing and routing." },
-    { cat:'CS', sub:'DSA', level:'hard', q_en:"Worst-case time complexity of Binary Search is:", opts_en:["O(1)","O(n)","O(log n)","O(n log n)"], ans:2, exp:"Binary search halves the array each step -> O(log n)." },
-    { cat:'CS', sub:'OS', level:'hard', q_en:"Belady's Anomaly occurs in which page replacement algorithm?", opts_en:["LRU","Optimal","FIFO","LFU"], ans:2, exp:"In FIFO, increasing memory frames can sometimes increase page faults." },
+    // Upload your PDF files into a folder named 'pdfs/' in your GitHub repo
+    detailedPdfs: [
+      { title: "BPSC TRE 4.0 CS Complete PYQ Notes", desc: "Python, DBMS, OS, Networks & COA summary", file: "pdfs/bpsc_cs_pyq_notes.pdf", free: true },
+      { title: "Python & SQL 5-Year Solved PYQ PDF", desc: "Output-based coding & MySQL queries", file: "pdfs/python_sql_pyq_notes.pdf", free: false },
+      { title: "Digital Electronics, COA & DSA Notes", desc: "K-Map, Flip-Flops, Trees & Complexity tables", file: "pdfs/digital_dsa_pyq_notes.pdf", free: false },
+      { title: "General Paper (INM, Bihar GK & Polity)", desc: "High-yield notes for BPSC, KVS, NVS & DSSSB", file: "pdfs/general_paper_notes.pdf", free: false },
+      { title: "Teaching Methodology & NEP 2020 Notes", desc: "Piaget, Vygotsky, Bloom, RTE & NCF 2023", file: "pdfs/teaching_methodology_notes.pdf", free: false }
+    ],
 
-    // General Paper (12 Questions across GK, Maths, Reas, Ped, Eng, Hin, CA)
-    { cat:'GK', sub:'Polity', level:'easy', q_en:"Which Article of the Indian Constitution abolishes Untouchability?", q_hi:"भारतीय संविधान का कौन सा अनुच्छेद अस्पृश्यता का उन्मूलन करता है?", opts_en:["Article 14","Article 17","Article 21","Article 32"], opts_hi:["अनुच्छेद 14","अनुच्छेद 17","अनुच्छेद 21","अनुच्छेद 32"], ans:1, exp:"Article 17 abolishes untouchability in any form." },
-    { cat:'GK', sub:'History', level:'moderate', q_en:"Who founded the 'Forward Bloc' in 1939?", q_hi:"1939 में 'फॉरवर्ड ब्लॉक' की स्थापना किसने की थी?", opts_en:["Mahatma Gandhi","Subhas Chandra Bose","Jawaharlal Nehru","Bhagat Singh"], opts_hi:["महात्मा गांधी","सुभाष चंद्र बोस","जवाहरलाल नेहरू","भगत सिंह"], ans:1, exp:"Netaji Subhas Chandra Bose founded the Forward Bloc in May 1939." },
-    { cat:'GK', sub:'History', level:'easy', q_en:"Where did Mahatma Gandhi launch his first Satyagraha in India (1917)?", q_hi:"महात्मा गांधी ने भारत में अपना पहला सत्याग्रह (1917) कहाँ शुरू किया?", opts_en:["Kheda","Champaran","Ahmedabad","Dandi"], opts_hi:["खेड़ा","चंपारण","अहमदाबाद","दांडी"], ans:1, exp:"Champaran Satyagraha (Bihar, 1917) was Gandhi's first Satyagraha in India." },
-    { cat:'GK', sub:'Physics', level:'hard', q_en:"What is the SI unit of Electric Resistance?", q_hi:"विद्युत प्रतिरोध का SI मात्रक क्या है?", opts_en:["Volt","Ampere","Ohm","Watt"], opts_hi:["वोल्ट","एम्पीयर","ओम","वाट"], ans:2, exp:"Resistance is measured in Ohms (Ω)." },
-    { cat:'MATHS', sub:'Percentage', level:'easy', q_en:"What is 25% of 400?", q_hi:"400 का 25% कितना होगा?", opts_en:["50","75","100","125"], opts_hi:["50","75","100","125"], ans:2, exp:"(25/100) × 400 = 100." },
-    { cat:'MATHS', sub:'Average', level:'moderate', q_en:"Find the average of the first 5 prime numbers:", q_hi:"प्रथम 5 अभाज्य संख्याओं का औसत ज्ञात करें:", opts_en:["5.2","5.6","5.8","6.0"], opts_hi:["5.2","5.6","5.8","6.0"], ans:1, exp:"(2+3+5+7+11)/5 = 28/5 = 5.6." },
-    { cat:'REAS', sub:'Number Series', level:'moderate', q_en:"Find the next number: 2, 6, 12, 20, 30, ?", q_hi:"अगली संख्या ज्ञात करें: 2, 6, 12, 20, 30, ?", opts_en:["40","42","44","46"], opts_hi:["40","42","44","46"], ans:1, exp:"Differences are +4, +6, +8, +10, so next is +12 → 42." },
-    { cat:'PED', sub:'NEP 2020', level:'easy', q_en:"NEP 2020 replaces the 10+2 structure with:", opts_en:["5+3+3+4","4+4+3+4","5+4+3+3","6+3+3+2"], ans:0, exp:"NEP 2020 introduced the 5+3+3+4 curricular structure." },
-    { cat:'PED', sub:'Learning Theories', level:'hard', q_en:"Who proposed the 'Zone of Proximal Development' (ZPD)?", opts_en:["Jean Piaget","Lev Vygotsky","B.F. Skinner","John Dewey"], ans:1, exp:"Lev Vygotsky introduced ZPD and Scaffolding in sociocultural theory." },
-    { cat:'ENG', sub:'Grammar', level:'easy', q_en:"Choose the correct synonym of 'Abundant':", opts_en:["Scarce","Plentiful","Rare","Empty"], ans:1, exp:"Abundant means existing in large quantities (Plentiful)." },
-    { cat:'HIN', sub:'Vyakaran', level:'easy', q_en:"'विद्यालय' शब्द का सही संधि-विच्छेद है:", opts_en:["विद्या + आलय","विद्य + आलय","विद्या + लय","विद + आलय"], ans:0, exp:"विद्या + आलय = विद्यालय (दीर्घ स्वर संधि)।" },
-    { cat:'CA', sub:'Education & Tech', level:'moderate', q_en:"Which portal is run by NCERT for digital school education?", q_hi:"स्कूली शिक्षा के लिए NCERT द्वारा कौन सा डिजिटल पोर्टल चलाया जाता है?", opts_en:["DIKSHA","UMANG","BHIM","GeM"], opts_hi:["दीक्षा (DIKSHA)","उमंग","भीम","जेम"], ans:0, exp:"DIKSHA is India's national digital infrastructure for school education." }
-  ];
-
-  // Auto-merge external questions.js if present
-  if (typeof extraQuestions !== 'undefined' && Array.isArray(extraQuestions)) {
-    questionBank.push(...extraQuestions);
-  }
-
-  // ================= SPLASH & LOCAL AUTH =================
-  window.onload = () => {
-    setTimeout(() => { const b = document.getElementById('splash-bar'); if (b) b.style.width = '100%'; }, 50);
-    const saved = localStorage.getItem('tep_user');
-    if (saved) {
-      currentUser = JSON.parse(saved);
-      activeExam = currentUser.exam || 'BPSC TRE';
-    }
-    setTimeout(() => {
-      if (currentUser) { loadUserIntoUI(); switchTab('home'); }
-      else { showScreen('screen-auth'); }
-    }, 4000);
+    // Replace '#' with your Amazon Associates & Flipkart Affiliate links once approved
+    affiliateBooks: [
+      { title: "NCERT Class 11 & 12 Computer Science (Python)", tag: "Must-Have Base", price: "₹280", amazon: "#amazon-link-1", flipkart: "#flipkart-link-1" },
+      { title: "YCT PGT Computer Science Solved PYQ Bank", tag: "BPSC / DSSSB / KVS", price: "₹450", amazon: "#amazon-link-2", flipkart: "#flipkart-link-2" },
+      { title: "Lucent General Knowledge + Bihar GK Pack", tag: "General Paper", price: "₹320", amazon: "#amazon-link-3", flipkart: "#flipkart-link-3" },
+      { title: "Teaching Aptitude & NEP 2020 Practice Book", tag: "KVS / NVS / DSSSB", price: "₹260", amazon: "#amazon-link-4", flipkart: "#flipkart-link-4" }
+    ]
   };
 
-  function saveLocalProfile() {
-    const name = document.getElementById('setup-name').value.trim();
-    const phone = document.getElementById('setup-phone').value.trim();
-    const email = document.getElementById('setup-email').value.trim();
-    const exam = document.getElementById('setup-exam').value;
-    const state = document.getElementById('setup-state').value;
-
-    if (!name) return showAuthError("Please enter your full name.");
-    if (!/^[6-9]\d{9}$/.test(phone)) return showAuthError("Enter a valid 10-digit Indian mobile number.");
-    if (!email || !email.includes('@')) return showAuthError("Please enter a valid email address.");
-
-    currentUser = { name, phone, email, exam, state, photoURL: '', isPremium: false };
-    localStorage.setItem('tep_user', JSON.stringify(currentUser));
-    activeExam = exam;
-    loadUserIntoUI();
-    switchTab('home');
-  }
-
-  function showAuthError(msg) { const el = document.getElementById('auth-error'); el.innerText = msg; el.style.display = 'block'; }
-
-  function handleLogout() {
-    localStorage.removeItem('tep_user');
-    currentUser = null;
-    document.getElementById('floating-nav').classList.remove('show');
-    showScreen('screen-auth');
-  }
-
-  // ================= PROFILE UI =================
-  function loadUserIntoUI() {
-    const first = currentUser.name.split(' ')[0];
-    document.getElementById('home-greeting').innerText = `Hi, ${first}${currentUser.isPremium ? ' 👑' : ''}`;
-    document.getElementById('home-exam-btn').innerText = `My Exam: ${activeExam} ▾`;
-    document.getElementById('focus-title').innerText = `${activeExam} CS Mock #1`;
-    document.getElementById('home-pro-banner').style.display = currentUser.isPremium ? 'none' : 'flex';
-    document.getElementById('full-mock-badge').innerText = currentUser.isPremium ? 'START' : 'PRO 🔒';
-
-    document.getElementById('prof-name').innerText = currentUser.name;
-    document.getElementById('prof-exam-badge').innerText = `${currentUser.exam} (CS)`;
-    document.getElementById('prof-plan-badge').innerText = currentUser.isPremium ? 'Pro Batch 👑' : 'Free Member';
-    document.getElementById('prof-phone').innerText = `Phone: +91 ${currentUser.phone}`;
-    document.getElementById('prof-email').innerText = `Email: ${currentUser.email}`;
-    document.getElementById('prof-course').innerText = `Course Opted: ${currentUser.exam} • ${currentUser.state}`;
-
-    const imgEl = document.getElementById('prof-img');
-    const initEl = document.getElementById('prof-initials');
-    if (currentUser.photoURL) {
-      imgEl.src = currentUser.photoURL; imgEl.style.display = 'block'; initEl.style.display = 'none';
-    } else {
-      initEl.innerText = currentUser.name.split(' ').map(w => w[0]).join('').substring(0,2).toUpperCase();
-      imgEl.style.display = 'none'; initEl.style.display = 'flex';
+  /* =====================================================================
+     2. EXAM PATTERN PROFILES (AUTO-ADAPTS MOCKS TO REGISTERED EXAM)
+     ===================================================================== */
+  const EXAM_PROFILES = {
+    BPSC: {
+      code: "BPSC",
+      label: "BPSC TRE 4.0",
+      fullTitle: "BPSC TRE 4.0 (PGT CS)",
+      optionsCount: 5,
+      negMark: 0.33,
+      genShare: 35,
+      csShare: 65,
+      pyqKey: "bpsc",
+      patternSummary: "5 Options (A–E) • +1 Correct • −0.33 Wrong • Option E Skip = 0 Penalty"
+    },
+    DSSSB: {
+      code: "DSSSB",
+      label: "DSSSB CS",
+      fullTitle: "DSSSB TGT / PGT CS",
+      optionsCount: 4,
+      negMark: 0.25,
+      genShare: 40,
+      csShare: 60,
+      pyqKey: "dsssb",
+      patternSummary: "4 Options (A–D) • +1 Correct • −0.25 Wrong • CBT Section Pattern"
+    },
+    KVS: {
+      code: "KVS",
+      label: "KVS PGT CS",
+      fullTitle: "KVS PGT Computer Science",
+      optionsCount: 4,
+      negMark: 0,
+      genShare: 40,
+      csShare: 60,
+      pyqKey: "kvs",
+      patternSummary: "4 Options (A–D) • +1 Correct • No Negative Marking • NCERT + Pedagogy Focus"
+    },
+    NVS: {
+      code: "NVS",
+      label: "NVS PGT CS",
+      fullTitle: "NVS PGT Computer Science",
+      optionsCount: 4,
+      negMark: 0.25,
+      genShare: 40,
+      csShare: 60,
+      pyqKey: "nvs",
+      patternSummary: "4 Options (A–D) • +1 Correct • −0.25 Wrong • Teaching Aptitude + ICT + CS"
+    },
+    EMRS: {
+      code: "EMRS",
+      label: "EMRS PGT CS",
+      fullTitle: "EMRS PGT Computer Science",
+      optionsCount: 4,
+      negMark: 0.25,
+      genShare: 40,
+      csShare: 60,
+      pyqKey: "nvs",
+      patternSummary: "4 Options (A–D) • +1 Correct • −0.25 Wrong • EMRS CBT Pattern"
     }
-    loadUserStats();
+  };
+
+  /* =====================================================================
+     3. STATE & STORAGE HELPERS
+     ===================================================================== */
+  const USER_KEY = "tep_user_v2";
+  const PRO_KEY = "tep_pro";
+  const CS_POOL_STORAGE_KEY = "tep_seen_cs_pool_v1";
+  const MEGA_SCORES_KEY = "tep_mega_scores_v1";
+  const CHAT_KEY = "tep_chat_history_v1";
+
+  let activeTimer = null;
+  let activeQuizState = null;
+
+  function getUser() {
+    try {
+      const raw = localStorage.getItem(USER_KEY);
+      return raw ? JSON.parse(raw) : null;
+    } catch (e) { return null; }
   }
 
-  function handlePhotoUpload(event) {
-    const file = event.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = (e) => {
-      const img = new Image();
-      img.onload = () => {
-        const canvas = document.createElement('canvas');
-        canvas.width = 160; canvas.height = 160;
-        const ctx = canvas.getContext('2d');
-        const min = Math.min(img.width, img.height);
-        ctx.drawImage(img, (img.width - min)/2, (img.height - min)/2, min, min, 0, 0, 160, 160);
-        currentUser.photoURL = canvas.toDataURL('image/jpeg', 0.72);
-        localStorage.setItem('tep_user', JSON.stringify(currentUser));
-        loadUserIntoUI();
-      };
-      img.src = e.target.result;
-    };
-    reader.readAsDataURL(file);
+  function getActiveExamProfile() {
+    const u = getUser();
+    return EXAM_PROFILES[(u && u.exam) || "BPSC"] || EXAM_PROFILES.BPSC;
   }
 
-  function loadUserStats() {
-    const rows = JSON.parse(localStorage.getItem('tep_results') || '[]');
-    let totalAcc = 0;
-    const weakSet = new Set();
-    rows.forEach(d => { totalAcc += (d.accuracy || 0); (d.weakTopics || []).forEach(t => weakSet.add(t)); });
-
-    document.getElementById('stat-tests').innerText = rows.length;
-    document.getElementById('stat-acc').innerText = rows.length ? Math.round(totalAcc / rows.length) + '%' : '0%';
-    document.getElementById('stat-weak').innerText = weakSet.size;
-
-    const listEl = document.getElementById('prof-scores-list');
-    if (rows.length === 0) listEl.innerHTML = 'No mock tests attempted yet.';
-    else listEl.innerHTML = rows.slice(-5).reverse().map(r => `
-      <div class="weak-row">
-        <div><div style="font-weight:800; font-size:0.82rem; color:var(--text);">${r.testTitle}</div><div style="font-size:0.72rem; color:var(--muted);">Score: ${r.score} / ${r.totalMarks}</div></div>
-        <span class="tag-free">${r.accuracy}%</span>
-      </div>`).join('');
+  function isUserPro() {
+    return localStorage.getItem(PRO_KEY) === "true";
   }
 
-  // ================= NAVIGATION & HUBS =================
+  function escAttr(str) {
+    return String(str).replace(/'/g, "\\'").replace(/"/g, "&quot;");
+  }
+
+  function clearActiveTimer() {
+    if (activeTimer) { clearInterval(activeTimer); activeTimer = null; }
+  }
+
+  /* =====================================================================
+     4. AUTH & NAVIGATION
+     ===================================================================== */
+  function registerStudent() {
+    const name = document.getElementById("auth-name").value.trim();
+    const contact = document.getElementById("auth-contact").value.trim();
+    const exam = document.getElementById("auth-exam").value;
+
+    if (!name || !contact) {
+      return alert("Please enter both your Name and Mobile/Email to continue.");
+    }
+    localStorage.setItem(USER_KEY, JSON.stringify({ name, contact, exam, joined: new Date().toISOString() }));
+    bootApp();
+  }
+
+  function changeTargetExam(newExam) {
+    const u = getUser();
+    if (!u) return;
+    u.exam = newExam;
+    localStorage.setItem(USER_KEY, JSON.stringify(u));
+    refreshAllViews();
+    alert(`Exam format updated to ${EXAM_PROFILES[newExam].fullTitle}! All Mock Tests now follow this pattern.`);
+  }
+
+  function logoutStudent() {
+    if (!confirm("Log out and return to the registration screen?")) return;
+    clearActiveTimer();
+    localStorage.removeItem(USER_KEY);
+    document.getElementById("app-topbar").style.display = "none";
+    document.getElementById("floating-nav").classList.remove("show");
+    document.getElementById("chat-fab").classList.remove("show");
+    showScreen("screen-auth");
+  }
+
   function showScreen(id) {
-    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-    document.getElementById(id).classList.add('active');
+    document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+    const target = document.getElementById(id);
+    if (target) target.classList.add("active");
     window.scrollTo(0, 0);
   }
 
   function switchTab(tab) {
-    clearInterval(timerInterval);
-    showScreen('screen-' + tab);
-    document.querySelectorAll('.f-nav-btn').forEach(b => b.classList.remove('active'));
-    const navBtn = document.getElementById('nav-' + tab);
-    if (navBtn) navBtn.classList.add('active');
-    document.getElementById('floating-nav').classList.add('show');
-
-    if (tab === 'gkgs') setHubMode('gk', 'mcq');
-    if (tab === 'pedagogy') setHubMode('ped', 'mcq');
-    if (tab === 'language') renderLanguageGrid('en');
-    if (tab === 'mathreas') renderMathReasGrid('maths');
-    if (tab === 'notes') renderNotesGrid('free');
-    if (tab === 'tests') renderTestsGrid('gen');
-    if (tab === 'pyq') renderPYQs();
-    if (tab === 'alerts') renderAlerts();
-    if (tab === 'profile') loadUserStats();
+    clearActiveTimer();
+    const map = { home: "screen-home", notes: "screen-notes", pyq: "screen-pyq", mock: "screen-mock", profile: "screen-profile" };
+    showScreen(map[tab] || "screen-home");
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.tab === tab);
+    });
+    document.getElementById("floating-nav").classList.add("show");
   }
 
-  function cycleMyExam() {
-    activeExam = examCycle[(examCycle.indexOf(activeExam) + 1) % examCycle.length];
-    document.getElementById('home-exam-btn').innerText = `My Exam: ${activeExam} ▾`;
-    document.getElementById('focus-title').innerText = `${activeExam} CS Mock #1`;
-  }
-
-  function selectExamFromHub(exam) { activeExam = exam; loadUserIntoUI(); switchTab('home'); }
-
-  function toggleLang() {
-    appLang = appLang === 'en' ? 'hi' : 'en';
-    document.querySelectorAll('.l-en').forEach(e => e.classList.toggle('active', appLang === 'en'));
-    document.querySelectorAll('.l-hi').forEach(e => e.classList.toggle('active', appLang === 'hi'));
-    if (document.getElementById('screen-exam').classList.contains('active')) renderQuestion();
-  }
-
-  function setHubMode(hub, mode) {
-    document.getElementById(`${hub}-tab-mcq`).classList.toggle('active', mode === 'mcq');
-    document.getElementById(`${hub}-tab-notes`).classList.toggle('active', mode === 'notes');
-    const isMcq = mode === 'mcq';
-
-    const items = hub === 'gk' ? [
-      { id:'history', n:'History', s:'Ancient to Modern', i:'🏛️', bg:'var(--lavender)' },
-      { id:'geography', n:'Geography', s:'India & World', i:'🌍', bg:'var(--mint)' },
-      { id:'polity', n:'Polity', s:'Constitution', i:'⚖️', bg:'var(--peach)' },
-      { id:'physics', n:'Physics', s:'Laws & Units', i:'⚛️', bg:'var(--sky)' },
-      { id:'chemistry', n:'Chemistry', s:'Formulas & Acids', i:'🧪', bg:'var(--lemon)' },
-      { id:'biology', n:'Biology', s:'Human Body', i:'🧬', bg:'var(--accent-soft)' },
-      { id:'evs', n:'EVS', s:'Ecology & Nature', i:'🌿', bg:'var(--mint)' },
-      { id:'gk_mixed', n:'Mixed Quiz', s:'Full GK/GS Set', i:'🏆', bg:'var(--accent-soft)', hl:true }
-    ] : [
-      { id:'nep2020', n:'NEP 2020', s:'5+3+3+4 & Policy', i:'🎓', bg:'var(--lavender)' },
-      { id:'methods', n:'Teaching Methods', s:'Inductive & Deductive', i:'👩‍🏫', bg:'var(--mint)' },
-      { id:'theories', n:'Learning Theories', s:'Piaget & Vygotsky', i:'🧠', bg:'var(--peach)' },
-      { id:'assessment', n:'Assessment', s:'CCE & Evaluation', i:'📋', bg:'var(--sky)' },
-      { id:'inclusive', n:'Inclusive Ed', s:'CWSN & Diversity', i:'🤝', bg:'var(--lemon)' },
-      { id:'ict', n:'ICT in Teaching', s:'SWAYAM & DIKSHA', i:'💻', bg:'var(--accent-soft)' },
-      { id:'classroom', n:'Classroom Mgmt', s:'Lesson Planning', i:'📅', bg:'var(--mint)' },
-      { id:'ped_mixed', n:'Mixed Quiz', s:'Full Pedagogy Set', i:'🏆', bg:'var(--accent-soft)', hl:true }
-    ];
-
-    const cat = hub === 'gk' ? 'GK' : 'PED';
-    const backTab = hub === 'gk' ? 'gkgs' : 'pedagogy';
-    const el = document.getElementById(hub === 'gk' ? 'gkgs-grid' : 'pedagogy-grid');
-    el.innerHTML = items.map(x => `
-      <div class="grid-tile ${x.hl ? 'highlight' : ''}" onclick="${isMcq ? `startSmartQuiz('${cat}', '${x.n} Quiz', ${hub==='gk'})` : `openNoteReader('${x.id}', '${backTab}', '${cat}')`}">
-        <div class="tile-top"><div class="tile-icon" style="background:${x.bg};">${x.i}</div><span class="tag-free">${isMcq ? '10+ Qs' : 'READ'}</span></div>
-        <h3>${x.n}</h3><p>${x.s}</p>
-      </div>
-    `).join('');
-  }
-
-  function renderLanguageGrid(lang) {
-    document.getElementById('lang-tab-en').classList.toggle('active', lang === 'en');
-    document.getElementById('lang-tab-hi').classList.toggle('active', lang === 'hi');
-    const items = lang === 'en' ? [
-      { n:'Grammar', s:'Tenses & Voice', i:'✍️' }, { n:'Vocabulary', s:'Synonyms & Antonyms', i:'📖' },
-      { n:'Comprehension', s:'Unseen Passages', i:'🔍' }, { n:'Error Spotting', s:'Sentence Correction', i:'✅' },
-      { n:'Idioms & Phrases', s:'One-Word Subs', i:'💬' }, { n:'Mixed Quiz', s:'Qualifying Set', i:'🏆', hl:true }
-    ] : [
-      { n:'व्याकरण', s:'संज्ञा, सर्वनाम, कारक', i:'✍️' }, { n:'संधि व समास', s:'नियम एवं अभ्यास', i:'📖' },
-      { n:'विलोम / पर्यायवाची', s:'शब्द भंडार', i:'🔍' }, { n:'मुहावरे व लोकोक्तियां', s:'अर्थ एवं प्रयोग', i:'💬' },
-      { n:'गद्यांश', s:'अपठित बोध', i:'📄' }, { n:'मिश्रित क्विज़', s:'Qualifying Set', i:'🏆', hl:true }
-    ];
-    const cat = lang === 'en' ? 'ENG' : 'HIN';
-    document.getElementById('language-grid').innerHTML = items.map(x => `
-      <div class="grid-tile ${x.hl ? 'highlight' : ''}" onclick="startSmartQuiz('${cat}', '${x.n}', false)">
-        <div class="tile-top"><div class="tile-icon" style="background:var(--lavender);">${x.i}</div><span class="tag-free">10+ Qs</span></div>
-        <h3>${x.n}</h3><p>${x.s}</p>
-      </div>
-    `).join('');
-
-    const noteId = lang === 'en' ? 'english_notes' : 'hindi_notes';
-    document.getElementById('lang-notes-title').innerText = lang === 'en' ? 'English Grammar Revision Notes' : 'हिंदी व्याकरण संपूर्ण नोट्स';
-    document.getElementById('lang-notes-card').onclick = () => openNoteReader(noteId, 'language', cat);
-  }
-
-  function renderMathReasGrid(mode) {
-    document.getElementById('mr-tab-maths').classList.toggle('active', mode === 'maths');
-    document.getElementById('mr-tab-reas').classList.toggle('active', mode === 'reas');
-    const items = mode === 'maths' ? [
-      { n:'Number System', s:'HCF, LCM & Surds', i:'🔢' }, { n:'Percentage', s:'Profit, Loss & SI/CI', i:'%' },
-      { n:'Ratio & Average', s:'Ages & Partnership', i:'⚖️' }, { n:'Time & Work', s:'Pipes & Speed', i:'⏱️' },
-      { n:'Geometry', s:'Mensuration & Area', i:'📐' }, { n:'Mixed Quiz', s:'10+ Random Qs', i:'🏆', hl:true }
-    ] : [
-      { n:'Number Series', s:'Missing Terms', i:'🔢' }, { n:'Coding-Decoding', s:'Letter & Number', i:'🔐' },
-      { n:'Blood Relations', s:'Family Tree', i:'👨‍👩‍👧' }, { n:'Syllogism', s:'Venn Diagrams', i:'⭕' },
-      { n:'Direction Sense', s:'Seating & Order', i:'🧭' }, { n:'Mixed Quiz', s:'10+ Random Qs', i:'🏆', hl:true }
-    ];
-    const cat = mode === 'maths' ? 'MATHS' : 'REAS';
-    document.getElementById('mathreas-grid').innerHTML = items.map(x => `
-      <div class="grid-tile ${x.hl ? 'highlight' : ''}" onclick="startSmartQuiz('${cat}', '${x.n}', true)">
-        <div class="tile-top"><div class="tile-icon" style="background:var(--sky);">${x.i}</div><span class="tag-free">10+ Qs</span></div>
-        <h3>${x.n}</h3><p>${x.s}</p>
-      </div>
-    `).join('');
-
-    const noteId = mode === 'maths' ? 'maths_notes' : 'reas_notes';
-    document.getElementById('mr-notes-title').innerText = mode === 'maths' ? 'Maths Formula & Short Tricks Notes' : 'Reasoning Rules & Tricks Notes';
-    document.getElementById('mr-notes-card').onclick = () => openNoteReader(noteId, 'mathreas', cat);
-  }
-
-  function renderNotesGrid(tier) {
-    document.getElementById('notes-tab-free').classList.toggle('active', tier === 'free');
-    document.getElementById('notes-tab-pro').classList.toggle('active', tier === 'pro');
-    const unlocked = tier === 'free' || (currentUser && currentUser.isPremium);
-    const badgeText = tier === 'free' ? 'READ' : (unlocked ? 'UNLOCKED' : 'PRO 🔒');
-    const badgeClass = unlocked ? 'tag-free' : 'tag-pro';
-
-    const csSubjects = [
-      { id:'python', n:'Python', s:'NCERT 11-12', i:'🐍', bg:'var(--lavender)', pdf:'#' },
-      { id:'dbms', n:'DBMS & SQL', s:'Queries & Keys', i:'🗄️', bg:'var(--sky)', pdf:'#' },
-      { id:'os', n:'Operating Sys', s:'Scheduling & OS', i:'⚙️', bg:'var(--sky)', pdf:'#' },
-      { id:'digital', n:'Digital Logic', s:'Gates & K-Map', i:'🔌', bg:'var(--peach)', pdf:'#' },
-      { id:'networks', n:'Networks', s:'OSI & TCP/IP', i:'🌐', bg:'var(--mint)', pdf:'#' },
-      { id:'dsa', n:'DSA', s:'Trees & Sorting', i:'🌳', bg:'var(--lavender)', pdf:'#' },
-      { id:'coa', n:'COA', s:'Memory & CPU', i:'🖥️', bg:'var(--mint)', pdf:'#' },
-      { id:'web', n:'Web & Cyber', s:'HTML & Security', i:'🔒', bg:'var(--accent-soft)', pdf:'#' }
-    ];
-
-    document.getElementById('notes-grid').innerHTML = csSubjects.map(x => `
-      <div class="grid-tile" onclick="${tier === 'free' ? `openNoteReader('${x.id}', 'notes', 'CS')` : `openPdf('${x.pdf}', ${unlocked})`}">
-        <div class="tile-top"><div class="tile-icon" style="background:${x.bg};">${x.i}</div><span class="${badgeClass}">${badgeText}</span></div>
-        <h3>${x.n}</h3><p>${x.s}</p>
-      </div>
-    `).join('');
-  }
-
-  // ================= UNIVERSAL IN-APP NOTE READER =================
-  function openNoteReader(subjectId, returnTab = 'notes', quizCat = 'CS') {
-    const note =
-      (typeof oneLinerNotes !== 'undefined' && oneLinerNotes[subjectId]) ||
-      (typeof gkNotes !== 'undefined' && gkNotes[subjectId]) ||
-      (typeof pedNotes !== 'undefined' && pedNotes[subjectId]) ||
-      (typeof langNotes !== 'undefined' && langNotes[subjectId]) ||
-      (typeof mrNotes !== 'undefined' && mrNotes[subjectId]) ||
-      null;
-
-    if (!note) return alert('Notes for this subject will be uploaded soon!');
-
-    document.getElementById('reader-back-btn').onclick = () => switchTab(returnTab);
-    document.getElementById('reader-title').innerText = `${note.icon} ${note.title}`;
-
-    const badge = note.readTime ? `<div style="margin-bottom:12px;"><span class="tag-free">⏱️ ${note.readTime}</span></div>` : '';
-
-    const cards = (note.sections || []).map(sec => {
-      const bodyHtml = sec.body ? `<p style="font-size:0.84rem; line-height:1.6; color:#3f3f46; margin-bottom:${sec.tip || sec.points ? '10px' : '0'};">${sec.body}</p>` : '';
-      const pointsHtml = sec.points ? `<ol style="padding-left:18px; font-size:0.83rem; line-height:1.65; color:#27272a;">${sec.points.map(p => `<li style="margin-bottom:7px;">${p}</li>`).join('')}</ol>` : '';
-      const tipHtml = sec.tip ? `<div style="background:var(--accent-soft); color:var(--accent); padding:9px 12px; border-radius:12px; font-size:0.78rem; font-weight:700; line-height:1.45; margin-top:8px;">💡 ${sec.tip}</div>` : '';
-      return `<div class="card-white" style="padding:16px; margin-bottom:12px;">
-        <h3 style="font-size:0.94rem; font-weight:800; color:var(--text); margin-bottom:8px;">${sec.heading}</h3>
-        ${bodyHtml}${pointsHtml}${tipHtml}
-      </div>`;
-    }).join('');
-
-    document.getElementById('reader-content').innerHTML = badge + cards;
-    document.getElementById('reader-quiz-btn').onclick = () => startSmartQuiz(quizCat, `${note.title} Quiz`, ['GK','MATHS','REAS','CA'].includes(quizCat));
-    showScreen('screen-note-reader');
-    document.getElementById('floating-nav').classList.add('show');
-  }
-
-  function renderTestsGrid(tab) {
-    document.getElementById('tests-tab-gen').classList.toggle('active', tab === 'gen');
-    document.getElementById('tests-tab-cs').classList.toggle('active', tab === 'cs');
-
-    const items = tab === 'gen' ? [
-      { n:'GK / GS', s:'Bilingual • Timed', i:'🏛️', cat:'GK', bi:true },
-      { n:'Maths', s:'Bilingual • Timed', i:'🧮', cat:'MATHS', bi:true },
-      { n:'Reasoning', s:'Bilingual • Timed', i:'🧩', cat:'REAS', bi:true },
-      { n:'Current Affairs', s:'Bilingual • Timed', i:'📰', cat:'CA', bi:true },
-      { n:'English', s:'Qualifying • Timed', i:'🔤', cat:'ENG', bi:false },
-      { n:'Hindi', s:'Qualifying • Timed', i:'अ', cat:'HIN', bi:false }
-    ] : [
-      { n:'Python', s:'NCERT 11-12', i:'🐍', cat:'CS', bi:false },
-      { n:'DBMS & SQL', s:'Normalization', i:'🗄️', cat:'CS', bi:false },
-      { n:'Operating Sys', s:'Deadlock & CPU', i:'⚙️', cat:'CS', bi:false },
-      { n:'Digital Logic', s:'Gates & K-Map', i:'🔌', cat:'CS', bi:false },
-      { n:'Networks', s:'OSI & Protocols', i:'🌐', cat:'CS', bi:false },
-      { n:'DSA', s:'Complexity', i:'🌳', cat:'CS', bi:false }
-    ];
-
-    document.getElementById('tests-grid').innerHTML = items.map(x => `
-      <div class="grid-tile" onclick="startSmartQuiz('${x.cat}', '${x.n} Mock Test', ${x.bi})">
-        <div class="tile-top"><div class="tile-icon" style="background:var(--lavender);">${x.i}</div><span class="tag-free">10+ Qs</span></div>
-        <h3>${x.n}</h3><p>${x.s}</p>
-      </div>
-    `).join('');
-  }
-
-    function renderPYQs() {
-    const unlocked = currentUser && currentUser.isPremium;
-    const pyqs = [
-      { id:'bpsc', t:'BPSC TRE (PGT Computer Science)', sub:'200 Section-Wise PYQs', free:true },
-      { id:'dsssb', t:'DSSSB (TGT / PGT Computer Science)', sub:'200 Section-Wise PYQs', free:true },
-      { id:'kvs', t:'KVS (PGT Computer Science)', sub:'200 Section-Wise PYQs', free:unlocked },
-      { id:'nvs', t:'NVS (PGT Computer Science)', sub:'200 Section-Wise PYQs', free:unlocked }
-    ];
-    document.getElementById('pyq-list').innerHTML = pyqs.map(p => {
-      const ok = p.free || unlocked;
-      return `<div class="lesson-card" onclick="${ok ? `openPyqViewer('${p.id}')` : `openModal()`}">
-        <div class="pillar-icon" style="background:var(--mint);">📂</div>
-        <div class="lesson-info"><div class="lesson-title">${p.t}</div><div class="lesson-meta">${p.sub}</div></div>
-        <span class="${ok?'tag-free':'tag-pro'}">${ok?'OPEN':'PRO 🔒'}</span>
-      </div>`;
-    }).join('');
-  }
-
-    let pyqTimerInterval = null;
-  let pyqQuizState = null;
-
+  /* =====================================================================
+     5. DATA LOADERS (PYQs, 2000 CS POOL, NOTES)
+     ===================================================================== */
   function getPyqExamData(examKey) {
     const map = {
-      bpsc: (typeof pyqBpsc !== 'undefined') ? pyqBpsc : null,
-      dsssb: (typeof pyqDsssb !== 'undefined') ? pyqDsssb : null,
-      kvs: (typeof pyqKvs !== 'undefined') ? pyqKvs : null,
-      nvs: (typeof pyqNvs !== 'undefined') ? pyqNvs : null
+      bpsc: (typeof pyqBpsc !== "undefined") ? pyqBpsc : null,
+      dsssb: (typeof pyqDsssb !== "undefined") ? pyqDsssb : null,
+      kvs: (typeof pyqKvs !== "undefined") ? pyqKvs : null,
+      nvs: (typeof pyqNvs !== "undefined") ? pyqNvs : null
     };
     return map[examKey] || null;
   }
 
-  function openPyqViewer(examKey, activeSec = 'ALL') {
-    if (pyqTimerInterval) clearInterval(pyqTimerInterval);
-    const data = getPyqExamData(examKey);
-    if (!data || !data.questions || data.questions.length === 0) {
-      return alert('PYQ bank for this exam is being uploaded soon!');
+  function getCombinedCsPool() {
+    const sources = [
+      { prefix: "p1", data: (typeof csPool1 !== "undefined") ? csPool1 : null },
+      { prefix: "p2", data: (typeof csPool2 !== "undefined") ? csPool2 : null },
+      { prefix: "p3", data: (typeof csPool3 !== "undefined") ? csPool3 : null },
+      { prefix: "p4", data: (typeof csPool4 !== "undefined") ? csPool4 : null }
+    ];
+    const combined = [];
+    sources.forEach(src => {
+      if (!src.data) return;
+      const list = Array.isArray(src.data) ? src.data : (src.data.questions || []);
+      list.forEach((item, idx) => combined.push({ ...item, _uid: item.id || `${src.prefix}_${idx}` }));
+    });
+
+    // Fallback to existing CS PYQs if cs_pool_1..4.js aren't uploaded yet so generator works immediately
+    if (combined.length === 0) {
+      ["bpsc", "dsssb", "kvs", "nvs"].forEach(k => {
+        const d = getPyqExamData(k);
+        if (!d || !d.questions) return;
+        d.questions.forEach((q, idx) => {
+          if ((q.sec || "").toUpperCase().startsWith("CS:")) {
+            combined.push({ ...q, _uid: `fb_${k}_${idx}` });
+          }
+        });
+      });
+    }
+    return combined;
+  }
+
+  function getSeenPoolSet() {
+    try { return new Set(JSON.parse(localStorage.getItem(CS_POOL_STORAGE_KEY) || "[]")); }
+    catch (e) { return new Set(); }
+  }
+
+  function markPoolQuestionsSeen(uids) {
+    const s = getSeenPoolSet();
+    uids.forEach(id => s.add(id));
+    localStorage.setItem(CS_POOL_STORAGE_KEY, JSON.stringify([...s]));
+  }
+
+  function getMegaScores() {
+    try { return JSON.parse(localStorage.getItem(MEGA_SCORES_KEY) || "{}"); }
+    catch (e) { return {}; }
+  }
+
+  function saveMegaScore(examCode, mockNum, netScore, total) {
+    const all = getMegaScores();
+    all[`${examCode}_M${mockNum}`] = { score: netScore, total };
+    localStorage.setItem(MEGA_SCORES_KEY, JSON.stringify(all));
+  }
+
+  function shuffleArray(arr) {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  /* Adapt any question cleanly to the student's registered exam format */
+  function adaptQuestionToExam(q, examProfile) {
+    const copy = { ...q, opts: [...q.opts], isBpscSkipOptAdded: false };
+    if (examProfile.optionsCount === 5) {
+      // If question comes from a 4-option bank, append BPSC Option E (Skip / No Penalty)
+      if (copy.opts.length === 4) {
+        copy.opts.push("Skip / Unattempted (BPSC Option E — 0 Negative Penalty)");
+        copy.isBpscSkipOptAdded = true;
+      }
+    } else if (examProfile.optionsCount === 4 && copy.opts.length > 4) {
+      // If a 5-option BPSC question is pulled into a 4-option exam, keep valid answer inside 4 options
+      if (copy.ans <= 3) {
+        copy.opts = copy.opts.slice(0, 4);
+      } else {
+        copy.opts = [copy.opts[0], copy.opts[1], copy.opts[2], copy.opts[copy.ans]];
+        copy.ans = 3;
+      }
+    }
+    return copy;
+  }
+
+  /* =====================================================================
+     6. RENDER HOME, NOTES, PYQ VAULT, MOCKS & PROFILE
+     ===================================================================== */
+  function refreshAllViews() {
+    const user = getUser();
+    if (!user) return;
+    const exam = getActiveExamProfile();
+    const pro = isUserPro();
+
+    // Topbar & Hero
+    document.getElementById("topbar-greeting").innerText = `Hi, ${user.name.split(" ")[0]}`;
+    document.getElementById("topbar-exam-pill").innerText = `🎯 ${exam.code}`;
+    document.getElementById("topbar-pro-btn").innerText = pro ? "👑 PRO ACTIVE" : "👑 GET PRO";
+    document.getElementById("home-exam-badge").innerText = `${exam.fullTitle.toUpperCase()} PATTERN`;
+    document.getElementById("home-pro-status").innerText = pro ? "✓ PRO UNLOCKED" : "FREE PLAN";
+    document.getElementById("home-welcome").innerText = `Welcome, ${user.name.split(" ")[0]}!`;
+    document.getElementById("home-pattern-desc").innerText = exam.patternSummary;
+    document.getElementById("home-series-exam").innerText = exam.label;
+    document.getElementById("mock-screen-exam-tag").innerText = `${exam.code} Pattern`;
+    document.getElementById("mock-pool-badge").innerText = pro ? "PRO UNLIMITED" : `1ST ${APP_CONFIG.freePoolTrialLimit} Qs FREE`;
+
+    // Profile
+    document.getElementById("prof-avatar").innerText = user.name.charAt(0).toUpperCase();
+    document.getElementById("prof-name").innerText = user.name;
+    document.getElementById("prof-contact").innerText = user.contact;
+    document.getElementById("prof-exam-select").value = exam.code;
+    document.getElementById("prof-plan-badge").className = pro ? "tag-pro" : "tag-free";
+    document.getElementById("prof-plan-badge").innerText = pro ? "👑 PRO MEMBER" : "FREE PLAN";
+    document.getElementById("prof-pro-card").style.display = pro ? "none" : "block";
+
+    renderMegaMocks(exam, pro);
+    renderPdfLists(pro);
+    renderAffiliateBooks();
+    renderInAppNotes();
+    renderPyqVaultCards();
+  }
+
+  function renderMegaMocks(exam, pro) {
+    const scores = getMegaScores();
+    const buildCard = (num, isScrollCard) => {
+      const unlocked = (num === 1) || pro;
+      const prev = scores[`${exam.code}_M${num}`];
+      const badge = unlocked ? `<span class="tag-free">${num === 1 ? "FREE TRIAL" : "UNLOCKED"}</span>` : `<span class="tag-pro">PRO 🔒</span>`;
+      const scoreTag = prev ? `<div style="font-size:0.69rem; font-weight:800; color:var(--success); margin-top:4px;">Last: ${prev.score}/${prev.total}</div>` : "";
+      const cls = isScrollCard ? `mock-mini-card ${num === 1 ? "free-card" : ""}` : "card-white";
+      const style = isScrollCard ? "" : `margin-bottom:0; cursor:pointer; ${num === 1 ? "border:1.5px solid #10b981; background:#f0fdf9;" : ""}`;
+
+      return `
+        <div class="${cls}" style="${style}" onclick="launchMegaMock(${num})">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <span style="font-size:0.7rem; font-weight:900; color:var(--accent);">${exam.code}</span>
+            ${badge}
+          </div>
+          <div style="font-size:0.86rem; font-weight:900;">Mega Mock #${num}</div>
+          <div style="font-size:0.71rem; color:var(--muted); margin-top:3px;">100 Qs • Mixed GS + CS</div>
+          <div style="font-size:0.68rem; color:#475569; margin-top:2px;">${exam.optionsCount}-Opt • −${exam.negMark} Neg</div>
+          ${scoreTag}
+        </div>`;
+    };
+
+    const homeRow = [];
+    const fullGrid = [];
+    for (let i = 1; i <= 20; i++) {
+      if (i <= 6) homeRow.push(buildCard(i, true));
+      fullGrid.push(buildCard(i, false));
+    }
+    document.getElementById("home-mega-mocks-row").innerHTML = homeRow.join("");
+    document.getElementById("full-mega-mocks-grid").innerHTML = fullGrid.join("");
+  }
+
+  function renderPdfLists(pro) {
+    const buildPdfCard = (pdf) => {
+      const canOpen = pdf.free || pro;
+      return `
+        <div class="card-white" style="padding:13px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center; gap:10px;">
+          <div style="min-width:0;">
+            <div style="display:flex; align-items:center; gap:6px; margin-bottom:3px;">
+              <span style="font-size:0.84rem; font-weight:800;">${pdf.title}</span>
+              ${canOpen ? `<span class="tag-free">${pdf.free ? "FREE" : "PRO ✓"}</span>` : `<span class="tag-pro">PRO 🔒</span>`}
+            </div>
+            <div style="font-size:0.72rem; color:var(--muted);">${pdf.desc}</div>
+          </div>
+          <button class="btn ${canOpen ? "btn-mint" : "btn-pro"}" style="padding:7px 11px; font-size:0.73rem; white-space:nowrap;" onclick="openDetailedPdf('${escAttr(pdf.file)}', ${canOpen})">
+            ${canOpen ? "📥 PDF" : "Unlock"}
+          </button>
+        </div>`;
+    };
+    document.getElementById("home-pdf-list").innerHTML = APP_CONFIG.detailedPdfs.slice(0, 2).map(buildPdfCard).join("");
+    document.getElementById("full-pdf-list").innerHTML = APP_CONFIG.detailedPdfs.map(buildPdfCard).join("");
+  }
+
+  function openDetailedPdf(filePath, canOpen) {
+    if (!canOpen) return openProModal();
+    window.open(filePath, "_blank");
+  }
+
+  function renderAffiliateBooks() {
+    document.getElementById("affiliate-books-grid").innerHTML = APP_CONFIG.affiliateBooks.map(b => `
+      <div class="book-card">
+        <div>
+          <span class="tag-exam" style="margin-bottom:5px;">${b.tag}</span>
+          <div style="font-size:0.8rem; font-weight:800; line-height:1.35; margin-bottom:4px;">${b.title}</div>
+          <div style="font-size:0.76rem; font-weight:900; color:var(--success); margin-bottom:8px;">Approx. ${b.price}</div>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <a href="${b.amazon}" target="_blank" onclick="return checkAffiliateLink(this.href)" class="btn" style="flex:1; background:#ff9900; color:#111; padding:6px; font-size:0.7rem;">Amazon</a>
+          <a href="${b.flipkart}" target="_blank" onclick="return checkAffiliateLink(this.href)" class="btn" style="flex:1; background:#2874f0; color:#fff; padding:6px; font-size:0.7rem;">Flipkart</a>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  function checkAffiliateLink(url) {
+    if (url.includes("#amazon-link") || url.includes("#flipkart-link")) {
+      alert("Book store link will be live shortly!");
+      return false;
+    }
+    return true;
+  }
+
+  function renderInAppNotes() {
+    const raw = (typeof notesData !== "undefined") ? notesData
+      : (typeof studyNotes !== "undefined") ? studyNotes
+      : (typeof csNotes !== "undefined") ? csNotes : null;
+
+    const container = document.getElementById("inapp-notes-list");
+    if (!raw) {
+      container.innerHTML = `<div class="card-white" style="font-size:0.78rem; color:var(--muted);">2-Minute Quick Notes will appear here automatically from <code>notes.js</code>.</div>`;
+      return;
     }
 
-    document.getElementById('reader-back-btn').onclick = () => {
-      if (pyqTimerInterval) clearInterval(pyqTimerInterval);
-      switchTab('pyq');
-    };
-    document.getElementById('reader-title').innerText = data.title;
+    const entries = Array.isArray(raw)
+      ? raw.map((item, idx) => ({ key: idx, title: item.title || item.subject || `Topic ${idx + 1}`, body: item.content || item.html || item.notes || "" }))
+      : Object.keys(raw).map(k => ({ key: k, title: raw[k].title || k, body: typeof raw[k] === "string" ? raw[k] : (raw[k].content || raw[k].html || JSON.stringify(raw[k])) }));
 
-    const sections = ['ALL', ...new Set(data.questions.map(q => q.sec))];
-    const filtered = activeSec === 'ALL' ? data.questions : data.questions.filter(q => q.sec === activeSec);
+    window._loadedNotesList = entries;
+    container.innerHTML = entries.map((n, idx) => `
+      <div class="card-white" style="padding:13px; margin-bottom:10px; cursor:pointer; display:flex; justify-content:space-between; align-items:center;" onclick="openNoteReader(${idx})">
+        <div>
+          <div style="font-size:0.85rem; font-weight:800;">📘 ${n.title}</div>
+          <div style="font-size:0.71rem; color:var(--muted);">2-Minute Quick Revision</div>
+        </div>
+        <span style="color:var(--accent); font-weight:900;">Read →</span>
+      </div>
+    `).join("");
+  }
 
-    const chipsHtml = `<div class="chips-row" style="margin-bottom:12px;">
-      ${sections.map(s => `<div class="subj-chip" style="${s===activeSec ? 'background:var(--accent); color:white; border-color:var(--accent);' : ''}" onclick="openPyqViewer('${examKey}', '${s}')">${s}</div>`).join('')}
+  function openNoteReader(idx) {
+    const item = window._loadedNotesList && window._loadedNotesList[idx];
+    if (!item) return;
+    document.getElementById("reader-back-btn").onclick = () => switchTab("notes");
+    document.getElementById("reader-title").innerText = item.title;
+    document.getElementById("reader-content").innerHTML = `<div class="card-white" style="line-height:1.65; font-size:0.86rem;">${item.body}</div>`;
+    showScreen("screen-note-reader");
+  }
+
+  function renderPyqVaultCards() {
+    const exams = [
+      { key: "bpsc", name: "BPSC TRE (PGT Computer Science)", tag: "5-Option Pattern", data: getPyqExamData("bpsc") },
+      { key: "dsssb", name: "DSSSB (TGT / PGT Computer Science)", tag: "4-Option Pattern", data: getPyqExamData("dsssb") },
+      { key: "kvs", name: "KVS (PGT Computer Science)", tag: "4-Option NCERT + Pedagogy", data: getPyqExamData("kvs") },
+      { key: "nvs", name: "NVS (PGT Computer Science)", tag: "4-Option ICT + CS + Aptitude", data: getPyqExamData("nvs") }
+    ];
+
+    document.getElementById("pyq-vault-cards").innerHTML = exams.map(ex => {
+      const count = ex.data && ex.data.questions ? ex.data.questions.length : 0;
+      return `
+        <div class="card-white" style="cursor:pointer;" onclick="openPyqViewer('${ex.key}', 'ALL')">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <span class="tag-exam">${ex.tag}</span>
+            <span class="tag-free">FREE • ${count} Qs</span>
+          </div>
+          <div style="font-size:0.95rem; font-weight:900; margin-bottom:4px;">${ex.name}</div>
+          <div style="font-size:0.75rem; color:var(--muted);">Section-wise explanations + ⏱️ Timed Quiz Mode</div>
+        </div>`;
+    }).join("");
+  }
+
+  /* =====================================================================
+     7. PYQ VAULT VIEWER & TIMED QUIZ (ALL 4 EXAMS FREE)
+     ===================================================================== */
+  function openPyqViewer(examKey, activeSec = "ALL") {
+    clearActiveTimer();
+    const data = getPyqExamData(examKey);
+    if (!data || !data.questions || data.questions.length === 0) {
+      return alert("PYQ bank for this exam is being uploaded soon!");
+    }
+
+    document.getElementById("reader-back-btn").onclick = () => { clearActiveTimer(); switchTab("pyq"); };
+    document.getElementById("reader-title").innerText = data.title;
+
+    const sections = ["ALL", ...new Set(data.questions.map(q => q.sec))];
+    const filtered = activeSec === "ALL" ? data.questions : data.questions.filter(q => q.sec === activeSec);
+
+    const chipsHtml = `<div class="chips-row" style="margin-bottom:10px;">
+      ${sections.map(s => `<div class="subj-chip" style="${s === activeSec ? "background:var(--accent); color:#fff; border-color:var(--accent);" : ""}" onclick="openPyqViewer('${examKey}', '${escAttr(s)}')">${s}</div>`).join("")}
     </div>`;
 
-    const actionBarHtml = `
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; background:var(--mint); padding:10px 12px; border-radius:12px; margin-bottom:14px;">
-        <div style="font-size:0.76rem; font-weight:800; color:var(--success);">
-          ${filtered.length} Questions • ${filtered.length} Mins
-        </div>
-        <button onclick="startPyqQuiz('${examKey}', '${activeSec}')" style="background:var(--accent); color:white; border:none; padding:8px 13px; border-radius:10px; font-size:0.76rem; font-weight:800; cursor:pointer; white-space:nowrap;">
-          ⏱️ Timed Quiz
-        </button>
+    const barHtml = `
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; background:var(--mint); padding:10px 12px; border-radius:12px; margin-bottom:13px;">
+        <div style="font-size:0.76rem; font-weight:800; color:var(--success);">${filtered.length} Questions • ${filtered.length} Mins</div>
+        <button class="btn btn-primary" style="padding:7px 12px; font-size:0.75rem;" onclick="startPyqTimedQuiz('${examKey}', '${escAttr(activeSec)}')">⏱️ Timed Quiz</button>
       </div>`;
 
     const cardsHtml = filtered.map((q, idx) => `
-      <div class="card-white" style="padding:15px; margin-bottom:12px;">
+      <div class="card-white" style="padding:14px; margin-bottom:11px;">
         <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
           <span style="font-size:0.72rem; font-weight:800; color:var(--accent);">Q${idx + 1} • ${q.sec}</span>
-          <span class="tag-free">${q.year || 'PYQ'}</span>
+          <span class="tag-free">${q.year || "PYQ"}</span>
         </div>
-        <div style="font-size:0.86rem; font-weight:700; line-height:1.45; margin-bottom:8px;">${q.q}</div>
+        <div style="font-size:0.85rem; font-weight:700; line-height:1.45; margin-bottom:8px; white-space:pre-line;">${q.q}</div>
         <div style="font-size:0.8rem; color:#3f3f46; line-height:1.55; margin-bottom:8px;">
-          ${q.opts.map((o, i) => `<div><strong>${String.fromCharCode(65+i)}.</strong> ${o}</div>`).join('')}
+          ${q.opts.map((o, i) => `<div><strong>${String.fromCharCode(65 + i)}.</strong> ${o}</div>`).join("")}
         </div>
-        <div style="background:var(--mint); color:var(--success); padding:7px 10px; border-radius:10px; font-size:0.76rem; font-weight:800;">
+        <div style="background:var(--mint); color:var(--success); padding:7px 10px; border-radius:10px; font-size:0.75rem; font-weight:800;">
           ✓ Answer: ${String.fromCharCode(65 + q.ans)}. ${q.opts[q.ans]}
         </div>
-        ${q.exp ? `<div class="sol-exp"><strong>Explanation:</strong> ${q.exp}</div>` : ''}
+        ${q.exp ? `<div class="sol-exp"><strong>Explanation:</strong> ${q.exp}</div>` : ""}
       </div>
-    `).join('');
+    `).join("");
 
-    document.getElementById('reader-content').innerHTML = chipsHtml + actionBarHtml + cardsHtml;
-    document.getElementById('reader-quiz-btn').onclick = () => startPyqQuiz(examKey, activeSec);
-    showScreen('screen-note-reader');
-    document.getElementById('floating-nav').classList.add('show');
-    window.scrollTo(0, 0);
+    document.getElementById("reader-content").innerHTML = chipsHtml + barHtml + cardsHtml;
+    showScreen("screen-note-reader");
   }
 
-  function startPyqQuiz(examKey, activeSec = 'ALL') {
-    if (pyqTimerInterval) clearInterval(pyqTimerInterval);
+  function startPyqTimedQuiz(examKey, activeSec = "ALL") {
     const data = getPyqExamData(examKey);
     if (!data) return;
+    const questions = activeSec === "ALL" ? data.questions : data.questions.filter(q => q.sec === activeSec);
+    const negMark = examKey === "bpsc" ? 0.33 : (examKey === "kvs" ? 0 : 0.25);
 
-    const questions = activeSec === 'ALL' ? data.questions : data.questions.filter(q => q.sec === activeSec);
-    pyqQuizState = {
-      examKey,
-      activeSec,
-      title: data.title,
+    runInteractiveTest({
+      title: `${data.title} (${activeSec})`,
+      subtitle: `PYQ Timed Quiz • −${negMark} Neg`,
       questions,
+      negMark,
+      onBack: () => openPyqViewer(examKey, activeSec),
+      onRetry: () => startPyqTimedQuiz(examKey, activeSec)
+    });
+  }
+
+  /* =====================================================================
+     8. 20 MEGA MOCK TESTS (100 Qs EACH — MIXED GS + CS AS PER EXAM)
+     ===================================================================== */
+  function launchMegaMock(mockNum) {
+    if (mockNum > 1 && !isUserPro()) {
+      return openProModal();
+    }
+
+    const exam = getActiveExamProfile();
+    const examPyq = getPyqExamData(exam.pyqKey) || getPyqExamData("bpsc");
+    const allCsPool = getCombinedCsPool();
+
+    // Collect General Paper questions from the chosen exam (and supplement from other exams if needed)
+    let genPool = [];
+    if (examPyq && examPyq.questions) {
+      genPool = examPyq.questions.filter(q => !(q.sec || "").toUpperCase().startsWith("CS:"));
+    }
+    if (genPool.length < exam.genShare) {
+      ["bpsc", "dsssb", "kvs", "nvs"].forEach(k => {
+        if (k === exam.pyqKey) return;
+        const d = getPyqExamData(k);
+        if (d && d.questions) {
+          genPool.push(...d.questions.filter(q => !(q.sec || "").toUpperCase().startsWith("CS:")));
+        }
+      });
+    }
+
+    // Deterministic slice per Mock # (1..20) so each mock number has a distinct set
+    const pickSlice = (arr, startOffset, count) => {
+      if (arr.length === 0) return [];
+      const out = [];
+      for (let i = 0; i < count; i++) {
+        out.push(arr[(startOffset + i) % arr.length]);
+      }
+      return out;
+    };
+
+    const csNeeded = exam.csShare;
+    const genNeeded = exam.genShare;
+
+    const csPicked = pickSlice(allCsPool, (mockNum - 1) * csNeeded, Math.min(csNeeded, allCsPool.length));
+    const genPicked = pickSlice(genPool, (mockNum - 1) * genNeeded, Math.min(genNeeded, genPool.length));
+
+    const combined = [...genPicked, ...csPicked].map(q => adaptQuestionToExam(q, exam));
+    if (combined.length === 0) {
+      return alert("Questions are still loading. Please wait a second and try again.");
+    }
+
+    runInteractiveTest({
+      title: `${exam.label} • Mega Mock #${mockNum}`,
+      subtitle: `${exam.fullTitle} • ${combined.length} Qs • −${exam.negMark} Neg`,
+      questions: combined,
+      negMark: exam.negMark,
+      examBadge: exam.patternSummary,
+      onBack: () => switchTab("mock"),
+      onRetry: () => launchMegaMock(mockNum),
+      onSubmitComplete: (netScore, total) => {
+        saveMegaScore(exam.code, mockNum, netScore, total);
+        refreshAllViews();
+      }
+    });
+  }
+
+  /* =====================================================================
+     9. SMART 2,000 CS & IT CUSTOM POOL GENERATOR (OPTION A TRIAL -> PRO)
+     ===================================================================== */
+  function resetCsPoolProgress(backTab = "mock") {
+    if (!confirm("Reset your seen-question history for the CS & IT Mock Pool?")) return;
+    localStorage.removeItem(CS_POOL_STORAGE_KEY);
+    openDynamicMockSetup(backTab);
+  }
+
+  function openDynamicMockSetup(backTab = "mock") {
+    clearActiveTimer();
+    const pool = getCombinedCsPool();
+    const exam = getActiveExamProfile();
+    const pro = isUserPro();
+
+    if (pool.length === 0) {
+      return alert("CS & IT Mock Pool is being uploaded! Please add cs_pool_1.js.");
+    }
+
+    const seenSet = getSeenPoolSet();
+    const seenCount = pool.filter(q => seenSet.has(q._uid)).length;
+    const unseenCount = pool.length - seenCount;
+    const pct = Math.round((seenCount / pool.length) * 100);
+    const subjects = ["ALL", ...new Set(pool.map(q => q.sec || "CS General"))];
+
+    document.getElementById("reader-back-btn").onclick = () => switchTab(backTab);
+    document.getElementById("reader-title").innerText = "2,000 CS & IT Pool Builder";
+
+    const trialLeft = Math.max(0, APP_CONFIG.freePoolTrialLimit - seenSet.size);
+
+    document.getElementById("reader-content").innerHTML = `
+      <div class="card-white" style="background:var(--accent-soft); border-color:#c7d2fe;">
+        <div style="font-size:0.74rem; font-weight:900; color:var(--accent);">ACTIVE EXAM FORMAT: ${exam.fullTitle.toUpperCase()}</div>
+        <div style="font-size:0.74rem; color:#312e81; margin-top:3px;">${exam.patternSummary}</div>
+      </div>
+
+      <div class="card-white">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <span style="font-size:0.74rem; font-weight:800; color:var(--accent);">CS POOL MASTERY</span>
+          <span style="font-size:0.74rem; font-weight:800; color:var(--success);">${seenCount} / ${pool.length} Seen (${pct}%)</span>
+        </div>
+        <div style="width:100%; height:8px; background:#e2e8f0; border-radius:99px; overflow:hidden; margin-bottom:8px;">
+          <div style="width:${pct}%; height:100%; background:var(--success);"></div>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:0.73rem; color:var(--muted);">
+          <span>Unseen Ready: <strong>${unseenCount} Qs</strong> ${!pro ? `• Free Trial Left: <strong>${trialLeft} Qs</strong>` : ""}</span>
+          <button onclick="resetCsPoolProgress('${backTab}')" style="background:none; border:none; color:var(--danger); font-weight:700; font-size:0.72rem; cursor:pointer; text-decoration:underline;">Reset</button>
+        </div>
+      </div>
+
+      <div class="card-white" style="display:flex; flex-direction:column; gap:12px;">
+        <div>
+          <label class="form-label">1. Select CS & IT Topic</label>
+          <select id="dyn-mock-sec" class="select-field">
+            ${subjects.map(s => `<option value="${s}">${s === "ALL" ? "All CS & IT Topics (Mixed)" : s}</option>`).join("")}
+          </select>
+        </div>
+        <div>
+          <label class="form-label">2. Number of Questions</label>
+          <select id="dyn-mock-count" class="select-field">
+            <option value="25">25 Questions • 25 Mins</option>
+            <option value="50">50 Questions • 50 Mins</option>
+            <option value="80" selected>80 Questions • 80 Mins (BPSC CS Full)</option>
+            <option value="100">100 Questions • 100 Mins (KVS / DSSSB CS)</option>
+          </select>
+        </div>
+        <div>
+          <label class="form-label">3. Negative Marking (Auto-Set for ${exam.code})</label>
+          <select id="dyn-mock-neg" class="select-field">
+            <option value="0.33" ${exam.negMark === 0.33 ? "selected" : ""}>BPSC TRE Pattern (+1 / −0.33)</option>
+            <option value="0.25" ${exam.negMark === 0.25 ? "selected" : ""}>DSSSB / NVS / EMRS (+1 / −0.25)</option>
+            <option value="0" ${exam.negMark === 0 ? "selected" : ""}>KVS / Practice Mode (No Negative)</option>
+          </select>
+        </div>
+        <label style="display:flex; align-items:center; gap:8px; font-size:0.78rem; font-weight:700; background:var(--mint); color:var(--success); padding:10px; border-radius:10px;">
+          <input type="checkbox" id="dyn-mock-unseen" checked style="width:16px; height:16px; accent-color:var(--success);">
+          Prioritize Unseen Questions First
+        </label>
+        <button class="btn btn-primary btn-full" style="padding:13px;" onclick="startCustomPoolMock('${backTab}')">
+          🚀 Generate & Start ${exam.code} Format Mock
+        </button>
+      </div>
+    `;
+    showScreen("screen-note-reader");
+  }
+
+  function startCustomPoolMock(backTab = "mock") {
+    const seenSet = getSeenPoolSet();
+    if (!isUserPro() && seenSet.size >= APP_CONFIG.freePoolTrialLimit) {
+      return openProModal();
+    }
+
+    const pool = getCombinedCsPool();
+    const exam = getActiveExamProfile();
+    const sec = document.getElementById("dyn-mock-sec")?.value || "ALL";
+    let count = parseInt(document.getElementById("dyn-mock-count")?.value || "80", 10);
+    const negMark = parseFloat(document.getElementById("dyn-mock-neg")?.value || String(exam.negMark));
+    const unseenFirst = document.getElementById("dyn-mock-unseen")?.checked ?? true;
+
+    if (!isUserPro()) {
+      const remaining = Math.max(1, APP_CONFIG.freePoolTrialLimit - seenSet.size);
+      if (count > remaining) count = remaining;
+    }
+
+    const candidates = sec === "ALL" ? pool : pool.filter(q => (q.sec || "CS General") === sec);
+    let picked = unseenFirst
+      ? [...shuffleArray(candidates.filter(q => !seenSet.has(q._uid))), ...shuffleArray(candidates.filter(q => seenSet.has(q._uid)))].slice(0, count)
+      : shuffleArray(candidates).slice(0, count);
+
+    picked = picked.map(q => adaptQuestionToExam(q, exam));
+
+    runInteractiveTest({
+      title: `${exam.code} Custom CS Mock (${picked.length} Qs)`,
+      subtitle: `${sec} • ${exam.optionsCount}-Option • −${negMark} Neg`,
+      questions: picked,
+      negMark,
+      examBadge: exam.patternSummary,
+      onBack: () => openDynamicMockSetup(backTab),
+      onRetry: () => openDynamicMockSetup(backTab),
+      onSubmitComplete: () => {
+        markPoolQuestionsSeen(picked.map(q => q._uid).filter(Boolean));
+      }
+    });
+  }
+
+  /* =====================================================================
+     10. UNIFIED INTERACTIVE TEST ENGINE (BPSC 5-OPT & DSSSB/KVS/NVS 4-OPT)
+     ===================================================================== */
+  function runInteractiveTest(cfg) {
+    clearActiveTimer();
+    const questions = cfg.questions;
+    activeQuizState = {
+      ...cfg,
       answers: new Array(questions.length).fill(null),
       secondsLeft: questions.length * 60
     };
 
-    document.getElementById('reader-back-btn').onclick = () => {
-      if (pyqTimerInterval) clearInterval(pyqTimerInterval);
-      openPyqViewer(examKey, activeSec);
+    document.getElementById("reader-back-btn").onclick = () => {
+      if (confirm("Exit this test? Unsubmitted answers will be lost.")) {
+        clearActiveTimer();
+        cfg.onBack();
+      }
     };
-    document.getElementById('reader-title').innerText = `${data.title} (${activeSec})`;
+    document.getElementById("reader-title").innerText = cfg.title;
 
-    const formatTime = (sec) => {
-      const m = String(Math.floor(sec / 60)).padStart(2, '0');
-      const s = String(sec % 60).padStart(2, '0');
-      return `${m}:${s}`;
-    };
+    const fmt = (s) => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
 
-    const timerBarHtml = `
-      <div style="position:sticky; top:0; z-index:20; display:flex; justify-content:space-between; align-items:center; background:#18181b; color:white; padding:10px 14px; border-radius:12px; margin-bottom:14px; box-shadow:0 4px 12px rgba(0,0,0,0.12);">
+    const stickyBar = `
+      <div style="position:sticky; top:55px; z-index:25; display:flex; justify-content:space-between; align-items:center; background:#18181b; color:#fff; padding:10px 13px; border-radius:12px; margin-bottom:12px; box-shadow:0 4px 12px rgba(0,0,0,0.16);">
         <div>
-          <div id="pyq-timer-clock" style="font-size:0.92rem; font-weight:800; color:#fbbf24;">⏱️ ${formatTime(pyqQuizState.secondsLeft)}</div>
-          <div id="pyq-answered-count" style="font-size:0.7rem; color:#d4d4d8;">Attempted: 0 / ${questions.length}</div>
+          <div id="test-clock" style="font-size:0.95rem; font-weight:900; color:#fbbf24;">⏱️ ${fmt(activeQuizState.secondsLeft)}</div>
+          <div id="test-attempt-info" style="font-size:0.7rem; color:#d4d4d8;">Attempted: 0/${questions.length} • −${cfg.negMark} neg</div>
         </div>
-        <button onclick="submitPyqQuiz()" style="background:var(--success); color:white; border:none; padding:8px 14px; border-radius:10px; font-size:0.78rem; font-weight:800; cursor:pointer;">
-          Submit Quiz ✓
-        </button>
-      </div>`;
+        <button class="btn" style="background:var(--success); color:#fff; padding:7px 13px; font-size:0.76rem;" onclick="submitInteractiveTest()">Submit ✓</button>
+      </div>
+      ${cfg.examBadge ? `<div style="font-size:0.72rem; font-weight:700; color:var(--accent); background:var(--accent-soft); padding:7px 10px; border-radius:10px; margin-bottom:12px;">🎯 ${cfg.examBadge}</div>` : ""}`;
 
-    const quizCardsHtml = questions.map((q, qIdx) => `
-      <div class="card-white" style="padding:15px; margin-bottom:12px;">
-        <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
-          <span style="font-size:0.72rem; font-weight:800; color:var(--accent);">Q${qIdx + 1} of ${questions.length} • ${q.sec}</span>
-          <span class="tag-free">${q.year || 'PYQ'}</span>
+    const qHtml = questions.map((q, qIdx) => `
+      <div class="card-white" style="padding:14px; margin-bottom:11px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <span style="font-size:0.72rem; font-weight:800; color:var(--accent);">Q${qIdx + 1} of ${questions.length} • ${q.sec || "General"}</span>
+          <span id="clr-${qIdx}" onclick="clearTestOpt(${qIdx})" style="display:none; font-size:0.71rem; font-weight:800; color:var(--danger); cursor:pointer;">✕ Clear</span>
         </div>
-        <div style="font-size:0.86rem; font-weight:700; line-height:1.45; margin-bottom:10px;">${q.q}</div>
+        <div style="font-size:0.85rem; font-weight:700; line-height:1.45; margin-bottom:10px; white-space:pre-line;">${q.q}</div>
         <div style="display:flex; flex-direction:column; gap:7px;">
           ${q.opts.map((opt, oIdx) => `
-            <div id="pyq-q-${qIdx}-opt-${oIdx}" onclick="selectPyqOpt(${qIdx}, ${oIdx})" style="padding:9px 11px; border:1.5px solid #e4e4e7; border-radius:10px; font-size:0.8rem; cursor:pointer; background:#fafafa; transition:0.15s;">
+            <div id="tq-${qIdx}-o-${oIdx}" onclick="pickTestOpt(${qIdx}, ${oIdx})" style="padding:9px 11px; border:1.5px solid var(--border); border-radius:10px; font-size:0.8rem; cursor:pointer; background:#fafafa;">
               <strong>${String.fromCharCode(65 + oIdx)}.</strong> ${opt}
             </div>
-          `).join('')}
+          `).join("")}
         </div>
       </div>
-    `).join('');
+    `).join("");
 
-    const bottomSubmitHtml = `
-      <button onclick="submitPyqQuiz()" style="width:100%; background:var(--accent); color:white; border:none; padding:13px; border-radius:14px; font-size:0.88rem; font-weight:800; margin:6px 0 20px; cursor:pointer;">
-        Submit & View Score
+    document.getElementById("reader-content").innerHTML = stickyBar + qHtml + `
+      <button class="btn btn-primary btn-full" style="padding:13px; margin:6px 0 22px;" onclick="submitInteractiveTest()">
+        Submit Test & Calculate Net Score
       </button>`;
+    showScreen("screen-note-reader");
 
-    document.getElementById('reader-content').innerHTML = timerBarHtml + quizCardsHtml + bottomSubmitHtml;
-    document.getElementById('reader-quiz-btn').onclick = () => submitPyqQuiz();
-    window.scrollTo(0, 0);
-
-    pyqTimerInterval = setInterval(() => {
-      if (!pyqQuizState) return clearInterval(pyqTimerInterval);
-      pyqQuizState.secondsLeft--;
-      const clockEl = document.getElementById('pyq-timer-clock');
-      if (clockEl) {
-        clockEl.innerText = `⏱️ ${formatTime(Math.max(0, pyqQuizState.secondsLeft))}`;
-        if (pyqQuizState.secondsLeft <= 60) clockEl.style.color = '#f87171';
+    activeTimer = setInterval(() => {
+      if (!activeQuizState) return clearActiveTimer();
+      activeQuizState.secondsLeft--;
+      const el = document.getElementById("test-clock");
+      if (el) {
+        el.innerText = `⏱️ ${fmt(Math.max(0, activeQuizState.secondsLeft))}`;
+        if (activeQuizState.secondsLeft <= 60) el.style.color = "#f87171";
       }
-      if (pyqQuizState.secondsLeft <= 0) {
-        clearInterval(pyqTimerInterval);
-        submitPyqQuiz();
+      if (activeQuizState.secondsLeft <= 0) {
+        clearActiveTimer();
+        submitInteractiveTest();
       }
     }, 1000);
   }
 
-  function selectPyqOpt(qIdx, oIdx) {
-    if (!pyqQuizState) return;
-    pyqQuizState.answers[qIdx] = oIdx;
-
-    const totalOpts = pyqQuizState.questions[qIdx].opts.length;
-    for (let i = 0; i < totalOpts; i++) {
-      const el = document.getElementById(`pyq-q-${qIdx}-opt-${i}`);
+  function pickTestOpt(qIdx, oIdx) {
+    if (!activeQuizState) return;
+    activeQuizState.answers[qIdx] = oIdx;
+    const len = activeQuizState.questions[qIdx].opts.length;
+    for (let i = 0; i < len; i++) {
+      const el = document.getElementById(`tq-${qIdx}-o-${i}`);
       if (!el) continue;
-      if (i === oIdx) {
-        el.style.borderColor = 'var(--accent)';
-        el.style.background = '#eef2ff';
-        el.style.fontWeight = '700';
-      } else {
-        el.style.borderColor = '#e4e4e7';
-        el.style.background = '#fafafa';
-        el.style.fontWeight = '400';
-      }
+      el.style.borderColor = (i === oIdx) ? "var(--accent)" : "var(--border)";
+      el.style.background = (i === oIdx) ? "var(--accent-soft)" : "#fafafa";
+      el.style.fontWeight = (i === oIdx) ? "700" : "400";
     }
-
-    const attempted = pyqQuizState.answers.filter(a => a !== null).length;
-    const countEl = document.getElementById('pyq-answered-count');
-    if (countEl) countEl.innerText = `Attempted: ${attempted} / ${pyqQuizState.questions.length}`;
+    const clr = document.getElementById(`clr-${qIdx}`);
+    if (clr) clr.style.display = "inline";
+    updateAttemptCounter();
   }
 
-  function submitPyqQuiz() {
-    if (pyqTimerInterval) clearInterval(pyqTimerInterval);
-    if (!pyqQuizState) return;
+  function clearTestOpt(qIdx) {
+    if (!activeQuizState) return;
+    activeQuizState.answers[qIdx] = null;
+    const len = activeQuizState.questions[qIdx].opts.length;
+    for (let i = 0; i < len; i++) {
+      const el = document.getElementById(`tq-${qIdx}-o-${i}`);
+      if (!el) continue;
+      el.style.borderColor = "var(--border)";
+      el.style.background = "#fafafa";
+      el.style.fontWeight = "400";
+    }
+    const clr = document.getElementById(`clr-${qIdx}`);
+    if (clr) clr.style.display = "none";
+    updateAttemptCounter();
+  }
 
-    const { examKey, activeSec, questions, answers } = pyqQuizState;
+  function updateAttemptCounter() {
+    if (!activeQuizState) return;
+    const attempted = activeQuizState.answers.filter(a => a !== null).length;
+    const el = document.getElementById("test-attempt-info");
+    if (el) el.innerText = `Attempted: ${attempted}/${activeQuizState.questions.length} • −${activeQuizState.negMark} neg`;
+  }
+
+  function submitInteractiveTest() {
+    clearActiveTimer();
+    if (!activeQuizState) return;
+    const { questions, answers, negMark, onBack, onRetry, onSubmitComplete } = activeQuizState;
+
     let correct = 0, wrong = 0, skipped = 0;
-
     questions.forEach((q, idx) => {
-      if (answers[idx] === null) skipped++;
-      else if (answers[idx] === q.ans) correct++;
-      else wrong++;
+      const userAns = answers[idx];
+      // Treat null OR auto-added BPSC Option E skip as skipped (0 penalty)
+      if (userAns === null || (q.isBpscSkipOptAdded && userAns === 4)) {
+        skipped++;
+      } else if (userAns === q.ans) {
+        correct++;
+      } else {
+        wrong++;
+      }
     });
 
-    const pct = Math.round((correct / questions.length) * 100);
+    const netScore = (correct - wrong * negMark).toFixed(2);
+    const attempted = correct + wrong;
+    const acc = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
 
-    const summaryHtml = `
-      <div class="card-white" style="padding:18px; margin-bottom:14px; text-align:center; border:2px solid var(--accent);">
-        <div style="font-size:0.75rem; font-weight:800; color:var(--accent); text-transform:uppercase;">PYQ Quiz Scorecard • ${activeSec}</div>
-        <div style="font-size:1.75rem; font-weight:900; margin:6px 0;">${correct} / ${questions.length} <span style="font-size:0.95rem; color:var(--muted);">(${pct}%)</span></div>
+    if (typeof onSubmitComplete === "function") onSubmitComplete(netScore, questions.length);
+    document.getElementById("reader-back-btn").onclick = onBack;
+
+    const scoreCard = `
+      <div class="card-white" style="text-align:center; border:2px solid var(--accent);">
+        <div style="font-size:0.73rem; font-weight:800; color:var(--accent); text-transform:uppercase;">Net Score (Negative Marking: −${negMark})</div>
+        <div style="font-size:1.85rem; font-weight:900; margin:6px 0;">${netScore} <span style="font-size:0.95rem; color:var(--muted);">/ ${questions.length}</span></div>
+        <div style="font-size:0.75rem; color:var(--muted); margin-bottom:10px;">
+          +${correct.toFixed(2)} Positive &nbsp;|&nbsp; −${(wrong * negMark).toFixed(2)} Penalty &nbsp;|&nbsp; Accuracy: <strong>${acc}%</strong>
+        </div>
         <div style="display:flex; justify-content:center; gap:14px; font-size:0.78rem; font-weight:700; margin-bottom:14px;">
-          <span style="color:var(--success);">✓ Correct: ${correct}</span>
-          <span style="color:#dc2626;">✕ Wrong: ${wrong}</span>
+          <span style="color:var(--success);">✓ Right: ${correct}</span>
+          <span style="color:var(--danger);">✕ Wrong: ${wrong}</span>
           <span style="color:var(--muted);">— Skipped: ${skipped}</span>
         </div>
-        <div style="display:flex; gap:8px; justify-content:center;">
-          <button onclick="startPyqQuiz('${examKey}', '${activeSec}')" style="background:var(--accent); color:white; border:none; padding:9px 14px; border-radius:10px; font-size:0.76rem; font-weight:800; cursor:pointer;">🔄 Retake Quiz</button>
-          <button onclick="openPyqViewer('${examKey}', '${activeSec}')" style="background:var(--mint); color:var(--success); border:none; padding:9px 14px; border-radius:10px; font-size:0.76rem; font-weight:800; cursor:pointer;">📖 Study View</button>
+        <div style="display:flex; gap:8px;">
+          <button id="score-retry-btn" class="btn btn-primary" style="flex:1;">🔄 Next / Retake</button>
+          <button id="score-back-btn" class="btn btn-outline" style="flex:1;">← Back</button>
         </div>
       </div>`;
 
-    const reviewHtml = questions.map((q, idx) => {
+    const review = questions.map((q, idx) => {
       const userAns = answers[idx];
-      const statusBadge = userAns === null
-        ? `<span style="font-size:0.7rem; font-weight:800; color:#71717a;">— SKIPPED</span>`
+      const isSkipped = userAns === null || (q.isBpscSkipOptAdded && userAns === 4);
+      const badge = isSkipped
+        ? `<span style="font-size:0.7rem; font-weight:800; color:#64748b;">— SKIPPED (0)</span>`
         : userAns === q.ans
-          ? `<span style="font-size:0.7rem; font-weight:800; color:var(--success);">✓ CORRECT</span>`
-          : `<span style="font-size:0.7rem; font-weight:800; color:#dc2626;">✕ WRONG</span>`;
+          ? `<span style="font-size:0.7rem; font-weight:800; color:var(--success);">✓ CORRECT (+1)</span>`
+          : `<span style="font-size:0.7rem; font-weight:800; color:var(--danger);">✕ WRONG (−${negMark})</span>`;
 
       return `
-        <div class="card-white" style="padding:15px; margin-bottom:12px;">
+        <div class="card-white" style="padding:14px; margin-bottom:11px;">
           <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
-            <span style="font-size:0.72rem; font-weight:800; color:var(--accent);">Q${idx + 1} • ${q.sec}</span>
-            ${statusBadge}
+            <span style="font-size:0.72rem; font-weight:800; color:var(--accent);">Q${idx + 1} • ${q.sec || "General"}</span>
+            ${badge}
           </div>
-          <div style="font-size:0.86rem; font-weight:700; line-height:1.45; margin-bottom:8px;">${q.q}</div>
-          <div style="display:flex; flex-direction:column; gap:6px; margin-bottom:8px;">
+          <div style="font-size:0.84rem; font-weight:700; line-height:1.45; margin-bottom:8px; white-space:pre-line;">${q.q}</div>
+          <div style="display:flex; flex-direction:column; gap:6px;">
             ${q.opts.map((opt, i) => {
-              let bg = '#fafafa', border = '#e4e4e7', color = '#27272a';
-              if (i === q.ans) { bg = 'var(--mint)'; border = 'var(--success)'; color = 'var(--success)'; }
-              else if (i === userAns && userAns !== q.ans) { bg = '#fee2e2'; border = '#ef4444'; color = '#b91c1c'; }
-              return `<div style="padding:8px 10px; border:1.5px solid ${border}; background:${bg}; color:${color}; border-radius:9px; font-size:0.79rem; font-weight:${(i===q.ans||i===userAns)?'700':'400'};">
+              let bg = "#fafafa", border = "var(--border)", color = "var(--text)";
+              if (i === q.ans) { bg = "var(--mint)"; border = "var(--success)"; color = "var(--success)"; }
+              else if (!isSkipped && i === userAns && userAns !== q.ans) { bg = "var(--danger-bg)"; border = "var(--danger)"; color = "var(--danger)"; }
+              return `<div style="padding:8px 10px; border:1.5px solid ${border}; background:${bg}; color:${color}; border-radius:9px; font-size:0.79rem; font-weight:${(i === q.ans || i === userAns) ? "700" : "400"};">
                 <strong>${String.fromCharCode(65 + i)}.</strong> ${opt}
               </div>`;
-            }).join('')}
+            }).join("")}
           </div>
-          ${q.exp ? `<div class="sol-exp"><strong>Explanation:</strong> ${q.exp}</div>` : ''}
+          ${q.exp ? `<div class="sol-exp"><strong>Explanation:</strong> ${q.exp}</div>` : ""}
         </div>`;
-    }).join('');
+    }).join("");
 
-    document.getElementById('reader-content').innerHTML = summaryHtml + reviewHtml;
-    document.getElementById('reader-quiz-btn').onclick = () => openPyqViewer(examKey, activeSec);
+    document.getElementById("reader-content").innerHTML = scoreCard + review;
+    document.getElementById("score-retry-btn").onclick = onRetry;
+    document.getElementById("score-back-btn").onclick = onBack;
     window.scrollTo(0, 0);
   }
 
-
-  function renderAlerts() {
-    const alerts = [
-      { t:'BPSC TRE 4.0 PGT Computer Science', st:'ACTIVE', d:'Dec 2026', desc:'Check official syllabus, 5-option OMR pattern & schedule.', link:'https://bpsc.bih.nic.in' },
-      { t:'DSSSB TGT & PGT Computer Science', st:'UPCOMING', d:'2026-27', desc:'Expected vacancy notification for Delhi Govt schools.', link:'https://dsssb.delhi.gov.in' },
-      { t:'KVS & NVS PGT CS Recruitment', st:'SYLLABUS', d:'2026', desc:'NCERT Class 11-12 Python, SQL & Networks weightage guide.', link:'https://kvsangathan.nic.in' }
-    ];
-    document.getElementById('alerts-list').innerHTML = alerts.map(a => `
-      <div class="card-white"><div style="display:flex; justify-content:space-between; margin-bottom:6px;"><span class="tag-pro">${a.st}</span><span style="font-size:0.72rem; color:var(--muted);">${a.d}</span></div><div style="font-weight:800; margin-bottom:4px;">${a.t}</div><p style="font-size:0.78rem; color:var(--muted); margin-bottom:10px;">${a.desc}</p><button class="btn btn-soft" style="width:100%; padding:9px;" onclick="window.open('${a.link}','_blank')">Official Website ↗</button></div>
-    `).join('');
+  /* =====================================================================
+     11. PRO MODAL (UPI QR + WHATSAPP PAYMENT + ACTIVATION CODE)
+     ===================================================================== */
+  function openProModal() {
+    document.getElementById("pro-price-badge").innerText = `₹${APP_CONFIG.proPriceINR}`;
+    document.getElementById("pro-upi-text").innerText = APP_CONFIG.upiId;
+    const upiUrl = `upi://pay?pa=${encodeURIComponent(APP_CONFIG.upiId)}&pn=${encodeURIComponent(APP_CONFIG.upiPayeeName)}&am=${APP_CONFIG.proPriceINR}&cu=INR&tn=${encodeURIComponent("Pathshala PRO Batch Unlock")}`;
+    document.getElementById("pro-upi-deeplink").href = upiUrl;
+    document.getElementById("pro-code-msg").innerText = "";
+    document.getElementById("pro-modal").classList.add("open");
   }
 
-  function openPdf(url, unlocked) {
-    if (unlocked) {
-      if (url === '#') alert('PDF link will be uploaded here soon!');
-      else window.open(url, '_blank');
-    } else openModal();
+  function closeProModal() {
+    document.getElementById("pro-modal").classList.remove("open");
   }
 
-  function openProOrStartFull() {
-    if (currentUser && currentUser.isPremium) startSmartQuiz('CS_MIXED', 'Full-Length Pro Mock', false);
-    else openModal();
-  }
-
-  // ================= SMART 10+ QUESTION MOCK ENGINE (Easy → Mod → Hard) =================
-  let activeQuestions = [];
-  let activeTestTitle = '';
-  let currentQIndex = 0;
-  let userAnswers = [];
-  let timerInterval = null;
-  let timeLeftSeconds = 0;
-
-  function shuffle(arr) { return [...arr].sort(() => Math.random() - 0.5); }
-
-  function startSmartQuiz(cat, title, isBilingual) {
-    let pool = cat === 'CS_MIXED' ? questionBank.filter(q => q.cat === 'CS') : questionBank.filter(q => q.cat === cat);
-
-    // Ensure at least 10 questions by filling from related pool if needed
-    if (pool.length < 10) {
-      const others = shuffle(questionBank.filter(q => !pool.includes(q) && (cat === 'CS' || cat === 'CS_MIXED' ? q.cat === 'CS' : q.cat !== 'CS')));
-      pool = [...pool, ...others].slice(0, 10);
+  function copyUpiId() {
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(APP_CONFIG.upiId);
+      alert(`UPI ID copied: ${APP_CONFIG.upiId}`);
+    } else {
+      prompt("Copy this UPI ID:", APP_CONFIG.upiId);
     }
-
-    const easy = shuffle(pool.filter(q => q.level === 'easy')).slice(0, 5);
-    const mod = shuffle(pool.filter(q => q.level === 'moderate')).slice(0, 5);
-    const hard = shuffle(pool.filter(q => q.level === 'hard')).slice(0, 5);
-    activeQuestions = [...easy, ...mod, ...hard];
-
-    activeTestTitle = title;
-    currentQIndex = 0;
-    userAnswers = new Array(activeQuestions.length).fill(null);
-    timeLeftSeconds = activeQuestions.length * 60;
-
-    document.getElementById('exam-title-bar').innerText = title;
-    document.getElementById('exam-lang-toggle').style.display = isBilingual ? 'inline-flex' : 'none';
-    document.getElementById('floating-nav').classList.remove('show');
-    showScreen('screen-exam');
-    renderQuestion();
-
-    clearInterval(timerInterval);
-    updateTimer();
-    timerInterval = setInterval(() => {
-      timeLeftSeconds--;
-      updateTimer();
-      if (timeLeftSeconds <= 0) { clearInterval(timerInterval); submitTest(); }
-    }, 1000);
   }
 
-  function updateTimer() {
-    const m = Math.floor(timeLeftSeconds / 60), s = timeLeftSeconds % 60;
-    document.getElementById('timer-display').innerText = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  function sendPaymentOnWhatsApp() {
+    const u = getUser() || { name: "Aspirant", contact: "-", exam: "BPSC" };
+    const msg = `Hello Sir! I have paid ₹${APP_CONFIG.proPriceINR} for Teacher Exam Pathshala PRO.\nName: ${u.name}\nTarget Exam: ${u.exam}\nContact: ${u.contact}\nAttaching payment screenshot here.`;
+    window.open(`https://wa.me/${APP_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`, "_blank");
   }
 
-  function renderQuestion() {
-    const q = activeQuestions[currentQIndex];
-    const useHi = appLang === 'hi' && q.q_hi;
-    document.getElementById('q-topic-badge').innerText = `Q${currentQIndex + 1}/${activeQuestions.length} • ${q.sub}`;
-    document.getElementById('q-diff-badge').innerText = q.level.toUpperCase();
-    document.getElementById('q-text').innerText = useHi ? q.q_hi : q.q_en;
-
-    const opts = useHi ? q.opts_hi : q.opts_en;
-    document.getElementById('options-container').innerHTML = opts.map((o, i) => `
-      <button class="opt-btn ${userAnswers[currentQIndex] === i ? 'selected' : ''}" onclick="selectOpt(${i})">${String.fromCharCode(65+i)}. ${o}</button>
-    `).join('');
-
-    document.getElementById('question-palette').innerHTML = activeQuestions.map((_, i) => `
-      <button class="p-btn ${i===currentQIndex?'current':''} ${userAnswers[i]!==null?'answered':''}" onclick="currentQIndex=${i}; renderQuestion();">${i+1}</button>
-    `).join('');
+  function activateProCode() {
+    const entered = document.getElementById("pro-code-input").value.trim().toUpperCase();
+    const msgEl = document.getElementById("pro-code-msg");
+    if (APP_CONFIG.proUnlockCodes.includes(entered)) {
+      localStorage.setItem(PRO_KEY, "true");
+      msgEl.style.color = "var(--success)";
+      msgEl.innerText = "✓ PRO Activated Successfully! Unlocking all 20 Mocks & PDFs...";
+      refreshAllViews();
+      setTimeout(closeProModal, 1100);
+    } else {
+      msgEl.style.color = "var(--danger)";
+      msgEl.innerText = "✕ Invalid code. Send your UPI screenshot on WhatsApp to get your activation code.";
+    }
   }
 
-  function selectOpt(i) { userAnswers[currentQIndex] = i; renderQuestion(); }
-  function nextQuestion() { if (currentQIndex < activeQuestions.length - 1) { currentQIndex++; renderQuestion(); } }
-  function prevQuestion() { if (currentQIndex > 0) { currentQIndex--; renderQuestion(); } }
-
-  function submitTest() {
-    clearInterval(timerInterval);
-    let correct = 0, wrong = 0, skipped = 0;
-    const topicStats = {};
-
-    activeQuestions.forEach((q, i) => {
-      if (!topicStats[q.sub]) topicStats[q.sub] = { total: 0, correct: 0 };
-      topicStats[q.sub].total++;
-      if (userAnswers[i] === null) skipped++;
-      else if (userAnswers[i] === q.ans) { correct++; topicStats[q.sub].correct++; }
-      else wrong++;
-    });
-
-    const score = Number((correct - wrong * 0.25).toFixed(2));
-    const attempted = correct + wrong;
-    const accuracy = attempted ? Math.round((correct / attempted) * 100) : 0;
-    const weakTopics = [];
-
-    document.getElementById('res-score').innerText = `${score} / ${activeQuestions.length}`;
-    document.getElementById('res-accuracy').innerText = `Accuracy: ${accuracy}% • Negative Marking: -0.25`;
-    document.getElementById('res-correct').innerText = correct;
-    document.getElementById('res-wrong').innerText = wrong;
-    document.getElementById('res-skip').innerText = skipped;
-
-    document.getElementById('weak-area-list').innerHTML = Object.keys(topicStats).map(t => {
-      const pct = Math.round((topicStats[t].correct / topicStats[t].total) * 100);
-      const isWeak = pct < 50;
-      if (isWeak) weakTopics.push(t);
-      return `<div class="weak-row"><div><div style="font-weight:800; font-size:0.84rem;">${t}</div><div style="font-size:0.72rem; color:var(--muted);">${topicStats[t].correct}/${topicStats[t].total} Correct (${pct}%)</div></div><span class="${isWeak?'tag-pro':'tag-free'}">${isWeak?'WEAK AREA':'STRONG'}</span></div>`;
-    }).join('');
-
-    document.getElementById('solutions-list').innerHTML = activeQuestions.map((q, i) => {
-      const u = userAnswers[i];
-      const ok = u === q.ans;
-      return `<div class="sol-item">
-        <div style="display:flex; justify-content:space-between; margin-bottom:4px;"><span style="font-size:0.74rem; font-weight:800; color:var(--accent);">Q${i+1} • ${q.sub}</span><span class="${u===null?'tag-pro':(ok?'tag-free':'tag-pro')}">${u===null?'Skipped':(ok?'Correct ✓':'Wrong ✗')}</span></div>
-        <div style="font-size:0.84rem; font-weight:700; margin-bottom:4px;">${q.q_en}</div>
-        <div style="font-size:0.74rem; color:var(--success);">Correct: <strong>${q.opts_en[q.ans]}</strong></div>
-        ${q.exp ? `<div class="sol-exp"><strong>Explanation:</strong> ${q.exp}</div>` : ''}
-      </div>`;
-    }).join('');
-
-    const existing = JSON.parse(localStorage.getItem('tep_results') || '[]');
-    existing.push({ testTitle: activeTestTitle, score, totalMarks: activeQuestions.length, accuracy, weakTopics, submittedAt: new Date().toISOString() });
-    localStorage.setItem('tep_results', JSON.stringify(existing));
-
-    showScreen('screen-result');
-    document.getElementById('floating-nav').classList.add('show');
+  /* =====================================================================
+     12. STUDENT QUERY CHATTING SYSTEM
+     ===================================================================== */
+  function loadChatHistory() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(CHAT_KEY) || "[]");
+      if (saved.length > 0) return saved;
+    } catch (e) {}
+    return [{ role: "bot", text: "Namaste! Ask any doubt about BPSC TRE, DSSSB, KVS, NVS, Computer Science topics, or Pro Batch access. You can also send your question straight to WhatsApp anytime." }];
   }
 
-  function openModal() { document.getElementById('pro-modal').classList.add('show'); }
-  function closeModal() { document.getElementById('pro-modal').classList.remove('show'); }
+  function saveChatHistory(msgs) {
+    localStorage.setItem(CHAT_KEY, JSON.stringify(msgs.slice(-30)));
+  }
+
+  function renderChatMessages() {
+    const msgs = loadChatHistory();
+    const box = document.getElementById("chat-messages");
+    box.innerHTML = msgs.map(m => `<div class="chat-msg ${m.role === "user" ? "chat-user" : "chat-bot"}">${m.text}</div>`).join("");
+    box.scrollTop = box.scrollHeight;
+  }
+
+  function openChatDrawer() {
+    renderChatMessages();
+    document.getElementById("chat-modal").classList.add("open");
+  }
+
+  function closeChatDrawer() {
+    document.getElementById("chat-modal").classList.remove("open");
+  }
+
+  function getAutoBotReply(q) {
+    const t = q.toLowerCase();
+    if (t.includes("bpsc")) return "BPSC TRE 4.0 PGT CS has 150 Qs (30 Qualifying Language + 40 GS + 80 CS) with 5 options (A–E) and −0.33 negative marking. Selecting BPSC in your Profile automatically sets all mocks to this exact 5-option format!";
+    if (t.includes("dsssb") || t.includes("kvs") || t.includes("nvs")) return "DSSSB, KVS, and NVS follow a 4-option (A–D) CBT format (−0.25 negative marking for DSSSB/NVS; 0 for KVS). All 800 PYQs across BPSC, DSSSB, KVS & NVS are completely FREE inside the PYQ Vault tab.";
+    if (t.includes("pro") || t.includes("unlock") || t.includes("pay") || t.includes("pdf")) return `Pro unlocks all 20 Mega Mock Tests (2,000 PYQs), Unlimited Custom CS Pool Mocks, and Detailed PYQ PDFs for ₹${APP_CONFIG.proPriceINR}. Tap 👑 GET PRO at the top to pay via UPI and get your instant code on WhatsApp.`;
+    if (t.includes("2000") || t.includes("mock")) return "Open Home → '2,000 PYQ Mega Series' for 20 structured 100-question mocks (Mock #1 is Free!), or open Mocks → 'Smart 2,000 CS Pool Builder' to practice unseen CS & IT PYQs.";
+    return "Good question! I've saved your query here. Tap the green 'Ask Teacher Directly on WhatsApp' button below to send this exact doubt to our teacher desk for a personal explanation.";
+  }
+
+  function sendQuickQuery(text) {
+    document.getElementById("chat-input").value = text;
+    handleStudentChatSubmit();
+  }
+
+  function handleStudentChatSubmit() {
+    const input = document.getElementById("chat-input");
+    const text = input.value.trim();
+    if (!text) return;
+    const msgs = loadChatHistory();
+    msgs.push({ role: "user", text });
+    msgs.push({ role: "bot", text: getAutoBotReply(text) });
+    saveChatHistory(msgs);
+    input.value = "";
+    renderChatMessages();
+  }
+
+  function escalateChatToWhatsApp() {
+    const u = getUser() || { name: "Student", exam: "PGT CS" };
+    const msgs = loadChatHistory().filter(m => m.role === "user");
+    const lastQuery = msgs.length ? msgs[msgs.length - 1].text : "I have a doubt regarding PGT CS exam preparation.";
+    const text = `Hello Sir! Student Query from Teacher Exam Pathshala:\nName: ${u.name}\nExam: ${u.exam}\nDoubt: ${lastQuery}`;
+    window.open(`https://wa.me/${APP_CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`, "_blank");
+  }
+
+  /* =====================================================================
+     13. APP BOOT
+     ===================================================================== */
+  function bootApp() {
+    const user = getUser();
+    if (!user) {
+      showScreen("screen-auth");
+      return;
+    }
+    document.getElementById("app-topbar").style.display = "flex";
+    document.getElementById("floating-nav").classList.add("show");
+    document.getElementById("chat-fab").classList.add("show");
+    refreshAllViews();
+    switchTab("home");
+  }
+
+  window.addEventListener("DOMContentLoaded", bootApp);
 </script>
 </body>
 </html>
