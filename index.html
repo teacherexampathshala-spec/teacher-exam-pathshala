@@ -937,19 +937,71 @@
     `).join('');
   }
 
-  function renderPYQs() {
+    function renderPYQs() {
     const unlocked = currentUser && currentUser.isPremium;
     const pyqs = [
-      { t:'BPSC TRE 3.0 PGT Computer Science (2024)', free:true, url:'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf' },
-      { t:'BPSC TRE 2.0 PGT Computer Science (2023)', free:true, url:'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf' },
-      { t:'DSSSB TGT/PGT Computer Science Paper', free:false, url:'#' },
-      { t:'KVS / NVS PGT Computer Science Paper', free:false, url:'#' }
+      { id:'bpsc', t:'BPSC TRE (PGT Computer Science)', sub:'200 Section-Wise PYQs', free:true },
+      { id:'dsssb', t:'DSSSB (TGT / PGT Computer Science)', sub:'200 Section-Wise PYQs', free:true },
+      { id:'kvs', t:'KVS (PGT Computer Science)', sub:'200 Section-Wise PYQs', free:unlocked },
+      { id:'nvs', t:'NVS (PGT Computer Science)', sub:'200 Section-Wise PYQs', free:unlocked }
     ];
     document.getElementById('pyq-list').innerHTML = pyqs.map(p => {
       const ok = p.free || unlocked;
-      return `<div class="lesson-card" onclick="openPdf('${p.url}', ${ok})"><div class="pillar-icon" style="background:var(--mint);">📄</div><div class="lesson-info"><div class="lesson-title">${p.t}</div><div class="lesson-meta">Official PYQ PDF</div></div><span class="${ok?'tag-free':'tag-pro'}">${ok?'PDF':'PRO 🔒'}</span></div>`;
+      return `<div class="lesson-card" onclick="${ok ? `openPyqViewer('${p.id}')` : `openModal()`}">
+        <div class="pillar-icon" style="background:var(--mint);">📂</div>
+        <div class="lesson-info"><div class="lesson-title">${p.t}</div><div class="lesson-meta">${p.sub}</div></div>
+        <span class="${ok?'tag-free':'tag-pro'}">${ok?'OPEN':'PRO 🔒'}</span>
+      </div>`;
     }).join('');
   }
+
+  function openPyqViewer(examKey, activeSec = 'ALL') {
+    const map = {
+      bpsc: (typeof pyqBpsc !== 'undefined') ? pyqBpsc : null,
+      dsssb: (typeof pyqDsssb !== 'undefined') ? pyqDsssb : null,
+      kvs: (typeof pyqKvs !== 'undefined') ? pyqKvs : null,
+      nvs: (typeof pyqNvs !== 'undefined') ? pyqNvs : null
+    };
+    const data = map[examKey];
+    if (!data || !data.questions || data.questions.length === 0) {
+      return alert('PYQ bank for this exam is being uploaded soon!');
+    }
+
+    document.getElementById('reader-back-btn').onclick = () => switchTab('pyq');
+    document.getElementById('reader-title').innerText = data.title;
+
+    const sections = ['ALL', ...new Set(data.questions.map(q => q.sec))];
+    const filtered = activeSec === 'ALL' ? data.questions : data.questions.filter(q => q.sec === activeSec);
+
+    const chipsHtml = `<div class="chips-row" style="margin-bottom:14px;">
+      ${sections.map(s => `<div class="subj-chip" style="${s===activeSec ? 'background:var(--accent); color:white; border-color:var(--accent);' : ''}" onclick="openPyqViewer('${examKey}', '${s}')">${s}</div>`).join('')}
+    </div>`;
+
+    const countHtml = `<div style="font-size:0.76rem; font-weight:700; color:var(--muted); margin-bottom:10px;">Showing ${filtered.length} of ${data.questions.length} Questions</div>`;
+
+    const cardsHtml = filtered.map((q, idx) => `
+      <div class="card-white" style="padding:15px; margin-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+          <span style="font-size:0.72rem; font-weight:800; color:var(--accent);">Q${idx + 1} • ${q.sec}</span>
+          <span class="tag-free">${q.year || 'PYQ'}</span>
+        </div>
+        <div style="font-size:0.86rem; font-weight:700; line-height:1.45; margin-bottom:8px;">${q.q}</div>
+        <div style="font-size:0.8rem; color:#3f3f46; line-height:1.55; margin-bottom:8px;">
+          ${q.opts.map((o, i) => `<div><strong>${String.fromCharCode(65+i)}.</strong> ${o}</div>`).join('')}
+        </div>
+        <div style="background:var(--mint); color:var(--success); padding:7px 10px; border-radius:10px; font-size:0.76rem; font-weight:800;">
+          ✓ Answer: ${String.fromCharCode(65 + q.ans)}. ${q.opts[q.ans]}
+        </div>
+        ${q.exp ? `<div class="sol-exp"><strong>Explanation:</strong> ${q.exp}</div>` : ''}
+      </div>
+    `).join('');
+
+    document.getElementById('reader-content').innerHTML = chipsHtml + countHtml + cardsHtml;
+    document.getElementById('reader-quiz-btn').onclick = () => switchTab('tests');
+    showScreen('screen-note-reader');
+    document.getElementById('floating-nav').classList.add('show');
+  }
+
 
   function renderAlerts() {
     const alerts = [
