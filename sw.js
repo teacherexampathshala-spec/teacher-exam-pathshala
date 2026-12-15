@@ -1,4 +1,5 @@
-const CACHE_NAME = "tep-cache-v1";
+const CACHE_NAME = "tep-cache-v2";
+
 
 const CORE_ASSETS = [
   "./",
