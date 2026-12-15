@@ -2,116 +2,412 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Community & Social Hub — Teacher Exam Pathshala</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0F766E" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>Aspirant Community Hub — Teacher Exam Pathshala</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: #f4f6fb; color: #18181b; display: flex; justify-content: center; min-height: 100vh; padding: 16px; }
-    .wrap { width: 100%; max-width: 500px; }
-    .back-link { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; color: #4f46e5; font-weight: 800; font-size: 0.84rem; margin-bottom: 14px; }
-    .hero { background: linear-gradient(135deg, #312e81, #4f46e5); color: #fff; border-radius: 18px; padding: 20px; text-align: center; margin-bottom: 16px; box-shadow: 0 8px 20px rgba(79,70,229,0.22); }
-    .hero h1 { font-size: 1.2rem; font-weight: 900; margin-bottom: 5px; }
-    .hero p { font-size: 0.78rem; color: #e0e7ff; line-height: 1.45; }
-    .social-card {
-      background: #fff; border: 1px solid #e2e8f0; border-radius: 15px; padding: 14px;
-      margin-bottom: 11px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      text-decoration: none; color: #18181b; box-shadow: 0 4px 12px rgba(15,23,42,0.05);
-      transition: transform 0.15s;
+    :root {
+      /* Academic Teal & Warm Paper Palette */
+      --bg: #f4f6f5;
+      --surface: #ffffff;
+      --text: #13201e;
+      --muted: #526360;
+      --border: #dfe6e3;
+
+      --accent: #0f766e;
+      --accent-dark: #134e4a;
+      --accent-soft: #e6f4f1;
+      --accent-border: #99d5cc;
+
+      --success: #15803d;
+      --shadow: 0 2px 10px rgba(19, 32, 30, 0.05);
+      --shadow-lg: 0 10px 26px rgba(15, 118, 110, 0.16);
+      --radius: 16px;
+
+      --shell-max: 100vw;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
-    .social-card:active { transform: scale(0.98); }
-    .icon-box { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.35rem; flex-shrink: 0; }
-    .meta { flex: 1; }
-    .meta h3 { font-size: 0.9rem; font-weight: 900; }
-    .meta p { font-size: 0.73rem; color: #64748b; margin-top: 2px; }
-    .join-btn { padding: 7px 12px; border-radius: 10px; font-size: 0.74rem; font-weight: 800; color: #fff; white-space: nowrap; }
-    .note-box { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; border-radius: 12px; padding: 12px; font-size: 0.74rem; line-height: 1.5; margin-top: 14px; }
+
+    @media (min-width: 600px) {
+      :root {
+        --shell-max: 760px;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-text-size-adjust: 100%;
+      touch-action: manipulation;
+    }
+
+    body {
+      background: #e6ecea;
+      color: var(--text);
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      overscroll-behavior-y: contain;
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: var(--shell-max);
+      min-height: 100vh;
+      min-height: 100dvh;
+      background: var(--bg);
+      padding-bottom: calc(28px + var(--safe-bottom));
+      overflow-x: clip;
+    }
+
+    @media (min-width: 600px) {
+      .app-shell {
+        box-shadow: 0 0 36px rgba(19, 32, 30, 0.08);
+      }
+    }
+
+    /* Sticky Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: calc(10px + var(--safe-top)) clamp(12px, 3.5vw, 18px) 10px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .back-btn {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      font-size: 1.15rem;
+      font-weight: 900;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .back-btn:active { transform: scale(0.96); }
+
+    .header-text { min-width: 0; flex: 1; }
+    .header-title {
+      font-size: clamp(0.92rem, 4vw, 1.05rem);
+      font-weight: 900;
+      color: var(--accent-dark);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .header-sub {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .content {
+      padding: clamp(12px, 3.5vw, 18px);
+    }
+
+    /* Hero Banner */
+    .hero-banner {
+      background: linear-gradient(135deg, #134e4a 0%, #0f766e 60%, #0d9488 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: clamp(16px, 4.2vw, 22px);
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-lg);
+    }
+    .hero-pill {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .hero-banner h1 {
+      font-size: clamp(1.06rem, 4.5vw, 1.28rem);
+      font-weight: 900;
+      margin-bottom: 5px;
+    }
+    .hero-banner p {
+      font-size: clamp(0.78rem, 3.3vw, 0.86rem);
+      color: #ccfbf1;
+      line-height: 1.5;
+    }
+
+    /* Card */
+    .card-white {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: clamp(15px, 4vw, 20px);
+      margin-bottom: 14px;
+    }
+
+    /* Standard Clickable Social Icon Dock */
+    .social-dock {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: clamp(14px, 4vw, 22px);
+      padding: 12px 4px 6px;
+    }
+
+    .social-icon-btn {
+      width: clamp(58px, 16vw, 68px);
+      height: clamp(58px, 16vw, 68px);
+      border-radius: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(19, 32, 30, 0.14);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    .social-icon-btn:active {
+      transform: scale(0.93);
+      box-shadow: 0 3px 8px rgba(19, 32, 30, 0.12);
+    }
+    .social-icon-btn svg {
+      width: 30px;
+      height: 30px;
+      fill: currentColor;
+      display: block;
+    }
+
+    /* Official Brand Colours */
+    .brand-whatsapp  { background: #25D366; }
+    .brand-telegram  { background: #229ED9; }
+    .brand-youtube   { background: #FF0000; }
+    .brand-instagram { background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); }
+    .brand-facebook  { background: #1877F2; }
+
+    /* Buttons */
+    .btn {
+      border: none;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.84rem;
+      padding: 11px 15px;
+      min-height: 44px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      text-decoration: none;
+      width: 100%;
+      transition: transform 0.1s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-outline { background: #fff; color: var(--text); border: 1.5px solid var(--border); }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+    .btn-row .btn {
+      flex: 1;
+      min-width: 135px;
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <a href="index.html" class="back-link">← Back to Teacher Exam Pathshala</a>
+<div class="app-shell">
 
-    <div class="hero">
-      <div style="font-size:2rem; margin-bottom:6px;">📢</div>
-      <h1>Official Study Community</h1>
-      <p>Daily CS & GS MCQs, exam notifications, free PDF alerts, and doubt-clearing sessions for BPSC TRE, DSSSB, KVS & NVS aspirants.</p>
+  <!-- Sticky Header -->
+  <header class="topbar">
+    <a href="index.html" class="back-btn" aria-label="Back to App">←</a>
+    <div class="header-text">
+      <div class="header-title">Community Hub</div>
+      <div class="header-sub">Teacher Exam Pathshala</div>
+    </div>
+  </header>
+
+  <main class="content">
+    <!-- Hero -->
+    <div class="hero-banner">
+      <span class="hero-pill">BPSC TRE • DSSSB • KVS • NVS • EMRS</span>
+      <h1>Connect With Us</h1>
+      <p>Daily PYQ updates, exam alerts, revision PDFs, and aspirant discussions—tap any icon below to join.</p>
     </div>
 
-    <div id="social-list"></div>
-
-    <div class="note-box">
-      <strong>Need Personal Exam Guidance?</strong> Tap WhatsApp above to reach our support desk directly for syllabus help, PYQ doubts, or Pro Batch activation.
+    <!-- Icon-Only Social Dock -->
+    <div class="card-white" style="text-align:center;">
+      <div style="font-size:0.9rem; font-weight:900; color:var(--text); margin-bottom:4px;">Tap an Icon to Join</div>
+      <div style="font-size:0.75rem; color:var(--muted); margin-bottom:8px;">Official Teacher Exam Pathshala Channels</div>
+      <div id="social-dock" class="social-dock"></div>
     </div>
-  </div>
 
-  <script>
-    /* UPDATE YOUR REAL SOCIAL LINKS & NUMBERS HERE LATER */
-    const SOCIAL_LINKS = [
-      {
-        name: "WhatsApp Study Channel & Helpdesk",
-        desc: "Direct doubt support, exam alerts & Pro activation",
-        url: "https://wa.me/91XXXXXXXXXX?text=Hello%20Teacher%20Exam%20Pathshala!",
-        icon: "💬",
-        bg: "#dcfce7",
-        btnColor: "#16a34a",
-        cta: "Chat / Join"
-      },
-      {
-        name: "Telegram Aspirant Group",
-        desc: "Daily quizzes, PYQ polls & free PDFs",
-        url: "#telegram-link",
-        icon: "✈️",
-        bg: "#e0f2fe",
-        btnColor: "#0284c7",
-        cta: "Join Group"
-      },
-      {
-        name: "YouTube Channel",
-        desc: "Video PYQ solutions, Python & SQL marathons",
-        url: "#youtube-link",
-        icon: "▶️",
-        bg: "#fee2e2",
-        btnColor: "#dc2626",
-        cta: "Subscribe"
-      },
-      {
-        name: "Instagram Page",
-        desc: "1-minute reels, coding tricks & cheat sheets",
-        url: "#instagram-link",
-        icon: "📸",
-        bg: "#fce7f3",
-        btnColor: "#db2777",
-        cta: "Follow"
-      },
-      {
-        name: "Facebook Page",
-        desc: "Exam updates, vacancy notices & community posts",
-        url: "#facebook-link",
-        icon: "📘",
-        bg: "#dbeafe",
-        btnColor: "#2563eb",
-        cta: "Follow"
-      }
-    ];
+    <!-- Share App Card -->
+    <div class="card-white" style="background:linear-gradient(135deg,#f8faf9,#e6f4f1); border-color:var(--accent-border);">
+      <div style="font-size:0.9rem; font-weight:900; color:var(--accent-dark); margin-bottom:4px;">Share With Fellow Aspirants</div>
+      <p style="font-size:0.78rem; color:var(--muted); line-height:1.48;">
+        Help friends preparing for teaching exams by sharing this free PYQ &amp; mock test app.
+      </p>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="shareAppLink()">📤 Share App</button>
+        <button class="btn btn-outline" onclick="copyAppLink()">📋 Copy Link</button>
+      </div>
+      <div id="share-feedback" style="font-size:0.74rem; font-weight:800; color:var(--success); margin-top:8px; display:none;"></div>
+    </div>
 
-    document.getElementById("social-list").innerHTML = SOCIAL_LINKS.map(item => `
-      <a class="social-card" href="${item.url}" target="_blank" onclick="return checkSocial(this.href, '${item.name}')">
-        <div class="icon-box" style="background:${item.bg};">${item.icon}</div>
-        <div class="meta">
-          <h3>${item.name}</h3>
-          <p>${item.desc}</p>
-        </div>
-        <span class="join-btn" style="background:${item.btnColor};">${item.cta}</span>
-      </a>
-    `).join("");
+    <div style="margin-top:12px;">
+      <a href="index.html" class="btn btn-outline">← Back to Study Desk</a>
+    </div>
+  </main>
 
-    function checkSocial(href, name) {
-      if (href.includes("#") || href.includes("91XXXXXXXXXX")) {
-        alert(name + " link is coming very soon!");
-        return false;
-      }
-      return true;
+</div>
+
+<script>
+  /* =====================================================================
+     PASTE YOUR REAL LINKS BELOW.
+     LEAVE "" FOR ANY PLATFORM YOU WILL CREATE LATER — IT STAYS HIDDEN
+     UNTIL YOU ADD ITS URL.
+     ===================================================================== */
+  const COMMUNITY_CONFIG = {
+    appShareUrl: new URL("index.html", window.location.href).href,
+
+    socials: {
+      whatsapp:  "https://whatsapp.com/channel/https://whatsapp.com/channel/0029VbCWFFy4dTnQFaiJll30", // Active now — paste your WhatsApp link
+      telegram:  "https://t.me/babloo",             // Active now — paste your Telegram link
+      youtube:   "",                                                    // Paste YouTube link later to auto-show icon
+      instagram: "",                                                    // Paste Instagram link later to auto-show icon
+      facebook:  ""                                                     // Paste Facebook link later to auto-show icon
     }
-  </script>
+  };
+
+  /* Standard Official Vector Icons (Zero external image dependencies) */
+  const SOCIAL_ICONS = [
+    {
+      key: "whatsapp",
+      label: "Join on WhatsApp",
+      cls: "brand-whatsapp",
+      svg: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 2C6.51 2 2.02 6.489 2.02 12.01c0 1.766.461 3.49 1.337 5.012L2 22l5.107-1.339a9.97 9.97 0 0 0 4.924 1.298h.004c5.52 0 10.01-4.489 10.01-10.01C22.045 6.489 17.552 2 12.031 2zm5.815 14.122c-.245.69-1.43 1.318-1.978 1.4-.504.075-1.158.107-1.871-.118-.432-.137-.987-.32-1.696-.627-2.984-1.289-4.933-4.316-5.083-4.515-.148-.2-1.213-1.613-1.213-3.077 0-1.464.767-2.183 1.039-2.481.272-.298.594-.372.792-.372.198 0 .396.002.569.01.183.009.428-.069.669.512.248.596.842 2.059.916 2.208.074.149.124.322.025.521-.099.198-.149.322-.297.496-.149.174-.312.388-.446.521-.148.149-.303.31-.13.608.173.298.77 1.271 1.653 2.058 1.136 1.013 2.094 1.327 2.391 1.476.297.149.471.124.644-.074.173-.198.743-.868.941-1.166.198-.298.396-.248.669-.149.272.099 1.734.818 2.031.967.297.149.495.223.569.347.075.125.075.72-.17 1.41z"/></svg>`
+    },
+    {
+      key: "telegram",
+      label: "Join on Telegram",
+      cls: "brand-telegram",
+      svg: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.665 3.717l-17.73 6.837c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701h-.002l.002.001-.314 4.692c.46 0 .663-.211.921-.46l2.211-2.15 4.599 3.397c.848.467 1.457.227 1.668-.785l3.019-14.228c.309-1.239-.473-1.8-1.282-1.434z"/></svg>`
+    },
+    {
+      key: "youtube",
+      label: "Subscribe on YouTube",
+      cls: "brand-youtube",
+      svg: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>`
+    },
+    {
+      key: "instagram",
+      label: "Follow on Instagram",
+      cls: "brand-instagram",
+      svg: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>`
+    },
+    {
+      key: "facebook",
+      label: "Follow on Facebook",
+      cls: "brand-facebook",
+      svg: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.12 5.32H17V2.14A26.11 26.11 0 0 0 14.26 2c-2.72 0-4.58 1.66-4.58 4.7v2.62H6.61v3.56h3.07V22h3.68v-9.12h3.06l.46-3.56h-3.52V7.05c0-1.05.29-1.73 1.76-1.73z"/></svg>`
+    }
+  ];
+
+  function renderSocialDock() {
+    const dock = document.getElementById("social-dock");
+    const active = SOCIAL_ICONS.filter(item => {
+      const url = COMMUNITY_CONFIG.socials[item.key];
+      return url && url.trim() !== "";
+    });
+
+    if (active.length === 0) {
+      dock.innerHTML = `<div style="font-size:0.8rem; color:var(--muted);">Community channels coming soon!</div>`;
+      return;
+    }
+
+    dock.innerHTML = active.map(item => {
+      const url = COMMUNITY_CONFIG.socials[item.key].trim();
+      return `
+        <a class="social-icon-btn ${item.cls}"
+           href="${url}"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="${item.label}"
+           title="${item.label}"
+           onclick="return checkLiveUrl(this.href)">
+          ${item.svg}
+        </a>`;
+    }).join("");
+  }
+
+  function checkLiveUrl(url) {
+    if (url.includes("REPLACE_WITH_")) {
+      alert("Channel link will be live shortly!");
+      return false;
+    }
+    return true;
+  }
+
+  function showShareFeedback(msg) {
+    const el = document.getElementById("share-feedback");
+    el.innerText = msg;
+    el.style.display = "block";
+    setTimeout(() => { el.style.display = "none"; }, 3000);
+  }
+
+  async function shareAppLink() {
+    const shareText = `Preparing for BPSC TRE, DSSSB, KVS, NVS or EMRS? Practice free PYQs, subject notes & full-length mock tests on Teacher Exam Pathshala:\n${COMMUNITY_CONFIG.appShareUrl}`;
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: "Teacher Exam Pathshala",
+          text: "Free PYQs, Revision Notes & Mock Tests for BPSC TRE, DSSSB, KVS, NVS & EMRS:",
+          url: COMMUNITY_CONFIG.appShareUrl
+        });
+        return;
+      } catch (e) {
+        if (e.name === "AbortError") return;
+      }
+    }
+    window.open(`https://wa.me/?text=${encodeURIComponent(shareText)}`, "_blank");
+  }
+
+  function copyAppLink() {
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(COMMUNITY_CONFIG.appShareUrl).then(() => {
+        showShareFeedback("✓ App link copied! Paste it in any study group.");
+      });
+    } else {
+      prompt("Copy app link:", COMMUNITY_CONFIG.appShareUrl);
+    }
+  }
+
+  renderSocialDock();
+</script>
 </body>
 </html>
