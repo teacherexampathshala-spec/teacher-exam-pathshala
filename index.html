@@ -940,6 +940,20 @@
   <!-- ================= HOME SCREEN ================= -->
   <section id="screen-home" class="screen">
     <div class="hero-banner">
+          <!-- ONE-TAP ANDROID INSTALL BANNER (Auto-hides once installed) -->
+    <div id="pwa-install-banner" class="card-white" style="display:none; background:var(--accent-soft); border:1.5px solid var(--accent-border); padding:12px 14px;">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+        <div style="min-width:0; flex:1;">
+          <div style="font-size:0.84rem; font-weight:900; color:var(--accent-dark);">📲 Install Pathshala App</div>
+          <div style="font-size:0.72rem; color:var(--muted); margin-top:2px;">Fullscreen study mode • Works on slow data</div>
+        </div>
+        <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+          <button class="btn btn-primary btn-sm" onclick="triggerPwaInstall()">Install</button>
+          <button onclick="dismissInstallBanner()" aria-label="Dismiss" style="background:none; border:none; color:var(--muted); font-size:1rem; font-weight:900; padding:6px; cursor:pointer;">✕</button>
+        </div>
+      </div>
+    </div>
+
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px; flex-wrap:wrap;">
         <span id="home-exam-badge" style="background:rgba(255,255,255,0.18); padding:4px 10px; border-radius:99px; font-size:0.7rem; font-weight:800;">BPSC TRE 4.0</span>
         <span id="home-pro-status" style="font-size:0.72rem; font-weight:800; color:#fde68a;">FREE PLAN</span>
@@ -2484,6 +2498,52 @@
     if (stat) stat.innerText = "Ready!";
     setTimeout(proceed, remaining);
   }
+  /* =====================================================================
+     15. STAGE 3 PWA: SERVICE WORKER & ANDROID INSTALL PROMPT
+     ===================================================================== */
+  let deferredInstallPrompt = null;
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(() => {});
+    });
+  }
+
+  function isAppInstalled() {
+    return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+  }
+
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    if (!isAppInstalled() && safeGet("tep_install_dismissed") !== "1") {
+      const banner = document.getElementById("pwa-install-banner");
+      if (banner) banner.style.display = "block";
+    }
+  });
+
+  async function triggerPwaInstall() {
+    if (!deferredInstallPrompt) return;
+    deferredInstallPrompt.prompt();
+    const { outcome } = await deferredInstallPrompt.userChoice;
+    deferredInstallPrompt = null;
+    if (outcome === "accepted") {
+      const banner = document.getElementById("pwa-install-banner");
+      if (banner) banner.style.display = "none";
+    }
+  }
+
+  function dismissInstallBanner() {
+    safeSet("tep_install_dismissed", "1");
+    const banner = document.getElementById("pwa-install-banner");
+    if (banner) banner.style.display = "none";
+  }
+
+  window.addEventListener("appinstalled", () => {
+    deferredInstallPrompt = null;
+    const banner = document.getElementById("pwa-install-banner");
+    if (banner) banner.style.display = "none";
+  });
 
   window.addEventListener("DOMContentLoaded", () => enterApp(false));
 </script>
