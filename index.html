@@ -11,7 +11,7 @@
 
   <title>Teacher Exam Pathshala — Teaching Exam Preparation</title>
   
-  <script>
+  <style>
     :root {
       /* Academic Teal & Warm Paper Palette (Eye-Comfort Material 3) */
       --bg: #f4f6f5;
@@ -2573,45 +2573,12 @@
   let lastTrackedScreen = "screen-home";
 
   function getActiveScreenId() {
-    const screens = document.querySelectorAll('[id^="screen-"]');
-    for (const sc of screens) {
-      if (sc.id === "screen-splash") continue;
-      const style = window.getComputedStyle(sc);
-      if (style.display !== "none" && sc.offsetParent !== null) {
-        return sc.id;
-      }
-    }
-    return "screen-home";
-  }
-
-  function closeOpenOverlays() {
-    let closedAny = false;
-    document.querySelectorAll('.modal-backdrop, .drawer-backdrop, [id*="modal"], [id*="drawer"]').forEach((el) => {
-      const style = window.getComputedStyle(el);
-      if (style.display !== "none" && el.offsetParent !== null) {
-        el.style.display = "none";
-        el.classList.remove("open", "active", "show");
-        closedAny = true;
-      }
-    });
-    return closedAny;
-  }
-
-  function navigateToHomeScreen() {
-    const homeNavBtn = document.querySelector('.bottom-nav [onclick*="home"], .nav-item[onclick*="home"], .bottom-nav .nav-item:first-child, .bottom-nav button:first-child');
-    if (homeNavBtn) {
-      homeNavBtn.click();
-      return;
-    }
-    document.querySelectorAll('[id^="screen-"]').forEach((sc) => {
-      if (sc.id !== "screen-splash") {
-        sc.style.display = sc.id === "screen-home" ? "block" : "none";
-      }
-    });
+    const active = document.querySelector(".screen.active");
+    return active ? active.id : "screen-home";
   }
 
   function syncTopbarBackButton() {
-    const topbar = document.querySelector(".topbar");
+    const topbar = document.getElementById("app-topbar");
     if (!topbar) return;
 
     let backBtn = document.getElementById("app-topbar-back-btn");
@@ -2627,7 +2594,8 @@
     }
 
     const activeId = getActiveScreenId();
-    backBtn.style.display = activeId && activeId !== "screen-home" ? "inline-flex" : "none";
+    const showOnTabs = ["screen-notes", "screen-pyq", "screen-mock", "screen-profile"];
+    backBtn.style.display = showOnTabs.includes(activeId) ? "inline-flex" : "none";
   }
 
   function goBackInApp() {
@@ -2635,8 +2603,8 @@
       window.history.back();
       return;
     }
-    if (!closeOpenOverlays() && getActiveScreenId() !== "screen-home") {
-      navigateToHomeScreen();
+    if (getActiveScreenId() !== "screen-home") {
+      switchTab("home");
     }
     syncTopbarBackButton();
   }
@@ -2645,7 +2613,7 @@
     const currentScreen = getActiveScreenId();
     syncTopbarBackButton();
 
-    if (!isHandlingPopState && currentScreen !== lastTrackedScreen) {
+    if (!isHandlingPopState && currentScreen !== "screen-splash" && currentScreen !== lastTrackedScreen) {
       if (currentScreen !== "screen-home") {
         if (lastTrackedScreen === "screen-home") {
           window.history.pushState({ tepNav: true, screen: currentScreen }, "");
@@ -2662,18 +2630,43 @@
     navObserver.observe(document.body, {
       subtree: true,
       attributes: true,
-      attributeFilter: ["style", "class"]
+      attributeFilter: ["class"]
     });
   });
 
   window.addEventListener("popstate", () => {
     isHandlingPopState = true;
     try {
-      if (closeOpenOverlays()) {
+      const proModal = document.getElementById("pro-modal");
+      if (proModal && proModal.classList.contains("open")) {
+        closeProModal();
+        if (getActiveScreenId() !== "screen-home") {
+          window.history.pushState({ tepNav: true, screen: getActiveScreenId() }, "");
+        }
         return;
       }
-      if (getActiveScreenId() !== "screen-home") {
-        navigateToHomeScreen();
+
+      const chatModal = document.getElementById("chat-modal");
+      if (chatModal && chatModal.classList.contains("open")) {
+        closeChatDrawer();
+        if (getActiveScreenId() !== "screen-home") {
+          window.history.pushState({ tepNav: true, screen: getActiveScreenId() }, "");
+        }
+        return;
+      }
+
+      const currentScreen = getActiveScreenId();
+      if (currentScreen === "screen-note-reader") {
+        const readerBack = document.getElementById("reader-back-btn");
+        if (readerBack) readerBack.click();
+        if (getActiveScreenId() !== "screen-home") {
+          window.history.pushState({ tepNav: true, screen: getActiveScreenId() }, "");
+        }
+        return;
+      }
+
+      if (currentScreen !== "screen-home") {
+        switchTab("home");
         lastTrackedScreen = "screen-home";
       }
     } finally {
@@ -2681,6 +2674,7 @@
       setTimeout(() => { isHandlingPopState = false; }, 50);
     }
   });
+
   
   window.addEventListener("DOMContentLoaded", () => enterApp(false));
 </script>
