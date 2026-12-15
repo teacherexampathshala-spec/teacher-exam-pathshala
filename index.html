@@ -2567,6 +2567,122 @@
     if (banner) banner.style.display = "none";
   });
 
+  /* =====================================================================
+     16. ANDROID BACK BUTTON & IN-APP BACK NAVIGATION CONTROLLER
+     ===================================================================== */
+  let isHandlingPopState = false;
+  let lastTrackedScreen = "screen-home";
+
+  function getActiveScreenId() {
+    const screens = document.querySelectorAll('[id^="screen-"]');
+    for (const sc of screens) {
+      if (sc.id === "screen-splash") continue;
+      const style = window.getComputedStyle(sc);
+      if (style.display !== "none" && sc.offsetParent !== null) {
+        return sc.id;
+      }
+    }
+    return "screen-home";
+  }
+
+  function closeOpenOverlays() {
+    let closedAny = false;
+    document.querySelectorAll('.modal-backdrop, .drawer-backdrop, [id*="modal"], [id*="drawer"]').forEach((el) => {
+      const style = window.getComputedStyle(el);
+      if (style.display !== "none" && el.offsetParent !== null) {
+        el.style.display = "none";
+        el.classList.remove("open", "active", "show");
+        closedAny = true;
+      }
+    });
+    return closedAny;
+  }
+
+  function navigateToHomeScreen() {
+    const homeNavBtn = document.querySelector('.bottom-nav [onclick*="home"], .nav-item[onclick*="home"], .bottom-nav .nav-item:first-child, .bottom-nav button:first-child');
+    if (homeNavBtn) {
+      homeNavBtn.click();
+      return;
+    }
+    document.querySelectorAll('[id^="screen-"]').forEach((sc) => {
+      if (sc.id !== "screen-splash") {
+        sc.style.display = sc.id === "screen-home" ? "block" : "none";
+      }
+    });
+  }
+
+  function syncTopbarBackButton() {
+    const topbar = document.querySelector(".topbar");
+    if (!topbar) return;
+
+    let backBtn = document.getElementById("app-topbar-back-btn");
+    if (!backBtn) {
+      backBtn = document.createElement("button");
+      backBtn.id = "app-topbar-back-btn";
+      backBtn.className = "app-back-btn";
+      backBtn.type = "button";
+      backBtn.setAttribute("aria-label", "Go back");
+      backBtn.textContent = "←";
+      backBtn.onclick = goBackInApp;
+      topbar.insertBefore(backBtn, topbar.firstChild);
+    }
+
+    const activeId = getActiveScreenId();
+    backBtn.style.display = activeId && activeId !== "screen-home" ? "inline-flex" : "none";
+  }
+
+  function goBackInApp() {
+    if (window.history.state && window.history.state.tepNav) {
+      window.history.back();
+      return;
+    }
+    if (!closeOpenOverlays() && getActiveScreenId() !== "screen-home") {
+      navigateToHomeScreen();
+    }
+    syncTopbarBackButton();
+  }
+
+  const navObserver = new MutationObserver(() => {
+    const currentScreen = getActiveScreenId();
+    syncTopbarBackButton();
+
+    if (!isHandlingPopState && currentScreen !== lastTrackedScreen) {
+      if (currentScreen !== "screen-home") {
+        if (lastTrackedScreen === "screen-home") {
+          window.history.pushState({ tepNav: true, screen: currentScreen }, "");
+        } else {
+          window.history.replaceState({ tepNav: true, screen: currentScreen }, "");
+        }
+      }
+      lastTrackedScreen = currentScreen;
+    }
+  });
+
+  window.addEventListener("DOMContentLoaded", () => {
+    syncTopbarBackButton();
+    navObserver.observe(document.body, {
+      subtree: true,
+      attributes: true,
+      attributeFilter: ["style", "class"]
+    });
+  });
+
+  window.addEventListener("popstate", () => {
+    isHandlingPopState = true;
+    try {
+      if (closeOpenOverlays()) {
+        return;
+      }
+      if (getActiveScreenId() !== "screen-home") {
+        navigateToHomeScreen();
+        lastTrackedScreen = "screen-home";
+      }
+    } finally {
+      syncTopbarBackButton();
+      setTimeout(() => { isHandlingPopState = false; }, 50);
+    }
+  });
+  
   window.addEventListener("DOMContentLoaded", () => enterApp(false));
 </script>
 </body>
