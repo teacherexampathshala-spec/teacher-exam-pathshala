@@ -1,5 +1,4 @@
-const CACHE_NAME = "tep-cache-v2";
-
+const CACHE_NAME = "tep-cache-v3";
 
 const CORE_ASSETS = [
   "./",
@@ -42,7 +41,7 @@ self.addEventListener("activate", (event) => {
   self.clients.claim();
 });
 
-/* Fetch: Network-First for same-origin GET requests, instant offline fallback */
+/* Fetch: Network-First (bypassing browser HTTP cache) with instant offline fallback */
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
 
@@ -50,7 +49,7 @@ self.addEventListener("fetch", (event) => {
   if (reqUrl.origin !== self.location.origin) return;
 
   event.respondWith(
-    fetch(event.request)
+    fetch(event.request, { cache: "no-store" })
       .then((networkRes) => {
         if (networkRes && networkRes.status === 200) {
           const copy = networkRes.clone();
