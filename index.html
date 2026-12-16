@@ -1260,7 +1260,7 @@
   /* =====================================================================
      1. MASTER CONFIGURATION — EDIT LINKS, NUMBERS, UPI, SPLASH & PDFs HERE
      ===================================================================== */
-  const APP_CONFIG = {
+    const APP_CONFIG = {
     splashImage: "splash.png",
     whatsappNumber: "919716401142",
     upiId: "singh123601@ybi",
@@ -1268,6 +1268,8 @@
     proPriceINR: 99,
     proUnlockCodes: ["TEPPRO2026", "PATHSHALA99"],
     freePoolTrialLimit: 80,
+    googleSheetUrl: "https://docs.google.com/spreadsheets/d/1E9QEjcSc4c7n8NQdSd-55E0Mk8EMVFxLVyphyCDNErw/edit?pli=1&gid=0#gid=0",
+
 
     detailedPdfs: [
       { title: "BPSC TRE 4.0 CS Complete PYQ Notes", desc: "Python, DBMS, OS, Networks & COA summary", file: "pdfs/bpsc_cs_pyq_notes.pdf", free: true },
@@ -1532,14 +1534,60 @@
   /* =====================================================================
      5. AUTH & NAVIGATION (WITH NATIVE FOCUS MODE FOR READER/QUIZ)
      ===================================================================== */
+    function syncStudentToSheet(userObj) {
+    if (!userObj || !APP_CONFIG.googleSheetUrl || APP_CONFIG.googleSheetUrl.includes("YOUR_DEPLOYED_ID")) {
+      return;
+    }
+    if (!navigator.onLine) {
+      userObj.pendingSync = true;
+      safeSet(USER_KEY, JSON.stringify(userObj));
+      return;
+    }
+
+    const isInstalledPwa = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+    const payload = {
+      name: userObj.name,
+      contact: userObj.contact,
+      exam: userObj.exam,
+      source: isInstalledPwa ? "Installed Android PWA" : "Mobile / Web Browser"
+    };
+
+    fetch(APP_CONFIG.googleSheetUrl, {
+      method: "POST",
+      mode: "no-cors",
+      keepalive: true,
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    })
+      .then(() => {
+        if (userObj.pendingSync) {
+          delete userObj.pendingSync;
+          safeSet(USER_KEY, JSON.stringify(userObj));
+        }
+      })
+      .catch(() => {
+        userObj.pendingSync = true;
+        safeSet(USER_KEY, JSON.stringify(userObj));
+      });
+  }
+
+  window.addEventListener("online", () => {
+    const u = getUser();
+    if (u && u.pendingSync) syncStudentToSheet(u);
+  });
+
   function registerStudent() {
     const name = document.getElementById("auth-name").value.trim();
     const contact = document.getElementById("auth-contact").value.trim();
     const exam = document.getElementById("auth-exam").value;
     if (!name || !contact) return alert("Please enter both your Name and Mobile/Email.");
-    safeSet(USER_KEY, JSON.stringify({ name, contact, exam, joined: new Date().toISOString() }));
+
+    const userObj = { name, contact, exam, joined: new Date().toISOString(), pendingSync: true };
+    safeSet(USER_KEY, JSON.stringify(userObj));
+    syncStudentToSheet(userObj);
     enterApp(true);
   }
+
 
   function changeTargetExam(newExam) {
     const u = getUser();
