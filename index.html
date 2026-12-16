@@ -4,18 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0F766E" />
-    <meta name="theme-color" content="#0F766E" />
   <meta name="color-scheme" content="light only" />
   <meta name="mobile-web-app-capable" content="yes" />
-
-  <meta name="mobile-web-app-capable" content="yes" />
-    <link rel="manifest" href="manifest.json" />
+  <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
   <link rel="apple-touch-icon" href="icon-192.png" />
 
   <title>Teacher Exam Pathshala — Teaching Exam Preparation</title>
-  
-       <style>
+
+  <style>
     :root {
       color-scheme: light only;
       forced-color-adjust: none;
@@ -25,7 +22,8 @@
       --surface: #ffffff;
       --surface-alt: #f8faf9;
       --text: #13201e;
-      /* ... keep all the rest of your existing :root variables as they are ... */
+      --muted: #526360;
+      --border: #dfe6e3;
 
       --accent: #0f766e;
       --accent-dark: #134e4a;
@@ -71,7 +69,7 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-        html {
+    html {
       color-scheme: light only;
       font-size: 16px;
       -webkit-text-size-adjust: 100%;
@@ -369,6 +367,7 @@
       transition: transform 0.1s ease, opacity 0.15s ease;
     }
     .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.65; cursor: not-allowed; }
     .btn-sm { min-height: 36px; padding: 7px 12px; font-size: 0.75rem; }
     .btn-primary { background: var(--accent); color: #fff; }
     .btn-pro { background: linear-gradient(135deg, #d97706, #b45309); color: #fff; }
@@ -783,7 +782,8 @@
       align-items: flex-start;
       gap: 6px;
     }
-      /* In-App Topbar Back Button */
+
+    /* In-App Topbar Back Button */
     .app-back-btn {
       display: none;
       align-items: center;
@@ -801,8 +801,6 @@
       margin-right: 4px;
     }
     .app-back-btn:active { transform: scale(0.95); }
-
-    
   </style>
 </head>
 <body>
@@ -926,12 +924,12 @@
         <div style="display:flex; flex-direction:column; gap:13px;">
           <div>
             <label class="form-label">Full Name *</label>
-            <input id="auth-name" class="input-field" type="text" placeholder="e.g., Rahul Kumar" autocomplete="name" />
+            <input id="auth-name" class="input-field" type="text" maxlength="60" placeholder="e.g., Rahul Kumar" autocomplete="name" oninput="clearAuthError()" />
           </div>
 
           <div>
-            <label class="form-label">Mobile Number or Email *</label>
-            <input id="auth-contact" class="input-field" type="text" placeholder="e.g., 9876543210" autocomplete="tel" />
+            <label class="form-label">10-Digit Mobile Number or Email *</label>
+            <input id="auth-contact" class="input-field" type="text" maxlength="60" placeholder="e.g., 9876543210" autocomplete="tel" oninput="clearAuthError()" />
           </div>
 
           <div>
@@ -945,7 +943,9 @@
             </select>
           </div>
 
-          <button type="button" class="btn btn-primary btn-full" style="margin-top:4px;" onclick="registerStudent()">
+          <div id="auth-error" style="display:none; background:var(--danger-bg); color:var(--danger); border:1px solid #fecaca; padding:9px 12px; border-radius:10px; font-size:0.78rem; font-weight:700;"></div>
+
+          <button id="auth-submit-btn" type="button" class="btn btn-primary btn-full" style="margin-top:4px;" onclick="registerStudent()">
             Start Preparing Free →
           </button>
         </div>
@@ -968,19 +968,19 @@
   <!-- ================= HOME SCREEN ================= -->
   <section id="screen-home" class="screen">
     <div class="hero-banner">
-          <!-- ONE-TAP ANDROID INSTALL BANNER (Auto-hides once installed) -->
-    <div id="pwa-install-banner" class="card-white" style="display:none; background:var(--accent-soft); border:1.5px solid var(--accent-border); padding:12px 14px;">
-      <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
-        <div style="min-width:0; flex:1;">
-          <div style="font-size:0.84rem; font-weight:900; color:var(--accent-dark);">📲 Install Pathshala App</div>
-          <div style="font-size:0.72rem; color:var(--muted); margin-top:2px;">Fullscreen study mode • Works on slow data</div>
-        </div>
-        <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
-          <button class="btn btn-primary btn-sm" onclick="triggerPwaInstall()">Install</button>
-          <button onclick="dismissInstallBanner()" aria-label="Dismiss" style="background:none; border:none; color:var(--muted); font-size:1rem; font-weight:900; padding:6px; cursor:pointer;">✕</button>
+      <!-- ONE-TAP ANDROID INSTALL BANNER (Auto-hides once installed) -->
+      <div id="pwa-install-banner" class="card-white" style="display:none; background:var(--accent-soft); border:1.5px solid var(--accent-border); padding:12px 14px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+          <div style="min-width:0; flex:1;">
+            <div style="font-size:0.84rem; font-weight:900; color:var(--accent-dark);">📲 Install Pathshala App</div>
+            <div style="font-size:0.72rem; color:var(--muted); margin-top:2px;">Best installed via Google Chrome • Works offline</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+            <button class="btn btn-primary btn-sm" onclick="triggerPwaInstall()">Install</button>
+            <button onclick="dismissInstallBanner()" aria-label="Dismiss" style="background:none; border:none; color:var(--muted); font-size:1rem; font-weight:900; padding:6px; cursor:pointer;">✕</button>
+          </div>
         </div>
       </div>
-    </div>
 
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px; flex-wrap:wrap;">
         <span id="home-exam-badge" style="background:rgba(255,255,255,0.18); padding:4px 10px; border-radius:99px; font-size:0.7rem; font-weight:800;">BPSC TRE 4.0</span>
@@ -1018,7 +1018,7 @@
     </div>
     <div id="home-pdf-list"></div>
 
-       <!-- AFFILIATE RECOMMENDED BOOKS (Temporarily Hidden for Stage 1) -->
+    <!-- AFFILIATE RECOMMENDED BOOKS (Temporarily Hidden for Stage 1) -->
     <div id="affiliate-books-section" style="display:none;">
       <div class="section-head">
         <div class="section-title">📖 Recommended Exam Books</div>
@@ -1026,7 +1026,6 @@
       </div>
       <div id="affiliate-books-grid" class="books-grid"></div>
     </div>
-
 
     <!-- COMMUNITY & SOCIAL HUB -->
     <div class="card-white" style="margin-top:14px; background:linear-gradient(135deg,#f8faf9,#e6f4f1); border:1.5px solid var(--accent-border);">
@@ -1260,7 +1259,7 @@
   /* =====================================================================
      1. MASTER CONFIGURATION — EDIT LINKS, NUMBERS, UPI, SPLASH & PDFs HERE
      ===================================================================== */
-    const APP_CONFIG = {
+  const APP_CONFIG = {
     splashImage: "splash.png",
     whatsappNumber: "919716401142",
     upiId: "singh123601@ybi",
@@ -1269,7 +1268,6 @@
     proUnlockCodes: ["TEPPRO2026", "PATHSHALA99"],
     freePoolTrialLimit: 80,
     googleSheetUrl: "https://script.google.com/macros/s/AKfycbz-TLtZrpVR0BWJ3WoYdnVbbamTfD-RB40hYLrjvcdWTflLGqACOdoqRrsgxgtsEZWFHA/exec",
-
 
     detailedPdfs: [
       { title: "BPSC TRE 4.0 CS Complete PYQ Notes", desc: "Python, DBMS, OS, Networks & COA summary", file: "pdfs/bpsc_cs_pyq_notes.pdf", free: true },
@@ -1498,6 +1496,7 @@
   let activeTimer = null;
   let activeQuizState = null;
   let activeNotesFilter = "ALL";
+  window._tepSyncBeacons = [];
 
   function safeGet(k) { try { return localStorage.getItem(k); } catch (e) { return memStore[k] || null; } }
   function safeSet(k, v) { memStore[k] = v; try { localStorage.setItem(k, v); } catch (e) {} }
@@ -1518,6 +1517,8 @@
   window.addEventListener("online", () => {
     showNetBanner("net-online", "✓ Back online! Internet connection restored.", "OK", hideNetBanner);
     setTimeout(hideNetBanner, 3000);
+    const u = getUser();
+    if (u && u.pendingSync) syncStudentToSheet(u);
   });
 
   function getUser() {
@@ -1532,9 +1533,63 @@
   function clearActiveTimer() { if (activeTimer) { clearInterval(activeTimer); activeTimer = null; } }
 
   /* =====================================================================
-     5. AUTH & NAVIGATION (WITH NATIVE FOCUS MODE FOR READER/QUIZ)
+     5. AUTH, VALIDATION & GOOGLE SHEET BEACON SYNC
      ===================================================================== */
-    function syncStudentToSheet(userObj) {
+  function clearAuthError() {
+    const errBox = document.getElementById("auth-error");
+    if (errBox) errBox.style.display = "none";
+  }
+
+  function showAuthError(msg) {
+    const errBox = document.getElementById("auth-error");
+    if (errBox) {
+      errBox.innerText = msg;
+      errBox.style.display = "block";
+    } else {
+      alert(msg);
+    }
+  }
+
+  function validateStudentName(raw) {
+    const name = raw.trim().replace(/\s+/g, " ");
+    if (name.length < 2) {
+      return { valid: false, error: "Please enter your full name (at least 2 characters)." };
+    }
+    if (!/[a-zA-Z\u0900-\u097F]/.test(name)) {
+      return { valid: false, error: "Name must contain valid letters, not only numbers or symbols." };
+    }
+    return { valid: true, value: name };
+  }
+
+  function validateStudentContact(raw) {
+    const val = raw.trim();
+    if (!val) {
+      return { valid: false, error: "Please enter your 10-digit mobile number or email." };
+    }
+
+    if (val.includes("@")) {
+      const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val);
+      return emailOk
+        ? { valid: true, value: val.toLowerCase() }
+        : { valid: false, error: "Please enter a valid email address (e.g., rahul@gmail.com)." };
+    }
+
+    let digits = val.replace(/[\s\-()]/g, "");
+    if (digits.startsWith("+91")) digits = digits.slice(3);
+    else if (digits.length === 12 && digits.startsWith("91")) digits = digits.slice(2);
+    else if (digits.length === 11 && digits.startsWith("0")) digits = digits.slice(1);
+
+    if (!/^[6-9]\d{9}$/.test(digits)) {
+      return { valid: false, error: "Enter a valid 10-digit Indian mobile number starting with 6, 7, 8, or 9." };
+    }
+    if (/^(\d)\1{9}$/.test(digits)) {
+      return { valid: false, error: "Please enter a real 10-digit mobile number." };
+    }
+
+    return { valid: true, value: digits };
+  }
+
+  function syncStudentToSheet(userObj) {
     if (!userObj || !APP_CONFIG.googleSheetUrl || APP_CONFIG.googleSheetUrl.includes("YOUR_DEPLOYED_ID")) {
       return;
     }
@@ -1545,49 +1600,64 @@
     }
 
     const isInstalledPwa = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
-    const payload = {
+    const params = new URLSearchParams({
       name: userObj.name,
       contact: userObj.contact,
       exam: userObj.exam,
-      source: isInstalledPwa ? "Installed Android PWA" : "Mobile / Web Browser"
+      source: isInstalledPwa ? "Installed Android PWA" : "Mobile / Web Browser",
+      _t: String(Date.now())
+    });
+
+    const sep = APP_CONFIG.googleSheetUrl.includes("?") ? "&" : "?";
+    const beacon = new Image();
+    window._tepSyncBeacons.push(beacon);
+
+    const markSynced = () => {
+      const latest = getUser();
+      if (latest && latest.pendingSync) {
+        delete latest.pendingSync;
+        safeSet(USER_KEY, JSON.stringify(latest));
+      }
     };
 
-    fetch(APP_CONFIG.googleSheetUrl, {
-      method: "POST",
-      mode: "no-cors",
-      keepalive: true,
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify(payload)
-    })
-      .then(() => {
-        if (userObj.pendingSync) {
-          delete userObj.pendingSync;
-          safeSet(USER_KEY, JSON.stringify(userObj));
-        }
-      })
-      .catch(() => {
-        userObj.pendingSync = true;
-        safeSet(USER_KEY, JSON.stringify(userObj));
-      });
+    beacon.onload = markSynced;
+    beacon.onerror = markSynced;
+    beacon.src = `${APP_CONFIG.googleSheetUrl}${sep}${params.toString()}`;
   }
-
-  window.addEventListener("online", () => {
-    const u = getUser();
-    if (u && u.pendingSync) syncStudentToSheet(u);
-  });
 
   function registerStudent() {
-    const name = document.getElementById("auth-name").value.trim();
-    const contact = document.getElementById("auth-contact").value.trim();
-    const exam = document.getElementById("auth-exam").value;
-    if (!name || !contact) return alert("Please enter both your Name and Mobile/Email.");
+    clearAuthError();
 
-    const userObj = { name, contact, exam, joined: new Date().toISOString(), pendingSync: true };
+    const nameCheck = validateStudentName(document.getElementById("auth-name").value);
+    if (!nameCheck.valid) {
+      return showAuthError(nameCheck.error);
+    }
+
+    const contactCheck = validateStudentContact(document.getElementById("auth-contact").value);
+    if (!contactCheck.valid) {
+      return showAuthError(contactCheck.error);
+    }
+
+    const exam = document.getElementById("auth-exam").value;
+    const btn = document.getElementById("auth-submit-btn");
+    if (btn) btn.disabled = true;
+
+    const userObj = {
+      name: nameCheck.value,
+      contact: contactCheck.value,
+      exam,
+      joined: new Date().toISOString(),
+      pendingSync: true
+    };
+
     safeSet(USER_KEY, JSON.stringify(userObj));
     syncStudentToSheet(userObj);
-    enterApp(true);
-  }
 
+    setTimeout(() => {
+      if (btn) btn.disabled = false;
+      enterApp();
+    }, 350);
+  }
 
   function changeTargetExam(newExam) {
     const u = getUser();
@@ -1606,6 +1676,7 @@
     document.getElementById("app-topbar").style.display = "none";
     document.getElementById("floating-nav").classList.remove("show");
     document.getElementById("chat-fab").classList.remove("show");
+    clearAuthError();
     showScreen("screen-auth");
   }
 
@@ -2557,12 +2628,14 @@
       showScreen("screen-auth");
       return;
     }
+    if (user.pendingSync) {
+      syncStudentToSheet(user);
+    }
     refreshAllViews();
     switchTab("home");
   }
 
-  
-  /*=============================================================
+  /* =====================================================================
      15. STAGE 3 PWA: SERVICE WORKER & ANDROID INSTALL PROMPT
      ===================================================================== */
   let deferredInstallPrompt = null;
@@ -2718,8 +2791,7 @@
     }
   });
 
-  
-  window.addEventListener("DOMContentLoaded", () => enterApp(false));
+  window.addEventListener("DOMContentLoaded", () => enterApp());
 </script>
 </body>
 </html>
