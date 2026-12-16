@@ -815,7 +815,7 @@
   </div>
 
   <!-- ================= TEACHER-ILLUSTRATED SPLASH SCREEN ================= -->
-  <section id="screen-splash" class="screen active">
+  <section id="screen-splash" class="screen">
     <div class="splash-illustration">
       <img id="splash-custom-img" src="splash.png" alt="Teacher Exam Pathshala" onerror="this.style.display='none'; document.getElementById('splash-svg-fallback').style.display='block';" />
       <svg id="splash-svg-fallback" style="display:none;" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -2497,36 +2497,24 @@
   }
 
   /* =====================================================================
-     14. SPLASH & APP BOOT
+     14. SPLASH & APP BOOT (INSTANT LAUNCH — USES NATIVE ANDROID PWA SPLASH)
      ===================================================================== */
-  function enterApp(skipSplash = false) {
+  function enterApp() {
     window.__APP_BOOTED__ = true;
-    const customSplash = document.getElementById("splash-custom-img");
-    if (customSplash && APP_CONFIG.splashImage && customSplash.getAttribute("src") !== APP_CONFIG.splashImage) {
-      customSplash.src = APP_CONFIG.splashImage;
+    const user = getUser();
+    if (!user) {
+      document.getElementById("app-topbar").style.display = "none";
+      document.getElementById("floating-nav").classList.remove("show");
+      document.getElementById("chat-fab").classList.remove("show");
+      showScreen("screen-auth");
+      return;
     }
-
-    const proceed = () => {
-      const user = getUser();
-      if (!user) {
-        document.getElementById("app-topbar").style.display = "none";
-        document.getElementById("floating-nav").classList.remove("show");
-        document.getElementById("chat-fab").classList.remove("show");
-        showScreen("screen-auth");
-        return;
-      }
-      refreshAllViews();
-      switchTab("home");
-    };
-
-    if (skipSplash) return proceed();
-    const elapsed = Date.now() - (window.__SPLASH_START__ || Date.now());
-    const remaining = Math.max(0, 1400 - elapsed);
-    const stat = document.getElementById("splash-status");
-    if (stat) stat.innerText = "Ready!";
-    setTimeout(proceed, remaining);
+    refreshAllViews();
+    switchTab("home");
   }
-  /* =====================================================================
+
+  
+  /*=============================================================
      15. STAGE 3 PWA: SERVICE WORKER & ANDROID INSTALL PROMPT
      ===================================================================== */
   let deferredInstallPrompt = null;
